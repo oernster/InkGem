@@ -207,6 +207,12 @@ When the reader taps "Read about it", InkGem shall show the Wikipedia article of
 showing in the shared reader (its credits at the end) and keep it with its pictures.
 Acceptance: Back returns to the same page; the article opens again with the network off.
 
+**FR-018 Words in English** (Must, phase 1)
+If Wikimedia's record of a map or a drawing in an article says that its words are in another
+language, then InkGem shall leave it out. An old map, a map with no words and a photograph
+stay.
+Acceptance: the article on sapphire shows no map in French; its photographs show.
+
 **FR-013 Article that cannot be had** (Must, phase 1; the failure path of FR-012)
 If an article is not kept and cannot be fetched, then InkGem shall say on the page whether
 Wi-Fi is needed, Wikipedia is busy or it has no such article.
@@ -625,6 +631,7 @@ The test that fails when the requirement breaks. Paths are under
 | FR-010 | `ui/app`: `TestTheMenu` |
 | FR-011 | `infrastructure/packed`: `TestEverySentenceHasItsArticle`; `cmd/packgem` checks each against its revision |
 | FR-012, FR-013 | the shared `ui/atlas/loop` tests |
+| FR-018 | the shared `infrastructure/wikipedia`: `TestADrawingInAnotherLanguageIsLeftOut` |
 | FR-014, FR-015 | `domain/gems`: `TestFind`; `application`: `TestFindingStones`, `TestNothingFound`; `ui/app`: `TestFinding` |
 | FR-016 | `application`: `TestNotesOfLight`; the shared `application/atlas` tests |
 | FR-017 | the shared `ui/writing`: `TestInkThatCannotBeSaved` |
