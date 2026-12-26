@@ -1,0 +1,2452 @@
+{
+ "Records": [
+  {
+   "Key": "diamond",
+   "Material": "diamond",
+   "Temperature": "room temperature",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3306,
+     "Places": 4
+    },
+    {
+     "Digits": 1750,
+     "Places": 4
+    },
+    {
+     "Digits": 43356,
+     "Places": 4
+    },
+    {
+     "Digits": 1060,
+     "Places": 4
+    }
+   ],
+   "Low": {
+    "Digits": 226,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 760,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "F. Peter",
+    "Year": 1923,
+    "Address": "https://doi.org/10.1007/BF01330487"
+   },
+   "File": "main/C/nk/Peter.yml"
+  },
+  {
+   "Key": "corundum-o",
+   "Material": "synthetic sapphire",
+   "Temperature": "20 °C",
+   "Ray": 1,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 14313493,
+     "Places": 7
+    },
+    {
+     "Digits": 726631,
+     "Places": 7
+    },
+    {
+     "Digits": 65054713,
+     "Places": 8
+    },
+    {
+     "Digits": 1193242,
+     "Places": 7
+    },
+    {
+     "Digits": 53414021,
+     "Places": 7
+    },
+    {
+     "Digits": 18028251,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 20,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 50,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "I. H. Malitson and M. J. Dodge",
+    "Year": 1972,
+    "Address": "http://www.opticsinfobase.org/josa/abstract.cfm?uri=josa-62-11-1336"
+   },
+   "File": "main/Al2O3/nk/Malitson-o.yml"
+  },
+  {
+   "Key": "corundum-e",
+   "Material": "synthetic sapphire",
+   "Temperature": "20 °C",
+   "Ray": 2,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 15039759,
+     "Places": 7
+    },
+    {
+     "Digits": 740288,
+     "Places": 7
+    },
+    {
+     "Digits": 55069141,
+     "Places": 8
+    },
+    {
+     "Digits": 1216529,
+     "Places": 7
+    },
+    {
+     "Digits": 65927379,
+     "Places": 7
+    },
+    {
+     "Digits": 20072248,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 20,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 50,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "I. H. Malitson and M. J. Dodge",
+    "Year": 1972,
+    "Address": "http://www.opticsinfobase.org/josa/abstract.cfm?uri=josa-62-11-1336"
+   },
+   "File": "main/Al2O3/nk/Malitson-e.yml"
+  },
+  {
+   "Key": "corundum-o-1962",
+   "Material": "synthetic sapphire",
+   "Temperature": "24 °C",
+   "Ray": 1,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1023798,
+     "Places": 6
+    },
+    {
+     "Digits": 6144821,
+     "Places": 8
+    },
+    {
+     "Digits": 1058264,
+     "Places": 6
+    },
+    {
+     "Digits": 1106997,
+     "Places": 7
+    },
+    {
+     "Digits": 5280792,
+     "Places": 6
+    },
+    {
+     "Digits": 1792656,
+     "Places": 5
+    }
+   ],
+   "Low": {
+    "Digits": 2652,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 5577,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "I. H. Malitson",
+    "Year": 1962,
+    "Address": "https://doi.org/10.1364/JOSA.52.001377"
+   },
+   "File": "main/Al2O3/nk/Malitson.yml"
+  },
+  {
+   "Key": "quartz-o",
+   "Material": "quartz",
+   "Temperature": "room temperature",
+   "Ray": 1,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 28604141,
+     "Places": 8
+    },
+    {
+     "Digits": 107044083,
+     "Places": 8
+    },
+    {
+     "Digits": 100585997,
+     "Places": 10
+    },
+    {
+     "Digits": 110202242,
+     "Places": 8
+    },
+    {
+     "Digits": 100,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 198,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 20531,
+    "Places": 4
+   },
+   "Paper": {
+    "By": "G. Ghosh",
+    "Year": 1999,
+    "Address": "https://doi.org/10.1016/S0030-4018(99)00091-7"
+   },
+   "File": "main/SiO2/nk/Ghosh-o.yml"
+  },
+  {
+   "Key": "quartz-e",
+   "Material": "quartz",
+   "Temperature": "room temperature",
+   "Ray": 2,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 28851804,
+     "Places": 8
+    },
+    {
+     "Digits": 109509924,
+     "Places": 8
+    },
+    {
+     "Digits": 102101864,
+     "Places": 10
+    },
+    {
+     "Digits": 115662475,
+     "Places": 8
+    },
+    {
+     "Digits": 100,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 198,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 20531,
+    "Places": 4
+   },
+   "Paper": {
+    "By": "G. Ghosh",
+    "Year": 1999,
+    "Address": "https://doi.org/10.1016/S0030-4018(99)00091-7"
+   },
+   "File": "main/SiO2/nk/Ghosh-e.yml"
+  },
+  {
+   "Key": "quartz-o-1951",
+   "Material": "quartz",
+   "Temperature": "18 °C",
+   "Ray": 1,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 663044,
+     "Places": 6
+    },
+    {
+     "Digits": 60,
+     "Places": 3
+    },
+    {
+     "Digits": 517852,
+     "Places": 6
+    },
+    {
+     "Digits": 106,
+     "Places": 3
+    },
+    {
+     "Digits": 175912,
+     "Places": 6
+    },
+    {
+     "Digits": 119,
+     "Places": 3
+    },
+    {
+     "Digits": 565380,
+     "Places": 6
+    },
+    {
+     "Digits": 8844,
+     "Places": 3
+    },
+    {
+     "Digits": 1675299,
+     "Places": 6
+    },
+    {
+     "Digits": 20742,
+     "Places": 3
+    }
+   ],
+   "Low": {
+    "Digits": 18,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 3,
+    "Places": 0
+   },
+   "Paper": {
+    "By": "T. Radhakrishnan",
+    "Year": 1951,
+    "Address": "https://doi.org/10.1007/BF03172255"
+   },
+   "File": "main/SiO2/nk/Radhakrishnan-o.yml"
+  },
+  {
+   "Key": "quartz-e-1951",
+   "Material": "quartz",
+   "Temperature": "18 °C",
+   "Ray": 2,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 665721,
+     "Places": 6
+    },
+    {
+     "Digits": 60,
+     "Places": 3
+    },
+    {
+     "Digits": 503511,
+     "Places": 6
+    },
+    {
+     "Digits": 106,
+     "Places": 3
+    },
+    {
+     "Digits": 214792,
+     "Places": 6
+    },
+    {
+     "Digits": 119,
+     "Places": 3
+    },
+    {
+     "Digits": 539173,
+     "Places": 6
+    },
+    {
+     "Digits": 8792,
+     "Places": 3
+    },
+    {
+     "Digits": 1807613,
+     "Places": 6
+    },
+    {
+     "Digits": 1970,
+     "Places": 2
+    }
+   ],
+   "Low": {
+    "Digits": 18,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 3,
+    "Places": 0
+   },
+   "Paper": {
+    "By": "T. Radhakrishnan",
+    "Year": 1951,
+    "Address": "https://doi.org/10.1007/BF03172255"
+   },
+   "File": "main/SiO2/nk/Radhakrishnan-e.yml"
+  },
+  {
+   "Key": "chrysoberyl-alpha",
+   "Material": "alexandrite",
+   "Temperature": "room temperature",
+   "Note": "the record calls this axis alpha; its names do not go from the least index to the greatest, as a mineral's do",
+   "Ray": 3,
+   "Axis": "alpha",
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 178522,
+     "Places": 5
+    },
+    {
+     "Digits": 121202,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    },
+    {
+     "Digits": 1262,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": -1681,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 25,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 26,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "J. Walling and others",
+    "Year": 1980,
+    "Address": "https://doi.org/10.1109/JQE.1980.1070430"
+   },
+   "File": "main/BeAl2O4/nk/Walling-alpha.yml"
+  },
+  {
+   "Key": "chrysoberyl-beta",
+   "Material": "alexandrite",
+   "Temperature": "room temperature",
+   "Note": "the record calls this axis beta; its names do not go from the least index to the greatest, as a mineral's do",
+   "Ray": 3,
+   "Axis": "beta",
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 158829,
+     "Places": 5
+    },
+    {
+     "Digits": 142711,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    },
+    {
+     "Digits": 1113,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": -1696,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 25,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 26,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "J. Walling and others",
+    "Year": 1980,
+    "Address": "https://doi.org/10.1109/JQE.1980.1070430"
+   },
+   "File": "main/BeAl2O4/nk/Walling-beta.yml"
+  },
+  {
+   "Key": "chrysoberyl-gamma",
+   "Material": "alexandrite",
+   "Temperature": "room temperature",
+   "Note": "the record calls this axis gamma; its names do not go from the least index to the greatest, as a mineral's do",
+   "Ray": 3,
+   "Axis": "gamma",
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 170690,
+     "Places": 5
+    },
+    {
+     "Digits": 128477,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    },
+    {
+     "Digits": 1169,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": -1760,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 25,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 26,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "J. Walling and others",
+    "Year": 1980,
+    "Address": "https://doi.org/10.1109/JQE.1980.1070430"
+   },
+   "File": "main/BeAl2O4/nk/Walling-gamma.yml"
+  },
+  {
+   "Key": "spinel",
+   "Material": "magnesium aluminate spinel",
+   "Temperature": "room temperature",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 18938,
+     "Places": 4
+    },
+    {
+     "Digits": 9942,
+     "Places": 5
+    },
+    {
+     "Digits": 30755,
+     "Places": 4
+    },
+    {
+     "Digits": 15826,
+     "Places": 3
+    }
+   ],
+   "Low": {
+    "Digits": 35,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 55,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "W. J. Tropf and M. E. Thomas",
+    "Year": 1991
+   },
+   "File": "main/MgAl2O4/nk/Tropf.yml"
+  },
+  {
+   "Key": "fluorite",
+   "Material": "calcium fluoride",
+   "Temperature": "24 °C",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 5675888,
+     "Places": 7
+    },
+    {
+     "Digits": 50263605,
+     "Places": 9
+    },
+    {
+     "Digits": 4710914,
+     "Places": 7
+    },
+    {
+     "Digits": 1003909,
+     "Places": 7
+    },
+    {
+     "Digits": 38484723,
+     "Places": 7
+    },
+    {
+     "Digits": 34649040,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 23,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 97,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "I. H. Malitson",
+    "Year": 1963,
+    "Address": "https://doi.org/10.1364/AO.2.001103"
+   },
+   "File": "main/CaF2/nk/Malitson.yml"
+  },
+  {
+   "Key": "fluorite-2002",
+   "Material": "calcium fluoride",
+   "Temperature": "20 °C",
+   "Note": "measured in nitrogen",
+   "Ray": 0,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 443749998,
+     "Places": 9
+    },
+    {
+     "Digits": 178027854,
+     "Places": 11
+    },
+    {
+     "Digits": 444930066,
+     "Places": 9
+    },
+    {
+     "Digits": 788536061,
+     "Places": 11
+    },
+    {
+     "Digits": 150133991,
+     "Places": 9
+    },
+    {
+     "Digits": 124119491,
+     "Places": 10
+    },
+    {
+     "Digits": 885319946,
+     "Places": 8
+    },
+    {
+     "Digits": 275228175,
+     "Places": 5
+    }
+   ],
+   "Low": {
+    "Digits": 138,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 2326,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "M. Daimon and A. Masumura",
+    "Year": 2002,
+    "Address": "https://doi.org/10.1364/AO.41.005275"
+   },
+   "File": "main/CaF2/nk/Daimon-20.yml"
+  },
+  {
+   "Key": "fluorite-1980",
+   "Material": "calcium fluoride",
+   "Temperature": "20 °C",
+   "Note": "one equation for the measurements of several authors",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 33973,
+     "Places": 5
+    },
+    {
+     "Digits": 69913,
+     "Places": 5
+    },
+    {
+     "Digits": 9374,
+     "Places": 5
+    },
+    {
+     "Digits": 11994,
+     "Places": 5
+    },
+    {
+     "Digits": 2118,
+     "Places": 2
+    },
+    {
+     "Digits": 435181,
+     "Places": 5
+    },
+    {
+     "Digits": 3846,
+     "Places": 2
+    }
+   ],
+   "Low": {
+    "Digits": 15,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 120,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "H. H. Li",
+    "Year": 1980,
+    "Address": "https://doi.org/10.1063/1.555616"
+   },
+   "File": "main/CaF2/nk/Li.yml"
+  },
+  {
+   "Key": "cubic-zirconia",
+   "Material": "cubic zirconia with 12.0 mol % yttria",
+   "Temperature": "25 °C",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1347091,
+     "Places": 6
+    },
+    {
+     "Digits": 62543,
+     "Places": 6
+    },
+    {
+     "Digits": 2117788,
+     "Places": 6
+    },
+    {
+     "Digits": 166739,
+     "Places": 6
+    },
+    {
+     "Digits": 9452943,
+     "Places": 6
+    },
+    {
+     "Digits": 24320570,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 361,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 5135,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "D. L Wood and K. Nassau",
+    "Year": 1982,
+    "Address": "https://doi.org/10.1364/AO.21.002978"
+   },
+   "File": "other/mixed crystals/ZrO2-Y2O3/nk/Wood.yml"
+  },
+  {
+   "Key": "moissanite-6h-o",
+   "Material": "6H silicon carbide",
+   "Ray": 1,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 657232,
+     "Places": 5
+    },
+    {
+     "Digits": 1401,
+     "Places": 4
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3178,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": -2153,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 4358,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 2325,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "S. Wang and others",
+    "Year": 2013,
+    "Address": "https://doi.org/10.1002/lpor.201300068"
+   },
+   "File": "main/SiC/nk/Wang-6H-o.yml"
+  },
+  {
+   "Key": "moissanite-6h-e",
+   "Material": "6H silicon carbide",
+   "Ray": 2,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 67452,
+     "Places": 4
+    },
+    {
+     "Digits": 15352,
+     "Places": 5
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3597,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": -2249,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 4358,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 2325,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "S. Wang and others",
+    "Year": 2013,
+    "Address": "https://doi.org/10.1002/lpor.201300068"
+   },
+   "File": "main/SiC/nk/Wang-6H-e.yml"
+  },
+  {
+   "Key": "moissanite-4h-o",
+   "Material": "4H silicon carbide",
+   "Ray": 1,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 20075,
+     "Places": 5
+    },
+    {
+     "Digits": -1207224,
+     "Places": 5
+    },
+    {
+     "Digits": 554861,
+     "Places": 5
+    },
+    {
+     "Digits": 2641,
+     "Places": 5
+    },
+    {
+     "Digits": 3565066,
+     "Places": 5
+    },
+    {
+     "Digits": 126824708,
+     "Places": 5
+    }
+   ],
+   "Low": {
+    "Digits": 4047,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 5,
+    "Places": 0
+   },
+   "Paper": {
+    "By": "S. Wang and others",
+    "Year": 2013,
+    "Address": "https://doi.org/10.1002/lpor.201300068"
+   },
+   "File": "main/SiC/nk/Wang-4H-o.yml"
+  },
+  {
+   "Key": "moissanite-4h-e",
+   "Material": "4H silicon carbide",
+   "Ray": 2,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 679485,
+     "Places": 5
+    },
+    {
+     "Digits": 15558,
+     "Places": 5
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3535,
+     "Places": 5
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": -2296,
+     "Places": 5
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 4047,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 2325,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "S. Wang and others",
+    "Year": 2013,
+    "Address": "https://doi.org/10.1002/lpor.201300068"
+   },
+   "File": "main/SiC/nk/Wang-4H-e.yml"
+  },
+  {
+   "Key": "moissanite-o-1971",
+   "Material": "hexagonal silicon carbide",
+   "Temperature": "room temperature",
+   "Note": "the database fitted the equation to the measurements",
+   "Ray": 1,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 55394,
+     "Places": 4
+    },
+    {
+     "Digits": 26945,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 488,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 1064,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "S. Singh and others",
+    "Year": 1971,
+    "Address": "https://doi.org/10.1063/1.1653819"
+   },
+   "File": "main/SiC/nk/Singh-o.yml"
+  },
+  {
+   "Key": "moissanite-e-1971",
+   "Material": "hexagonal silicon carbide",
+   "Temperature": "room temperature",
+   "Note": "the database fitted the equation to the measurements",
+   "Ray": 2,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 57292,
+     "Places": 4
+    },
+    {
+     "Digits": 28923,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 488,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 1064,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "S. Singh and others",
+    "Year": 1971,
+    "Address": "https://doi.org/10.1063/1.1653819"
+   },
+   "File": "main/SiC/nk/Singh-e.yml"
+  },
+  {
+   "Key": "rutile-o",
+   "Material": "rutile",
+   "Temperature": "room temperature",
+   "Ray": 1,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 5913,
+     "Places": 3
+    },
+    {
+     "Digits": 2441,
+     "Places": 4
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 803,
+     "Places": 4
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 43,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 153,
+    "Places": 2
+   },
+   "Paper": {
+    "By": "J. R. Devore",
+    "Year": 1951,
+    "Address": "https://doi.org/10.1364/JOSA.41.000416"
+   },
+   "File": "main/TiO2/nk/Devore-o.yml"
+  },
+  {
+   "Key": "rutile-e",
+   "Material": "rutile",
+   "Temperature": "room temperature",
+   "Ray": 2,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 7197,
+     "Places": 3
+    },
+    {
+     "Digits": 3322,
+     "Places": 4
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 843,
+     "Places": 4
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 1,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 43,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 153,
+    "Places": 2
+   },
+   "Paper": {
+    "By": "J. R. Devore",
+    "Year": 1951,
+    "Address": "https://doi.org/10.1364/JOSA.41.000416"
+   },
+   "File": "main/TiO2/nk/Devore-e.yml"
+  },
+  {
+   "Key": "strontium-titanate",
+   "Material": "strontium titanate",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3042143,
+     "Places": 6
+    },
+    {
+     "Digits": 1475902,
+     "Places": 7
+    },
+    {
+     "Digits": 1170065,
+     "Places": 6
+    },
+    {
+     "Digits": 2953086,
+     "Places": 7
+    },
+    {
+     "Digits": 3083326,
+     "Places": 5
+    },
+    {
+     "Digits": 3318606,
+     "Places": 5
+    }
+   ],
+   "Low": {
+    "Digits": 43,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 38,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "W. L. Bond",
+    "Year": 1965,
+    "Address": "https://doi.org/10.1063/1.1703106"
+   },
+   "File": "main/SrTiO3/nk/Bond.yml"
+  },
+  {
+   "Key": "yag",
+   "Material": "yttrium aluminium garnet",
+   "Ray": 0,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 228200,
+     "Places": 5
+    },
+    {
+     "Digits": 1185,
+     "Places": 5
+    },
+    {
+     "Digits": 327644,
+     "Places": 5
+    },
+    {
+     "Digits": 282734,
+     "Places": 3
+    }
+   ],
+   "Low": {
+    "Digits": 4,
+    "Places": 1
+   },
+   "High": {
+    "Digits": 50,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "D. E. Zelmon and others",
+    "Year": 1998,
+    "Address": "https://doi.org/10.1364/AO.37.004933"
+   },
+   "File": "main/Y3Al5O12/nk/Zelmon.yml"
+  },
+  {
+   "Key": "yag-1965",
+   "Material": "yttrium aluminium garnet",
+   "Temperature": "room temperature",
+   "Ray": 0,
+   "Form": 3,
+   "Rows": [
+    {
+     "At": {
+      "Digits": 40,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18650,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 45,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18532,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 50,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18450,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 60,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18347,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 70,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18285,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 80,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18245,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 90,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18222,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 100,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18197,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 110,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18170,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 120,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18152,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 140,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18121,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 160,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18093,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 180,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18065,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 200,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18035,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 220,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 18004,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 240,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17970,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 260,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17935,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 280,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17896,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 300,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17855,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 320,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17810,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 340,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17764,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 360,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17713,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 380,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17659,
+      "Places": 4
+     }
+    },
+    {
+     "At": {
+      "Digits": 400,
+      "Places": 2
+     },
+     "Index": {
+      "Digits": 17602,
+      "Places": 4
+     }
+    }
+   ],
+   "Low": {
+    "Digits": 40,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 400,
+    "Places": 2
+   },
+   "Paper": {
+    "By": "W. L. Bond",
+    "Year": 1965,
+    "Address": "https://doi.org/10.1063/1.1703106"
+   },
+   "File": "main/Y3Al5O12/nk/Bond.yml"
+  },
+  {
+   "Key": "sphalerite",
+   "Material": "cubic zinc sulfide",
+   "Temperature": "20 °C",
+   "Ray": 0,
+   "Form": 2,
+   "Constants": [
+    {
+     "Digits": 8393,
+     "Places": 3
+    },
+    {
+     "Digits": 14383,
+     "Places": 5
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 2421,
+     "Places": 4
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    },
+    {
+     "Digits": 443099,
+     "Places": 2
+    },
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 3671,
+     "Places": 2
+    },
+    {
+     "Digits": 2,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 405,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 13,
+    "Places": 0
+   },
+   "Paper": {
+    "By": "M. Debenham",
+    "Year": 1984,
+    "Address": "https://doi.org/10.1364/AO.23.002238"
+   },
+   "File": "main/ZnS/nk/Debenham.yml"
+  },
+  {
+   "Key": "calcite-o",
+   "Material": "calcite",
+   "Temperature": "room temperature",
+   "Ray": 1,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 73358749,
+     "Places": 8
+    },
+    {
+     "Digits": 96464345,
+     "Places": 8
+    },
+    {
+     "Digits": 194325203,
+     "Places": 10
+    },
+    {
+     "Digits": 182831454,
+     "Places": 8
+    },
+    {
+     "Digits": 120,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 204,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 2172,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "G. Ghosh",
+    "Year": 1999,
+    "Address": "https://doi.org/10.1016/S0030-4018(99)00091-7"
+   },
+   "File": "main/CaCO3/nk/Ghosh-o.yml"
+  },
+  {
+   "Key": "calcite-e",
+   "Material": "calcite",
+   "Temperature": "room temperature",
+   "Ray": 2,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 35859695,
+     "Places": 8
+    },
+    {
+     "Digits": 82427830,
+     "Places": 8
+    },
+    {
+     "Digits": 106689543,
+     "Places": 10
+    },
+    {
+     "Digits": 14429128,
+     "Places": 8
+    },
+    {
+     "Digits": 120,
+     "Places": 0
+    }
+   ],
+   "Low": {
+    "Digits": 204,
+    "Places": 3
+   },
+   "High": {
+    "Digits": 2172,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "G. Ghosh",
+    "Year": 1999,
+    "Address": "https://doi.org/10.1016/S0030-4018(99)00091-7"
+   },
+   "File": "main/CaCO3/nk/Ghosh-e.yml"
+  },
+  {
+   "Key": "scheelite-o",
+   "Material": "calcium tungstate",
+   "Temperature": "room temperature",
+   "Ray": 1,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 25493,
+     "Places": 4
+    },
+    {
+     "Digits": 1347,
+     "Places": 4
+    },
+    {
+     "Digits": 9200,
+     "Places": 4
+    },
+    {
+     "Digits": 10815,
+     "Places": 3
+    }
+   ],
+   "Low": {
+    "Digits": 45,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 40,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "W. L. Bond",
+    "Year": 1965,
+    "Address": "https://doi.org/10.1063/1.1703106"
+   },
+   "File": "main/CaWO4/nk/Bond-o.yml"
+  },
+  {
+   "Key": "scheelite-e",
+   "Material": "calcium tungstate",
+   "Temperature": "room temperature",
+   "Ray": 2,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 26041,
+     "Places": 4
+    },
+    {
+     "Digits": 1379,
+     "Places": 4
+    },
+    {
+     "Digits": 41237,
+     "Places": 4
+    },
+    {
+     "Digits": 21371,
+     "Places": 3
+    }
+   ],
+   "Low": {
+    "Digits": 45,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 40,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "W. L. Bond",
+    "Year": 1965,
+    "Address": "https://doi.org/10.1063/1.1703106"
+   },
+   "File": "main/CaWO4/nk/Bond-e.yml"
+  },
+  {
+   "Key": "silica",
+   "Material": "fused silica",
+   "Temperature": "20 °C",
+   "Ray": 0,
+   "Form": 0,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 6961663,
+     "Places": 7
+    },
+    {
+     "Digits": 684043,
+     "Places": 7
+    },
+    {
+     "Digits": 4079426,
+     "Places": 7
+    },
+    {
+     "Digits": 1162414,
+     "Places": 7
+    },
+    {
+     "Digits": 8974794,
+     "Places": 7
+    },
+    {
+     "Digits": 9896161,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 21,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 67,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "I. H. Malitson",
+    "Year": 1965,
+    "Address": "https://doi.org/10.1364/JOSA.55.001205"
+   },
+   "File": "main/SiO2/nk/Malitson.yml"
+  },
+  {
+   "Key": "glass",
+   "Material": "N-BK7 optical glass",
+   "Temperature": "293 K",
+   "Ray": 0,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 103961212,
+     "Places": 8
+    },
+    {
+     "Digits": 600069867,
+     "Places": 11
+    },
+    {
+     "Digits": 231792344,
+     "Places": 9
+    },
+    {
+     "Digits": 200179144,
+     "Places": 10
+    },
+    {
+     "Digits": 101046945,
+     "Places": 8
+    },
+    {
+     "Digits": 103560653,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 3,
+    "Places": 1
+   },
+   "High": {
+    "Digits": 25,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "SCHOTT",
+    "Year": 2017,
+    "Address": "https://refractiveindex.info/download/data/2017/schott_2017-01-20b.agf"
+   },
+   "File": "specs/schott/optical/N-BK7.yml"
+  },
+  {
+   "Key": "glass-lead",
+   "Material": "SF10 optical glass, which holds lead",
+   "Temperature": "293 K",
+   "Ray": 0,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 161625977,
+     "Places": 8
+    },
+    {
+     "Digits": 127534559,
+     "Places": 10
+    },
+    {
+     "Digits": 259229334,
+     "Places": 9
+    },
+    {
+     "Digits": 581983954,
+     "Places": 10
+    },
+    {
+     "Digits": 107762317,
+     "Places": 8
+    },
+    {
+     "Digits": 11660768,
+     "Places": 5
+    }
+   ],
+   "Low": {
+    "Digits": 38,
+    "Places": 2
+   },
+   "High": {
+    "Digits": 25,
+    "Places": 1
+   },
+   "Paper": {
+    "By": "SCHOTT",
+    "Year": 2017,
+    "Address": "https://refractiveindex.info/download/data/2017/schott_2017-01-20b.agf"
+   },
+   "File": "specs/schott/optical/SF10.yml"
+  },
+  {
+   "Key": "acrylic",
+   "Material": "acrylic (PMMA)",
+   "Temperature": "20 °C",
+   "Note": "the database fitted the equation to the measurements",
+   "Ray": 0,
+   "Form": 1,
+   "Constants": [
+    {
+     "Digits": 0,
+     "Places": 0
+    },
+    {
+     "Digits": 11819,
+     "Places": 4
+    },
+    {
+     "Digits": 11313,
+     "Places": 6
+    }
+   ],
+   "Low": {
+    "Digits": 4368,
+    "Places": 4
+   },
+   "High": {
+    "Digits": 1052,
+    "Places": 3
+   },
+   "Paper": {
+    "By": "N. Sultanova and others",
+    "Year": 2009,
+    "Address": "http://przyrbwn.icm.edu.pl/APP/ABSTR/116/a116-4-42.html"
+   },
+   "File": "organic/(C5H8O2)n - poly(methyl methacrylate)/nk/Sultanova.yml"
+  }
+ ],
+ "Stones": [
+  {
+   "Key": "diamond",
+   "Records": [
+    "diamond"
+   ]
+  },
+  {
+   "Key": "lab-diamond",
+   "Records": [
+    "diamond"
+   ]
+  },
+  {
+   "Key": "corundum",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ]
+  },
+  {
+   "Key": "sapphire-colourless",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ]
+  },
+  {
+   "Key": "lab-corundum",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ]
+  },
+  {
+   "Key": "ruby",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ],
+   "Stands": "measured on colourless sapphire"
+  },
+  {
+   "Key": "sapphire-blue",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ],
+   "Stands": "measured on colourless sapphire"
+  },
+  {
+   "Key": "sapphire-pink",
+   "Records": [
+    "corundum-o",
+    "corundum-e",
+    "corundum-o-1962"
+   ],
+   "Stands": "measured on colourless sapphire"
+  },
+  {
+   "Key": "quartz",
+   "Records": [
+    "quartz-o",
+    "quartz-e",
+    "quartz-o-1951",
+    "quartz-e-1951"
+   ]
+  },
+  {
+   "Key": "rock-crystal",
+   "Records": [
+    "quartz-o",
+    "quartz-e",
+    "quartz-o-1951",
+    "quartz-e-1951"
+   ]
+  },
+  {
+   "Key": "amethyst",
+   "Records": [
+    "quartz-o",
+    "quartz-e",
+    "quartz-o-1951",
+    "quartz-e-1951"
+   ],
+   "Stands": "measured on quartz"
+  },
+  {
+   "Key": "citrine",
+   "Records": [
+    "quartz-o",
+    "quartz-e",
+    "quartz-o-1951",
+    "quartz-e-1951"
+   ],
+   "Stands": "measured on quartz"
+  },
+  {
+   "Key": "smoky-quartz",
+   "Records": [
+    "quartz-o",
+    "quartz-e",
+    "quartz-o-1951",
+    "quartz-e-1951"
+   ],
+   "Stands": "measured on quartz"
+  },
+  {
+   "Key": "alexandrite",
+   "Records": [
+    "chrysoberyl-alpha",
+    "chrysoberyl-beta",
+    "chrysoberyl-gamma"
+   ]
+  },
+  {
+   "Key": "chrysoberyl",
+   "Records": [
+    "chrysoberyl-alpha",
+    "chrysoberyl-beta",
+    "chrysoberyl-gamma"
+   ],
+   "Stands": "measured on alexandrite"
+  },
+  {
+   "Key": "cymophane",
+   "Records": [
+    "chrysoberyl-alpha",
+    "chrysoberyl-beta",
+    "chrysoberyl-gamma"
+   ],
+   "Stands": "measured on alexandrite"
+  },
+  {
+   "Key": "spinel",
+   "Records": [
+    "spinel"
+   ]
+  },
+  {
+   "Key": "fluorite",
+   "Records": [
+    "fluorite",
+    "fluorite-2002",
+    "fluorite-1980"
+   ]
+  },
+  {
+   "Key": "cubic-zirconia",
+   "Records": [
+    "cubic-zirconia"
+   ]
+  },
+  {
+   "Key": "moissanite",
+   "Records": [
+    "moissanite-6h-o",
+    "moissanite-6h-e",
+    "moissanite-4h-o",
+    "moissanite-4h-e",
+    "moissanite-o-1971",
+    "moissanite-e-1971"
+   ]
+  },
+  {
+   "Key": "rutile",
+   "Records": [
+    "rutile-o",
+    "rutile-e"
+   ]
+  },
+  {
+   "Key": "strontium-titanate",
+   "Records": [
+    "strontium-titanate"
+   ]
+  },
+  {
+   "Key": "yag",
+   "Records": [
+    "yag",
+    "yag-1965"
+   ]
+  },
+  {
+   "Key": "sphalerite",
+   "Records": [
+    "sphalerite"
+   ]
+  },
+  {
+   "Key": "calcite",
+   "Records": [
+    "calcite-o",
+    "calcite-e"
+   ]
+  },
+  {
+   "Key": "scheelite",
+   "Records": [
+    "scheelite-o",
+    "scheelite-e"
+   ]
+  },
+  {
+   "Key": "glass",
+   "Records": [
+    "glass",
+    "glass-lead",
+    "silica"
+   ],
+   "Stands": "measured on optical glass, not on a jeweller's paste"
+  },
+  {
+   "Key": "plastic",
+   "Records": [
+    "acrylic"
+   ]
+  }
+ ],
+ "Told": [
+  {
+   "Of": "Moonstone",
+   "Spread": {
+    "Digits": 12,
+    "Places": 3
+   },
+   "Stones": [
+    "moonstone"
+   ]
+  },
+  {
+   "Of": "Beryl",
+   "Spread": {
+    "Digits": 14,
+    "Places": 3
+   },
+   "Stones": [
+    "beryl",
+    "emerald",
+    "aquamarine",
+    "morganite",
+    "heliodor"
+   ]
+  },
+  {
+   "Of": "Topaz",
+   "Spread": {
+    "Digits": 14,
+    "Places": 3
+   },
+   "Stones": [
+    "topaz"
+   ]
+  },
+  {
+   "Of": "Tourmaline",
+   "Spread": {
+    "Digits": 17,
+    "Places": 3
+   },
+   "Stones": [
+    "tourmaline",
+    "elbaite",
+    "rubellite",
+    "indicolite"
+   ]
+  },
+  {
+   "Of": "Spodumene",
+   "Spread": {
+    "Digits": 17,
+    "Places": 3
+   },
+   "Stones": [
+    "spodumene"
+   ]
+  },
+  {
+   "Of": "Peridot",
+   "Spread": {
+    "Digits": 20,
+    "Places": 3
+   },
+   "Stones": [
+    "peridot"
+   ]
+  },
+  {
+   "Of": "Garnet (Almandine)",
+   "Spread": {
+    "Digits": 24,
+    "Places": 3
+   },
+   "Stones": [
+    "almandine"
+   ]
+  },
+  {
+   "Of": "Garnet (Pyrope)",
+   "Spread": {
+    "Digits": 27,
+    "Places": 3
+   },
+   "Stones": [
+    "pyrope"
+   ]
+  },
+  {
+   "Of": "Garnet (Hessonite)",
+   "Spread": {
+    "Digits": 28,
+    "Places": 3
+   },
+   "Stones": [
+    "hessonite",
+    "grossular"
+   ]
+  },
+  {
+   "Of": "Zircon",
+   "Spread": {
+    "Digits": 38,
+    "Places": 3
+   },
+   "Stones": [
+    "zircon"
+   ]
+  },
+  {
+   "Of": "Sphene",
+   "Spread": {
+    "Digits": 51,
+    "Places": 3
+   },
+   "Stones": [
+    "titanite"
+   ]
+  },
+  {
+   "Of": "Garnet (Demantoid)",
+   "Spread": {
+    "Digits": 57,
+    "Places": 3
+   },
+   "Stones": [
+    "demantoid",
+    "andradite"
+   ]
+  }
+ ]
+}
