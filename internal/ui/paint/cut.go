@@ -25,9 +25,9 @@ const (
 )
 
 var (
-	rayOfCut  = button{"One ray", RayOfCut, 0}
-	wholeCut  = button{"A cut stone", SeeCut, int(application.WholeCut)}
-	eachOfCut = button{"Each colour", SeeCut, int(application.EachColour)}
+	rayOfCut  = atlas.Button{Label: "One ray", Act: RayOfCut}
+	wholeCut  = atlas.Button{Label: "A cut stone", Act: SeeCut, At: int(application.WholeCut)}
+	eachOfCut = atlas.Button{Label: "Each colour", Act: SeeCut, At: int(application.EachColour)}
 )
 
 // Cut draws the light in a slice of a cut stone, the page the subject opens on. With Each colour it is one ray
@@ -39,14 +39,14 @@ func (p *Painter) Cut(h worded.Head, of application.CutPage) atlas.Drawn {
 	for i, step := range of.Steppers {
 		s.stepper(at.Slots[i], step.Stepper, asks{LessCut, step.At}, asks{MoreCut, step.At})
 	}
-	s.barred(at.Head, of.Heading)
+	s.Barred(at.Head, of.Heading)
 	s.figured(of.Rows, at.Rows)
 	s.told(of.Words, at.Words)
 	other := eachOfCut
 	if of.Colours {
-		other = button{"All the light", SeeCut, int(application.WholeCut)}
+		other = atlas.Button{Label: "All the light", Act: SeeCut, At: int(application.WholeCut)}
 	}
-	s.buttons(at.Buttons, button{"Another stone", SeeCut, int(application.CutStones)}, rayOfCut, other, button{"Reset", ResetCut, 0})
+	s.buttons(at.Buttons, atlas.Button{Label: "Another stone", Act: SeeCut, At: int(application.CutStones)}, rayOfCut, other, atlas.Button{Label: "Reset", Act: ResetCut})
 	return s.Finish(h)
 }
 

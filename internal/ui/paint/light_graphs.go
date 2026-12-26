@@ -149,7 +149,7 @@ func (p *Painter) ByColour(h worded.Head, of application.ColourPage) atlas.Drawn
 	}
 	s.asFigures(at, of)
 	s.told(of.Words, at.Words)
-	s.buttons(at.Buttons, toOneRay, toThrown, toCutStone, button{"Choose stones", SeeLight, int(application.ColourStones)})
+	s.buttons(at.Buttons, toOneRay, toThrown, toCutStone, atlas.Button{Label: "Choose stones", Act: SeeLight, At: int(application.ColourStones)})
 	return s.Finish(h)
 }
 
@@ -197,7 +197,7 @@ func (s *sheet) asFigures(at layout.ByColour, of application.ColourPage) {
 		}
 	}
 	for i, r := range at.Heads {
-		s.barred(r, []string{"Index at that colour", "Spread of the colours"}[i])
+		s.Barred(r, []string{"Index at that colour", "Spread of the colours"}[i])
 		var rows []worded.Row
 		for _, stone := range of.Stones {
 			rows = append(rows, worded.Plain(stone.Name, []string{stone.Index, stone.Spread}[i]))

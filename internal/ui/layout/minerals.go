@@ -22,27 +22,27 @@ type Mineral struct {
 	Formula   atlas.Column
 	Foot      int // the lowest that stands beside the photograph
 	Rows      Figured
-	Words     Passage
+	Words     atlas.Passage
 	Gemstones Band
 }
 
 func (g *Geometry) minerals() {
 	const headY, headH = 146, 52
-	x, w := g.across()
+	x, w := g.Across()
 	n, starts := 11, []int{0, 380, 1010, 1380}
 	one := Mineral{Photo: rect(x, atlas.PageTop, 620, 520), Formula: atlas.Column{X: 680, Room: 336, TitleY: 220}, Foot: 670,
 		Rows:      Figured{Column: atlas.Column{X: 1030, Room: 1090, TitleY: 196}, Step: 54, Limit: 790},
-		Words:     Passage{Column: atlas.Column{X: x, Room: 960, TitleY: 736}, Foot: g.end(), Px: atlas.SmallPx},
-		Gemstones: banded(image.Rect(1030, 800, 2120, g.end()))}
+		Words:     atlas.Passage{Column: atlas.Column{X: x, Room: 960, TitleY: 736}, Foot: g.End(), Px: atlas.SmallPx},
+		Gemstones: banded(image.Rect(1030, 800, 2120, g.End()))}
 	if !g.Wide() {
 		n, starts = 15, []int{0, 300, 800, 1110}
 		one = Mineral{Photo: rect(x, atlas.PageTop, 620, 500), Formula: atlas.Column{X: 710, Room: 850, TitleY: 220}, Foot: 650,
 			Rows:      Figured{Column: atlas.Column{X: x, Room: w, TitleY: 716}, Step: 54, Limit: 1360},
-			Words:     Passage{Column: atlas.Column{X: 710, Room: 850}, Foot: 650, Px: atlas.KeyPx},
-			Gemstones: banded(image.Rect(x, 1384, x+w, g.end()))}
+			Words:     atlas.Passage{Column: atlas.Column{X: 710, Room: 850}, Foot: 650, Px: atlas.KeyPx},
+			Gemstones: banded(image.Rect(x, 1384, x+w, g.End()))}
 	}
 	m := Minerals{Head: rect(x, headY, w, headH), One: one}
-	m.Rows = atlas.Grid(image.Rect(x, m.Head.Max.Y, x+w, g.end()), 1, n, 0)
+	m.Rows = atlas.Grid(image.Rect(x, m.Head.Max.Y, x+w, g.End()), 1, n, 0)
 	const apart = 14
 	for i, from := range starts {
 		to := w + apart

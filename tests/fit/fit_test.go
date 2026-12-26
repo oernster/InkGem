@@ -8,6 +8,7 @@ import (
 	"remarkablepro-common/domain/surface"
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/testkit/atlaskit"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/screens"
 
@@ -29,7 +30,7 @@ type rig struct {
 func over(t *testing.T, test func(rig)) {
 	atlaskit.Over(t, 1, func(f atlaskit.Fit, l surface.Layout, _ int) {
 		d := application.Open(testkit.Sources(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, &commonkit.Log{})
-		test(rig{f, d, paint.New(layout.For(l), f.Fonts, screens.About{Title: "InkGem"}).Showing(paint.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}})})
+		test(rig{f, d, paint.New(layout.For(l), f.Fonts, screens.About{Title: "InkGem"}).Showing(atlas.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}})})
 	})
 }
 

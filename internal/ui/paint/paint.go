@@ -9,7 +9,6 @@ import (
 	"image"
 
 	worded "remarkablepro-common/application/atlas"
-	"remarkablepro-common/ui/album"
 	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
@@ -29,9 +28,8 @@ var Credits = []screens.Credit{
 // Painter draws frames in one layout's geometry.
 type Painter struct {
 	*atlas.Painter
-	g layout.Geometry
-	// The photographs last shown; nil before Showing.
-	whole, small *album.Album[string]
+	g           layout.Geometry
+	photographs *atlas.Photographs // nil before Showing
 }
 
 // New is a painter drawing in g with fonts for the app about describes.

@@ -12,7 +12,6 @@ import (
 
 	"inkgem/internal/application"
 	"inkgem/internal/domain/crystals"
-	"inkgem/internal/ui/theme"
 )
 
 // What a tap on a page of crystals asks for.
@@ -42,32 +41,6 @@ const (
 	smallest  = atlas.LeastPx
 )
 
-// chosen draws a button whose label may be smaller than other buttons' where its place is
-// narrow or on two lines where it is narrower; one that is on is white on black.
-func (s *sheet) chosen(r image.Rectangle, label string, on bool, act atlas.Act, at int) {
-	const inside = 15
-	room := r.Dx() - inside - inside
-	px := s.Fitting(label, room, canvas.SansBold, cardPx, smallest)
-	switch fits := s.WidthOf(label, px, canvas.SansBold) <= room; {
-	case on:
-		if !fits {
-			s.Cut = append(s.Cut, label)
-		}
-		screens.ButtonOn(s.Canvas, r, label, px)
-	case fits:
-		screens.Button(s.Canvas, r, label, px)
-	default:
-		s.card(r)
-		s.inTwo(label, image.Pt(r.Min.X+r.Dx()/2, r.Min.Y+r.Dy()/2), room, px, canvas.SansBold, canvas.Middle)
-	}
-	s.Spot(r, act, at)
-}
-
-// card draws the box of one thing on a page of them.
-func (s *sheet) card(r image.Rectangle) {
-	s.Panel(r, 0, screens.ButtonEdge, theme.White, theme.Black)
-}
-
 // crystalsTitle draws a page's title; it answers where it ends.
 func (s *sheet) crystalsTitle(words string) int {
 	at := s.g.Crystals.Title
@@ -81,15 +54,15 @@ func (p *Painter) Systems(h worded.Head, title string, of []application.SystemCa
 	s.crystalsTitle(title)
 	for i, card := range of {
 		r := at.Systems[i]
-		s.card(r)
+		s.Card(r)
 		if at.Beside > 0 {
 			s.systemBeside(r, card, at.Beside)
 		} else {
 			s.systemOver(r, card)
 		}
 	}
-	s.chosen(at.Halves[0], toLattices, false, OpenLattices, 0)
-	s.chosen(at.Halves[1], toStructures, false, OpenStructures, 0)
+	s.Choice(at.Halves[0], toLattices, false, OpenLattices, 0)
+	s.Choice(at.Halves[1], toStructures, false, OpenStructures, 0)
 	return s.Finish(h)
 }
 
@@ -129,7 +102,7 @@ func (p *Painter) Lattices(h worded.Head, of application.LatticesPage) atlas.Dra
 	end := s.crystalsTitle(of.Title)
 	for i, l := range of.Of {
 		r := at.Lattices[i]
-		s.card(r)
+		s.Card(r)
 		DrawLattice(s.Canvas, image.Rect(r.Min.X+side, r.Min.Y+top, r.Max.X-side, r.Max.Y-words), l)
 		mid, room := r.Min.X+r.Dx()/2, r.Dx()-edge
 		s.Label(l.System.String(), image.Pt(mid, r.Max.Y-nameUp), room, underPx, canvas.SansBold, canvas.Middle)
@@ -143,8 +116,8 @@ func (p *Painter) Lattices(h worded.Head, of application.LatticesPage) atlas.Dra
 		x := end + to
 		s.Para(of.Brief, image.Pt(x, at.Title.TitleY-lineUp), at.Title.X+at.Title.Room-x, most, smallest, near)
 	}
-	s.chosen(at.Halves[0], toSystems, false, OpenSystems, 0)
-	s.chosen(at.Halves[1], toStructures, false, OpenStructures, 0)
+	s.Choice(at.Halves[0], toSystems, false, OpenSystems, 0)
+	s.Choice(at.Halves[1], toStructures, false, OpenStructures, 0)
 	return s.Finish(h)
 }
 
@@ -163,19 +136,19 @@ func (p *Painter) Structures(h worded.Head, of application.StructuresPage, page 
 	from, to := screens.OnPage(len(of.Of), each, page)
 	for i := from; i < to; i++ {
 		r, one := at.Structures[i-from], &of.Of[i]
-		s.card(r)
+		s.Card(r)
 		DrawCrystal(s.Canvas, image.Rect(r.Min.X+side, r.Min.Y+top, r.Max.X-side, r.Max.Y-words), crystals.Drawing{Structure: one, System: one.System, Crystal: true})
 		s.Label(one.Name, image.Pt(r.Min.X+r.Dx()/2, r.Max.Y-nameUp), r.Dx()-side, cardPx, canvas.SansBold, canvas.Middle)
 		s.Spot(r, OpenStructure, i)
 	}
-	s.chosen(at.Quarters[0], toSystems, false, OpenSystems, 0)
-	s.chosen(at.Quarters[1], toLattices, false, OpenLattices, 0)
+	s.Choice(at.Quarters[0], toSystems, false, OpenSystems, 0)
+	s.Choice(at.Quarters[1], toLattices, false, OpenLattices, 0)
 	place := at.Quarters[2] // it answers no tap, so it is no button
 	s.Label(fmt.Sprintf("%d of %d", page+1, pages), image.Pt(place.Min.X+place.Dx()/2, place.Min.Y+placeDown), place.Dx(), cardPx, canvas.SansBold, canvas.Middle)
 	if page < pages-1 {
-		s.chosen(at.Quarters[3], "Next", false, atlas.Turn, page+1)
+		s.Choice(at.Quarters[3], "Next", false, atlas.Turn, page+1)
 	} else {
-		s.chosen(at.Quarters[3], "First page", false, atlas.Turn, 0)
+		s.Choice(at.Quarters[3], "First page", false, atlas.Turn, 0)
 	}
 	return s.Finish(h)
 }
@@ -204,7 +177,7 @@ func (p *Painter) Crystal(h worded.Head, of application.CrystalPage, says string
 		rowLeast                   = 48
 	)
 	s, at := p.head(h), p.g.Crystals
-	s.card(at.Drawing)
+	s.Card(at.Drawing)
 	r := at.Drawing.Inset(inside)
 	s.crystalNamed(of, at.Of)
 	y := at.Of.TitleY + rowsDown
@@ -287,19 +260,19 @@ func (s *sheet) crystalButtons(of application.CrystalPage, says string) {
 	at := s.g.Crystals
 	strip := at.Quarters
 	if of.Structure == nil {
-		s.chosen(strip[0], toSystems, false, OpenSystems, 0)
-		s.chosen(strip[1], toLattices, false, OpenLattices, 0)
-		s.chosen(strip[2], toStructures, false, OpenStructures, 0)
+		s.Choice(strip[0], toSystems, false, OpenSystems, 0)
+		s.Choice(strip[1], toLattices, false, OpenLattices, 0)
+		s.Choice(strip[2], toStructures, false, OpenStructures, 0)
 	} else {
 		strip = at.Strip
 		s.Arrow(at.Earlier, -1, of.Earlier, atlas.Move, -1)
 		s.Arrow(at.Later, 1, of.Later, atlas.Move, 1)
-		s.chosen(strip[0], "From a corner", of.Corner, SeeFrom, 1)
-		s.chosen(strip[1], "Straight on", !of.Corner, SeeFrom, 0)
-		s.chosen(strip[2], of.Size, false, AnotherSize, 0)
+		s.Choice(strip[0], "From a corner", of.Corner, SeeFrom, 1)
+		s.Choice(strip[1], "Straight on", !of.Corner, SeeFrom, 0)
+		s.Choice(strip[2], of.Size, false, AnotherSize, 0)
 	}
 	if last := strip[len(strip)-1]; of.Mineral != "" {
-		s.chosen(last, of.Mineral, false, OpenMineral, 0)
+		s.Choice(last, of.Mineral, false, OpenMineral, 0)
 	} else {
 		s.ReadIt(last, says)
 	}

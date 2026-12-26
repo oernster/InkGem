@@ -54,7 +54,7 @@ func (p *Painter) Measures(h worded.Head, of application.MeasuresPage) atlas.Dra
 	}
 	s.rays(at.Rays, of.Rays)
 	s.colours(at.Colour, of.Colour)
-	s.buttons(at.Buttons, button{"Clear all", ClearMeasured, 0}, button{"What fits", SeeWhatFits, 0})
+	s.buttons(at.Buttons, atlas.Button{Label: "Clear all", Act: ClearMeasured}, atlas.Button{Label: "What fits", Act: SeeWhatFits})
 	return s.Finish(h)
 }
 
@@ -150,7 +150,7 @@ func (p *Painter) Entry(h worded.Head, of application.EntryPage) atlas.Drawn {
 	if of.Refused != "" {
 		s.Warn(of.Refused, image.Pt(at.Refused.X, at.Refused.TitleY), at.Refused.Room, refusedLines)
 	}
-	s.buttons(at.Buttons, button{"Leave it as it was", LeaveTyped, 0}, button{of.Without, WithoutTyped, 0}, button{"Set it", PutTyped, 0})
+	s.buttons(at.Buttons, atlas.Button{Label: "Leave it as it was", Act: LeaveTyped}, atlas.Button{Label: of.Without, Act: WithoutTyped}, atlas.Button{Label: "Set it", Act: PutTyped})
 	return s.Finish(h)
 }
 

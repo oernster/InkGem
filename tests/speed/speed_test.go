@@ -63,4 +63,4 @@ func BenchmarkPages(b *testing.B) {
 }
 
 // pictures are the real photographs.
-var pictures = paint.Pictures{Read: packed.GemPicture, Log: log.Default()}
+var pictures = atlas.Pictures{Read: packed.GemPicture, Log: log.Default()}

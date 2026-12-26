@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	commonkit "remarkablepro-common/testkit"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/screens"
 
 	"inkgem"
-	"inkgem/internal/ui/paint"
 	"inkgem/internal/ui/shot"
 	"inkgem/testkit"
 )
@@ -20,7 +20,7 @@ func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pictures := paint.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}}
+	pictures := atlas.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}}
 	shots, err := shot.Draw(testkit.Sources(), pictures, about, &commonkit.Log{})
 	if err != nil {
 		t.Fatal(err)

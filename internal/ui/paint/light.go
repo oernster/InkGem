@@ -27,10 +27,10 @@ const (
 )
 
 var (
-	toOneRay   = button{"One ray", SeeLight, int(application.OneRay)}
-	toThrown   = button{"Thrown back", SeeLight, int(application.ThrownBack)}
-	toByColour = button{"By colour", SeeLight, int(application.ByColour)}
-	toCutStone = button{"A cut stone", CutLight, 0}
+	toOneRay   = atlas.Button{Label: "One ray", Act: SeeLight, At: int(application.OneRay)}
+	toThrown   = atlas.Button{Label: "Thrown back", Act: SeeLight, At: int(application.ThrownBack)}
+	toByColour = atlas.Button{Label: "By colour", Act: SeeLight, At: int(application.ByColour)}
+	toCutStone = atlas.Button{Label: "A cut stone", Act: CutLight}
 )
 
 // Light draws one ray meeting the surface of a stone, the page the subject opens on
@@ -46,7 +46,7 @@ func (p *Painter) Light(h worded.Head, of application.RayPage) atlas.Drawn {
 	s.stepper(at.Steppers[1], of.Wave, asks{ShiftLight, -1}, asks{ShiftLight, 1})
 	s.figured(of.Rows, at.Rows)
 	s.told(of.Words+" "+of.Whose, at.Words)
-	s.buttons(at.Buttons, toThrown, toByColour, toCutStone, button{"Reset", ResetLight, 0})
+	s.buttons(at.Buttons, toThrown, toByColour, toCutStone, atlas.Button{Label: "Reset", Act: ResetLight})
 	return s.Finish(h)
 }
 

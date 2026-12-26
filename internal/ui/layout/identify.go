@@ -59,7 +59,7 @@ type NumberPad struct {
 func (p NumberPad) Keys() []keys.Key { return keys.Figures(p.Board, false) }
 
 func (g *Geometry) identify() {
-	x, w := g.across()
+	x, w := g.Across()
 	at := Identify{Title: atlas.Column{X: x, Room: w, TitleY: 206}, Buttons: g.buttonsUp(2), Pad: g.numberPad(), Fits: g.fits()}
 	g.measured(&at)
 	g.Identify = at
@@ -76,7 +76,7 @@ func (g *Geometry) measured(at *Identify) {
 		clearW, clearH       = 180, 88
 		figureH              = 92 // of a stepper whose figure is a button
 	)
-	x, w := g.across()
+	x, w := g.Across()
 	// How tall the readings are together, where a reading's words stand in it and where its
 	// steppers start; then the colours in a row.
 	tall, nameY, howY, value, valueW, off, offW, answers, colours := 692, 62, 112, 660, 430, 442, 380, 440, 4
@@ -100,7 +100,7 @@ func (g *Geometry) measured(at *Identify) {
 		Answers: atlas.Grid(rect(x+answers, y+(raysH-button)/2, w-answers-right, button), int(gems.Two)+1, 1, between),
 	}
 	y += raysH + gap
-	box := image.Rect(x, y, x+w, g.end())
+	box := image.Rect(x, y, x+w, g.End())
 	at.Colour = Coloured{Box: box, Name: atlas.Column{X: x + inside, Room: noteX - inside, TitleY: y + wordsDown}, NoteX: x + noteX}
 	in := image.Rect(x+inside, y+coloursDown, x+w-inside, box.Max.Y-between)
 	at.Colour.Each = atlas.Grid(in, colours, int(gems.Colours)/colours, between)
@@ -108,7 +108,7 @@ func (g *Geometry) measured(at *Identify) {
 
 func (g *Geometry) numberPad() NumberPad {
 	const left, half, title, typed, tall, ranged = 1110, 1010, 206, 246, 150, 460
-	x, w := g.across()
+	x, w := g.Across()
 	p := NumberPad{
 		Title: atlas.Column{X: x, Room: w, TitleY: title}, Typed: rect(x, typed, w, tall), RangeY: ranged, Buttons: g.buttonsUp(3),
 		Board: rect(x, 510, w, 640), How: Told{atlas.Column{X: x, Room: w, TitleY: 1230}, 3, atlas.LongPx, atlas.LongStep},
@@ -139,11 +139,11 @@ type Fits struct {
 
 func (g *Geometry) fits() Fits {
 	const title, top, words, over = 200, 226, 38, 56 // over is from the rows to the words
-	x, w := g.across()
-	f := Fits{Title: atlas.Column{X: x, Room: w, TitleY: title}, Top: top, Foot: g.end() - 220, Names: 380, Many: 300, Mark: 206, Colour: 230, MostBeside: 3, Row: 100, Change: g.Pager.Rest}
+	x, w := g.Across()
+	f := Fits{Title: atlas.Column{X: x, Room: w, TitleY: title}, Top: top, Foot: g.End() - 220, Names: 380, Many: 300, Mark: 206, Colour: 230, MostBeside: 3, Row: 100, Change: g.Pager.Rest}
 	lines := 3
 	if g.Wide() {
-		f.Foot, f.Names, f.Many, f.Mark, f.Colour, f.Row, lines = g.end()-170, 520, 440, 220, 520, 90, 2
+		f.Foot, f.Names, f.Many, f.Mark, f.Colour, f.Row, lines = g.End()-170, 520, 440, 220, 520, 90, 2
 	}
 	f.Words = Told{atlas.Column{X: x, Room: w, TitleY: f.Foot + over}, lines, words, 50}
 	return f

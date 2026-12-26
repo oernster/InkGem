@@ -20,7 +20,7 @@ import (
 type adds func(name string, of atlas.Drawn)
 
 // Draw draws the screens over from with the photographs of pictures.
-func Draw(from application.Sources, pictures paint.Pictures, about screens.About, log logging.Logger) ([]shots.Shot, error) {
+func Draw(from application.Sources, pictures atlas.Pictures, about screens.About, log logging.Logger) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err

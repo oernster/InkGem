@@ -10,7 +10,6 @@ import (
 
 	"inkgem/internal/application"
 	"inkgem/internal/ui/layout"
-	"inkgem/internal/ui/theme"
 )
 
 // asks is what a place asks for: an act and what it is of.
@@ -48,30 +47,15 @@ func (s *sheet) choice(r image.Rectangle, label string, on bool, act atlas.Act, 
 	s.Spot(r, act, at)
 }
 
-// button is one along the foot of a page.
-type button struct {
-	label string
-	act   atlas.Act
-	at    int
-}
-
-func (s *sheet) buttons(at []image.Rectangle, of ...button) {
+func (s *sheet) buttons(at []image.Rectangle, of ...atlas.Button) {
 	for i, b := range of {
-		s.choice(at[i], b.label, false, b.act, b.at)
+		s.choice(at[i], b.Label, false, b.Act, b.At)
 	}
 }
 
 // told draws a passage and holds it to ending over a page's buttons.
 func (s *sheet) told(words string, at layout.Told) {
 	s.Para(words, image.Pt(at.X, at.TitleY), at.Room, at.Lines, at.Px, at.Step)
-}
-
-// barred draws a heading over figures, white on black.
-func (s *sheet) barred(r image.Rectangle, title string) {
-	const inside, up = 16, 13
-	s.Fill(r, theme.Black)
-	px := s.Fitting(title, r.Dx()-inside-inside, canvas.SansBold, atlas.KeyPx, atlas.AxisPx)
-	s.Say(title, image.Pt(r.Min.X+inside, r.Max.Y-up), px, canvas.SansBold, theme.White, canvas.Start)
 }
 
 // titled draws the line over a page's parts.
@@ -85,7 +69,7 @@ func (s *sheet) figured(rows []worded.Row, at layout.Figured) {
 }
 
 // stones draws the page a stone is chosen on, for either subject.
-func (p *Painter) stones(h worded.Head, of application.Stones, pick atlas.Act, back ...button) atlas.Drawn {
+func (p *Painter) stones(h worded.Head, of application.Stones, pick atlas.Act, back ...atlas.Button) atlas.Drawn {
 	s, at := p.head(h), p.g.Choices(len(of.Rows), len(back))
 	s.titled(of.Title, at.Title, titlePx)
 	s.Label(of.Words, image.Pt(at.Words.X, at.Words.TitleY), at.Words.Room, atlas.SmallPx, canvas.Sans, canvas.Start)

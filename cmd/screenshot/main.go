@@ -14,12 +14,12 @@ import (
 	"path/filepath"
 
 	"remarkablepro-common/infrastructure/pngfile"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/screens"
 
 	"inkgem"
 	"inkgem/internal/application"
 	"inkgem/internal/infrastructure/packed"
-	"inkgem/internal/ui/paint"
 	"inkgem/internal/ui/shot"
 )
 
@@ -49,7 +49,7 @@ func run(out string) error {
 	if err != nil {
 		return err
 	}
-	pictures := paint.Pictures{Read: packed.GemPicture, Log: log.Default()}
+	pictures := atlas.Pictures{Read: packed.GemPicture, Log: log.Default()}
 	shots, err := shot.Draw(application.Sources{Structures: structures, Optics: &indices, Stones: stones}, pictures, about, log.Default())
 	if err != nil {
 		return err

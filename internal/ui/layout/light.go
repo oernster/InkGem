@@ -70,24 +70,10 @@ const (
 	buttonH = 96
 )
 
-// across is where a page's parts start and how wide they are.
-func (g *Geometry) across() (x, w int) {
-	if g.Wide() {
-		return atlas.Margin, g.Room()
-	}
-	return atlas.Side, atlas.SideRoom
-}
-
 // buttonsUp are n buttons along the foot of a page.
 func (g *Geometry) buttonsUp(n int) []image.Rectangle {
-	x, w := g.across()
+	x, w := g.Across()
 	return atlas.Row(x, g.Pager.Earlier.Min.Y, w, buttonH, n)
-}
-
-// end is the lowest a page's parts over its buttons reach.
-func (g *Geometry) end() int {
-	const over = 22
-	return g.Pager.Earlier.Min.Y - over
 }
 
 func (g *Geometry) light() {
@@ -169,14 +155,14 @@ type Choices struct {
 // Choices places them.
 func (g Geometry) Choices(n, buttons int) Choices {
 	const title, words, top, wide, tall, tallest = 206, 262, 300, 4, 3, 130
-	x, w := g.across()
+	x, w := g.Across()
 	c := Choices{Title: atlas.Column{X: x, Room: w, TitleY: title}, Words: atlas.Column{X: x, Room: w, TitleY: words}, Buttons: g.buttonsUp(buttons)}
 	over := tall
 	if g.Wide() {
 		over = wide
 	}
 	down := (n + over - 1) / over
-	h := min(tallest*down, g.end()-top)
+	h := min(tallest*down, g.End()-top)
 	c.Stones = atlas.Grid(rect(x, top, w, h), over, down, beside)[:n]
 	return c
 }

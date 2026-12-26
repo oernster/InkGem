@@ -38,17 +38,17 @@ func (p *Painter) Minerals(h worded.Head, of application.MineralsPage, page int)
 	for i, name := range columnNames {
 		s.Say(name, image.Pt(at.Columns[i].X+inside, at.Head.Max.Y-up), underPx, canvas.SansBold, theme.White, canvas.Start)
 	}
-	turn := turned(len(of.Rows), len(at.Rows), page, of.Chosen)
-	for i, row := range of.Rows[turn.from:turn.to] {
+	turn := atlas.PlaceIn(len(of.Rows), len(at.Rows), page, of.Chosen)
+	for i, row := range of.Rows[turn.From:turn.To] {
 		r := at.Rows[i]
 		s.listedIn(r, at.Columns[0], row.Name, namePx, canvas.SansBold)
 		s.listedIn(r, at.Columns[1], row.Formula, listPx, canvas.Sans)
 		s.listedIn(r, at.Columns[2], row.System, listPx, canvas.Sans)
 		s.listedIn(r, at.Columns[3], s.gemstonesIn(row, at.Columns[3].Room), listPx, canvas.Sans)
-		s.ruled(r.Min.X, r.Max.X, r.Max.Y)
+		s.Ruled(r.Min.X, r.Max.X, r.Max.Y)
 		s.Spot(r, OpenMineralAt, row.At)
 	}
-	s.turning(turn, button{of.Order, SortMinerals, 0})
+	s.Turning(turn, atlas.Button{Label: of.Order, Act: SortMinerals})
 	return s.Finish(h)
 }
 
@@ -63,7 +63,7 @@ func (s *sheet) listedIn(r image.Rectangle, c atlas.Column, words string, px int
 	lines := s.linesOf(words, c.Room, listLines, &px, st)
 	if lines == nil {
 		px, step = smallest, near
-		if lines = s.parted(words, c.Room, px, st); len(lines) > r.Dy()/step {
+		if lines = s.Parted(words, c.Room, px, st); len(lines) > r.Dy()/step {
 			s.Cut = append(s.Cut, words)
 			lines = lines[:listLines]
 		}
@@ -107,17 +107,17 @@ func (p *Painter) Mineral(h worded.Head, of application.MineralPage, says string
 	} else {
 		s.builtUnder(of, y)
 	}
-	s.passages(of.Words, of.Must, words)
+	s.Passages(of.Words, of.Must, words)
 	s.Rows(of.Rows, at.Rows.Column, at.Rows.TitleY, at.Rows.Step, at.Rows.Limit, underPx)
 	p.itsGemstones(s, of, at.Gemstones)
-	buttons := []button{{label: allFigures, act: MineralFigures}}
+	buttons := []atlas.Button{{Label: allFigures, Act: MineralFigures}}
 	if of.Built != "" {
-		buttons = append(buttons, button{label: of.Built, act: ItsAtoms})
+		buttons = append(buttons, atlas.Button{Label: of.Built, Act: ItsAtoms})
 	}
 	if of.Light {
-		buttons = append(buttons, button{label: itsLight, act: RayInMineral})
+		buttons = append(buttons, atlas.Button{Label: itsLight, Act: RayInMineral})
 	}
-	s.stepped(buttons, says)
+	s.Stepped(buttons, says)
 	return s.Finish(h)
 }
 
@@ -135,7 +135,7 @@ func (s *sheet) madeOf(of application.MineralPage) int {
 		s.Label(of.Formula.Value, image.Pt(at.X, y), at.Room, px, canvas.SansBold, canvas.Start)
 	} else {
 		y = s.g.Minerals.One.Photo.Min.Y + partedPx
-		for i, l := range s.parted(of.Formula.Value, at.Room, partedPx, canvas.SansBold) {
+		for i, l := range s.Parted(of.Formula.Value, at.Room, partedPx, canvas.SansBold) {
 			if i > 0 {
 				y += partedStep
 			}
@@ -164,13 +164,13 @@ func (s *sheet) builtUnder(of application.MineralPage, y int) {
 
 // itsGemstones draws a mineral's gemstones, each of which opens its own page.
 func (p *Painter) itsGemstones(s *sheet, of application.MineralPage, at layout.Band) {
-	s.barred(at.Bar, "Its gemstones")
+	s.Barred(at.Bar, "Its gemstones")
 	if of.None != "" {
-		s.word(of.None, image.Rect(at.Bar.Min.X, at.Tiles[0].Min.Y, at.Bar.Max.X, at.Tiles[0].Max.Y))
+		s.Word(of.None, image.Rect(at.Bar.Min.X, at.Tiles[0].Min.Y, at.Bar.Max.X, at.Tiles[0].Max.Y))
 	}
 	p.tiled(s, of.Gemstones, at.Tiles, underPx, OpenGemstone)
 	if of.More != "" {
-		s.chosen(at.Tiles[len(at.Tiles)-1], of.More, false, MoreGemstones, 0)
+		s.Choice(at.Tiles[len(at.Tiles)-1], of.More, false, MoreGemstones, 0)
 	}
 }
 
@@ -178,19 +178,19 @@ func (p *Painter) itsGemstones(s *sheet, of application.MineralPage, at layout.B
 // its page, to its mineral's and to the light in it.
 func (p *Painter) Everything(h worded.Head, of application.SheetPage, page int, own SheetActs) atlas.Drawn {
 	s, at := p.head(h), p.g.Gemstones
-	turn := s.sheets(of.Groups, at.Columns, at.Foot, page)
-	buttons := []button{{label: of.Back, act: own.Back}}
+	turn := s.Sheets(of.Groups, at.Columns, at.Foot, page)
+	buttons := []atlas.Button{{Label: of.Back, Act: own.Back}}
 	if of.Mineral != "" {
-		buttons = append(buttons, button{label: of.Mineral, act: own.Mineral})
+		buttons = append(buttons, atlas.Button{Label: of.Mineral, Act: own.Mineral})
 	}
 	if of.Light {
-		buttons = append(buttons, button{label: itsLight, act: own.Light})
+		buttons = append(buttons, atlas.Button{Label: itsLight, Act: own.Light})
 	}
-	buttons = append(buttons, button{label: aboutFigures, act: atlas.Behind})
-	if turn.pages > 1 {
-		buttons = append(buttons, button{fmt.Sprintf("Page %d of %d", turn.page+1, turn.pages), atlas.Turn, (turn.page + 1) % turn.pages})
+	buttons = append(buttons, atlas.Button{Label: aboutFigures, Act: atlas.Behind})
+	if turn.Pages > 1 {
+		buttons = append(buttons, atlas.Button{Label: fmt.Sprintf("Page %d of %d", turn.Page+1, turn.Pages), Act: atlas.Turn, At: (turn.Page + 1) % turn.Pages})
 	}
-	s.pressed(s.g.Along(len(buttons)), buttons...)
+	s.Pressed(s.g.Along(len(buttons)), buttons...)
 	return s.Finish(h)
 }
 

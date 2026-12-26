@@ -80,7 +80,7 @@ func run() int {
 		log.Printf("%v", err)
 		return 1
 	}
-	pictures := paint.Pictures{Read: packed.GemPicture, Log: log}
+	pictures := atlas.Pictures{Read: packed.GemPicture, Log: log}
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()

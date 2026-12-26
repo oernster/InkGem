@@ -17,32 +17,32 @@ import (
 func (p *Painter) Beside(h worded.Head, of application.BesidePage) atlas.Drawn {
 	const inside, top, edge = 10, 6, 10
 	s, at := p.head(h), p.g.Gemstones.Beside
-	likenesses, places := make([]application.Likeness, len(of.Of)), make([]image.Rectangle, len(of.Of))
+	shown := make([]atlas.Shown, len(of.Of))
 	for i, stone := range of.Of {
 		r := at.Heads[i]
-		likenesses[i], places[i] = stone.Likeness, image.Rect(r.Min.X+inside, r.Min.Y+top, r.Max.X-inside, r.Min.Y+at.Photo)
+		shown[i] = s.likeness(stone.Likeness, image.Rect(r.Min.X+inside, r.Min.Y+top, r.Max.X-inside, r.Min.Y+at.Photo))
 	}
-	s.likenesses(p.small, likenesses, places, true)
+	s.Photographs(p.photographs, true, true, shown...)
 	for i, stone := range of.Of {
 		r := at.Heads[i]
-		s.inTwo(stone.Name, image.Pt(r.Min.X+r.Dx()/2, at.NameY), r.Dx()-edge, atlas.KindPx, canvas.SansBold, canvas.Middle)
+		s.InTwo(stone.Name, image.Pt(r.Min.X+r.Dx()/2, at.NameY), r.Dx()-edge, atlas.KindPx, canvas.SansBold, canvas.Middle)
 		s.Spot(r, TapBeside, i)
 	}
 	if of.More && of.Asks == "" {
 		const across, tall = 20, 130
 		r := at.Heads[len(of.Of)]
 		mid := r.Min.Y + r.Dy()/2
-		s.chosen(image.Rect(r.Min.X+across, mid-tall/2, r.Max.X-across, mid+tall/2), "Add a stone", false, AddBeside, 0)
+		s.Choice(image.Rect(r.Min.X+across, mid-tall/2, r.Max.X-across, mid+tall/2), "Add a stone", false, AddBeside, 0)
 	}
 	s.asked(of.Asks, at.Side)
 	s.compared(of.Rows)
 	switch {
 	case of.Asks != "":
-		s.pressed(s.g.Along(1), button{screens.BackLabel, BackToBeside, 0})
+		s.Pressed(s.g.Along(1), atlas.Button{Label: screens.BackLabel, Act: BackToBeside})
 	case of.Fewer:
-		s.pressed(s.g.Along(3), button{"Change a stone", ChangeOne, 0}, button{"Take one away", TakeOneAway, 0}, button{rankThem, SeeRanking, 0})
+		s.Pressed(s.g.Along(3), atlas.Button{Label: "Change a stone", Act: ChangeOne}, atlas.Button{Label: "Take one away", Act: TakeOneAway}, atlas.Button{Label: rankThem, Act: SeeRanking})
 	default:
-		s.pressed(s.g.Along(2), button{"Change a stone", ChangeOne, 0}, button{rankThem, SeeRanking, 0})
+		s.Pressed(s.g.Along(2), atlas.Button{Label: "Change a stone", Act: ChangeOne}, atlas.Button{Label: rankThem, Act: SeeRanking})
 	}
 	return s.Finish(h)
 }
@@ -121,7 +121,7 @@ func (s *sheet) linesOf(words string, room, most int, px *int, st canvas.Style) 
 		*px = size
 		return []string{words}
 	}
-	if lines := s.parted(words, room, smallPx, st); len(lines) <= most {
+	if lines := s.Parted(words, room, smallPx, st); len(lines) <= most {
 		*px = smallPx
 		return lines
 	}
@@ -135,17 +135,17 @@ func (p *Painter) Ranked(h worded.Head, of application.RankedPage, page int) atl
 	const parts, up, down, tick = 100, 22, 78, 20
 	s, at := p.head(h), p.g.Gemstones.Ranked
 	for f, choice := range of.Choices {
-		s.chosen(at.Choices[f], choice.Name, choice.On, RankBy, f)
+		s.Choice(at.Choices[f], choice.Name, choice.On, RankBy, f)
 	}
 	along := func(v float64) int { return at.Bars[0] + int(v*float64(at.Bars[1]-at.Bars[0])) }
-	turn := turned(len(of.Rows), len(at.Rows), page, of.Chosen)
-	foot := at.Rows[turn.to-turn.from-1].Max.Y
+	turn := atlas.PlaceIn(len(of.Rows), len(at.Rows), page, of.Chosen)
+	foot := at.Rows[turn.To-turn.From-1].Max.Y
 	for _, t := range of.Ticks {
 		x := along(t.At)
 		s.Fill(image.Rect(x, at.Rows[0].Min.Y-tick, x+2, foot), theme.Line)
 		s.Label(t.Label, image.Pt(x, at.TicksY), at.Bars[1]-at.Bars[0], smallPx, canvas.Sans, canvas.Middle)
 	}
-	for i, row := range of.Rows[turn.from:turn.to] {
+	for i, row := range of.Rows[turn.From:turn.To] {
 		r := at.Rows[i]
 		bar := image.Rect(along(0), r.Min.Y+r.Dy()*up/parts, along(row.Low), r.Min.Y+r.Dy()*down/parts)
 		reach := bar
@@ -155,8 +155,8 @@ func (p *Painter) Ranked(h worded.Head, of application.RankedPage, page int) atl
 		s.rankedWords(row, r, bar, reach)
 		s.Spot(r, OpenGemstone, row.At)
 	}
-	s.passages([]string{of.Words}, 1, at.Words)
-	s.turning(turn, button{of.Order, TurnRanking, 0})
+	s.Passages([]string{of.Words}, 1, at.Words)
+	s.Turning(turn, atlas.Button{Label: of.Order, Act: TurnRanking})
 	return s.Finish(h)
 }
 
@@ -177,7 +177,7 @@ func (s *sheet) rankedWords(row application.RankedRow, r, bar, reach image.Recta
 	mid := r.Min.Y + r.Dy()/2
 	y := mid + screens.LabelDrop(most)
 	room := s.g.Gemstones.Ranked.Bars[0] - r.Min.X - named
-	s.inTwo(row.Name, image.Pt(r.Min.X, mid), room, most, canvas.SansBold, canvas.Start)
+	s.InTwo(row.Name, image.Pt(r.Min.X, mid), room, most, canvas.SansBold, canvas.Start)
 	s.Shrunk(row.Value, image.Pt(r.Max.X, y), r.Max.X-s.g.Gemstones.Ranked.Bars[1]-named, canvas.SansBold, canvas.End, most, smallest)
 	if row.Of == "" {
 		return
