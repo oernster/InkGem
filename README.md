@@ -19,7 +19,7 @@ The others are [a page of the gemstones](cmd/screenshot/testdata/inkgem-gemstone
 [what fits it](cmd/screenshot/testdata/inkgem-identify-fits-landscape.png). Grey boxes in them
 stand where the app shows photographs.*
 
-Explore the science of gemstones and minerals: an atlas for the reMarkable Paper Pro.
+Explore the science of gemstones and minerals on the reMarkable Paper Pro.
 Its figures and photographs are built in, so it needs no network.
 
 > **Commercial licences available.** InkGem is free and open source under
