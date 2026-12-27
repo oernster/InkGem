@@ -230,15 +230,8 @@ func (d *Desk) CopyMine() {
 	d.page.Collection.View = MyCopy
 }
 
-// CopiedPage says where the copy is and what it is. Short is what is missing from it, if
-// anything.
-type CopiedPage struct {
-	Title, Where, Path, Short string
-	Says                      []string
-}
-
 // TheCopied is that page.
-func (d *Desk) TheCopied() CopiedPage {
+func (d *Desk) TheCopied() atlas.Copied {
 	where := "All " + howMany(d.mine.copied.stones, "stone", "stones") + " are in one file on this tablet:"
 	if d.mine.copied.stones == 1 {
 		where = "Your stone is in a file on this tablet:"
@@ -247,11 +240,8 @@ func (d *Desk) TheCopied() CopiedPage {
 	if n := d.mine.copied.short; n > 0 {
 		short = "The notes of " + howMany(n, "stone", "stones") + " could not be read. They are not in it."
 	}
-	return CopiedPage{Title: "Your collection is copied", Where: where, Path: d.mine.copied.path, Short: short, Says: []string{
-		"It opens in any web browser, with every figure, your handwriting as you wrote it and the pages of notes.",
-		"Fetch it over the cable or your own network, the way InkGem was put on this tablet. InkGem sends it nowhere.",
-		"Copying again writes the file afresh. Your collection itself stays as it is.",
-	}}
+	return atlas.Copied{Title: "Your collection is copied", Where: where, Path: d.mine.copied.path, Short: short, Says: atlas.CopySays("InkGem",
+		"every figure, your handwriting as you wrote it and the pages of notes", "Your collection itself stays as it is.")}
 }
 
 var _ atlas.Keyed[Page] = collectionTopic{} // its notes are found by their key

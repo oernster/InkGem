@@ -3,6 +3,7 @@
 package collection
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -135,7 +136,7 @@ func (s wireStone) stone() collection.Stone {
 // number, so that the file they are from is set aside and not written over.
 func (w *wire) UnmarshalJSON(raw []byte) error {
 	type plain wire
-	if err := unmarshal(raw, (*plain)(w)); err != nil {
+	if err := json.Unmarshal(raw, (*plain)(w)); err != nil {
 		return err
 	}
 	seen := map[int]bool{}

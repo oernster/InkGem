@@ -34,7 +34,6 @@ type Collection struct {
 	Colours []image.Rectangle
 	Words   TypedWords
 	Removal Removal
-	Copied  Copied
 	// Two are the buttons of a page that sets one thing.
 	Two []image.Rectangle
 }
@@ -70,15 +69,6 @@ type Removal struct {
 	With         Told
 }
 
-// Copied says where the copy is; Says are each on lines of their own from the first of them.
-type Copied struct {
-	Title, Where atlas.Column
-	Path         image.Rectangle
-	PathPx       int
-	Says         Told
-	Apart        int
-}
-
 // The size of a stone's boxes in their own units, the same both ways up so that what is written
 // in one fits the other.
 const (
@@ -93,7 +83,7 @@ func (g *Geometry) collection() {
 		Title: atlas.Column{X: x, Room: w, TitleY: title}, Cells: g.stoneCells(), One: g.oneStone(), Words: g.typedWords(),
 		Empty:   Told{atlas.Column{X: x, Room: w, TitleY: 300}, 4, atlas.ReadPx, 72},
 		Removal: Removal{Name: rect(x, 250, w, 260), Called: atlas.Column{X: x, Room: w, TitleY: 590}, Bare: atlas.Column{X: x, Room: w, TitleY: 300}, With: Told{atlas.Column{X: x, Room: w, TitleY: 80}, 3, atlas.LongPx, atlas.LongStep}},
-		Copied:  g.copied(), Two: g.Along(2),
+		Two:     g.Along(2),
 	}
 	const top, apart, shapesTall, coloursTall = 250, 18, 1000, 460
 	shapes, colours, tall := 5, 4, 1
@@ -184,15 +174,4 @@ func (g *Geometry) typedWords() TypedWords {
 	board := keys.Tall(keys.Writing)
 	return TypedWords{Typed: rect(x, typed, w, tall), Says: Told{atlas.Column{X: x, Room: w, TitleY: says}, 2, atlas.LongPx, atlas.LongStep},
 		Keys: keys.Board(image.Pt(x, g.End()-over-board), w, keys.Writing)}
-}
-
-func (g *Geometry) copied() Copied {
-	const title, where, path, tall, says, px = 230, 330, 414, 130, 634, 52
-	x, w := g.Across()
-	at := Copied{Title: atlas.Column{X: x, Room: w, TitleY: title}, Where: atlas.Column{X: x, Room: w, TitleY: where}, Path: rect(x, path, w, tall), PathPx: px,
-		Says: Told{atlas.Column{X: x, Room: w, TitleY: says}, 4, atlas.LongPx, 60}, Apart: 92}
-	if !g.Wide() {
-		at.PathPx = 48
-	}
-	return at
 }

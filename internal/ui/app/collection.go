@@ -28,7 +28,7 @@ type collectionPainter interface {
 	ShapesOfMine(h worded.Head, now collection.Shape) atlas.Drawn
 	ColoursOfMine(h worded.Head, now gems.Colour) atlas.Drawn
 	Removal(h worded.Head, of application.RemovalPage) atlas.Drawn
-	CopyMade(h worded.Head, of application.CopiedPage) atlas.Drawn
+	CopyMade(h worded.Head, of worded.Copied) atlas.Drawn
 }
 
 func (a *pages) collection(p Painter, _ string) atlas.Drawn {

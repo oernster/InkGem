@@ -263,21 +263,8 @@ func (p *Painter) Removal(h worded.Head, of application.RemovalPage) atlas.Drawn
 }
 
 // CopyMade says where the copy of the collection is (FR-084).
-func (p *Painter) CopyMade(h worded.Head, of application.CopiedPage) atlas.Drawn {
-	const inside, down, dot, up, indent, wherePx = 40, 84, 9, 15, 50, 46
-	s, at := p.head(h), p.g.Collection.Copied
-	s.titled(of.Title, at.Title, atlas.TitlePx)
-	s.Shrunk(of.Where, image.Pt(at.Where.X, at.Where.TitleY), at.Where.Room, canvas.Sans, canvas.Start, wherePx, atlas.LeastPx)
-	s.Card(at.Path)
-	s.Shrunk(of.Path, image.Pt(at.Path.Min.X+inside, at.Path.Min.Y+down), at.Path.Dx()-inside-inside, canvas.SansBold, canvas.Start, at.PathPx, atlas.LeastPx)
-	y := at.Says.TitleY
-	for _, words := range of.Says {
-		s.Disc(float64(at.Says.X+dot+dot/2), float64(y-up), dot, theme.Black)
-		y = s.Para(words, image.Pt(at.Says.X+indent, y), at.Says.Room-indent, at.Says.Lines, at.Says.Px, at.Says.Step) + at.Apart
-	}
-	if of.Short != "" {
-		s.Warn(of.Short, image.Pt(at.Says.X, y), at.Says.Room, at.Says.Lines)
-	}
-	s.Pressed(s.g.Along(1), atlas.Button{Label: "Back to my collection", Act: atlas.Go, At: atlas.NavFirst})
+func (p *Painter) CopyMade(h worded.Head, of worded.Copied) atlas.Drawn {
+	s := p.head(h)
+	s.Copied(of, atlas.Button{Label: "Back to my collection", Act: atlas.Go, At: atlas.NavFirst})
 	return s.Finish(h)
 }

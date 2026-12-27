@@ -66,7 +66,7 @@ func (p drawn) Removal(h worded.Head, of application.RemovalPage) atlas.Drawn {
 	return p.Said(p.Painter.Removal(h, of), "remove: %s", of.Called)
 }
 
-func (p drawn) CopyMade(h worded.Head, of application.CopiedPage) atlas.Drawn {
+func (p drawn) CopyMade(h worded.Head, of worded.Copied) atlas.Drawn {
 	return p.Said(p.Painter.CopyMade(h, of), "copied: %s", of.Path)
 }
 
