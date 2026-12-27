@@ -123,7 +123,7 @@ func (d *Desk) cellPage() CrystalPage {
 	return CrystalPage{
 		Drawing: of, Name: name, Seen: "a cell of its system",
 		Rows:  []atlas.Row{atlas.Plain("Crystal system", of.System.String()), atlas.Plain("Its rule", of.System.Rule())},
-		Words: "The atlas holds no record of where the atoms of " + strings.ToLower(name) + " stand, so its atoms are not drawn. This is a cell of its crystal system with a point at each corner; it has none of the mineral's own lengths.",
+		Words: "InkGem holds no record of where the atoms of " + strings.ToLower(name) + " stand, so its atoms are not drawn. This is a cell of its crystal system with a point at each corner; it has none of the mineral's own lengths.",
 	}
 }
 

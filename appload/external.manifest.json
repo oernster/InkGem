@@ -1,7 +1,7 @@
 {
   "id": "inkgem",
   "name": "InkGem",
-  "description": "An atlas of gemstones and minerals: what they are made of, their crystals and what they do to light, with notes by hand.",
+  "description": "A cabinet of gemstones and minerals: what they are made of, their crystals and what they do to light, with notes by hand.",
   "application": "inkgem",
   "qtfb": true,
   "supportsRotation": true

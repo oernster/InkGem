@@ -7,7 +7,7 @@ document and all 36 of its drawings the same day.
 
 ### 1.1 Purpose
 
-An atlas of gemstones and minerals for the reMarkable Paper Pro. It lets the reader go from
+A cabinet of gemstones and minerals for the reMarkable Paper Pro. It lets the reader go from
 a gemstone to the mineral it is made of, from the mineral to its crystal and from the
 crystal to what it does to light; it always says what kind of figure it shows, under which
 conditions it holds and where it came from. The figures are built in, so they need no

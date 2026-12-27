@@ -14,7 +14,7 @@ const (
 
 const (
 	// notFor ends every subject's part of About these figures.
-	notFor = "This is an atlas to explore. It cannot say that a stone is genuine, natural, untreated or from a place; it gives none a value."
+	notFor = "InkGem is for exploring. It cannot say that a stone is genuine, natural, untreated or from a place; it gives none a value."
 )
 
 // tile is what a subject's tile says: its name and a line under it.

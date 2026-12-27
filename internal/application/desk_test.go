@@ -98,7 +98,7 @@ func TestAboutTheseFigures(t *testing.T) {
 		same(t, "its part alone", len(of) >= least, true)
 		parts += len(of)
 		same(t, "its heading", of[0].Text, s.String())
-		same(t, "what it is not for", strings.HasPrefix(of[len(of)-1].Text, "This is an atlas to explore."), true)
+		same(t, "what it is not for", strings.HasPrefix(of[len(of)-1].Text, "InkGem is for exploring."), true)
 	}
 	same(t, "all of them", all, parts)
 }
