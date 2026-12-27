@@ -74,6 +74,9 @@ type Stone struct {
 	FormsOf string   `json:",omitzero"`
 }
 
+// Any says whether anything is told of it: a place, a country or how it forms.
+func (s *Stone) Any() bool { return len(s.Found) > 0 || len(s.Lands) > 0 || len(s.Forms) > 0 }
+
 // Country is one on the map by its name.
 type Country struct {
 	Name string

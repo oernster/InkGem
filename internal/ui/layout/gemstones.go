@@ -32,7 +32,11 @@ type Gemstone struct {
 	Rows      Figured // TitleY is nothing where they follow the formula
 	Words     atlas.Passage
 	Last      atlas.Column
+	Links     image.Rectangle // the buttons to the other subjects
 }
+
+// Linked are the places of n of those buttons, which share the whole row.
+func (g Gemstone) Linked(n int) []image.Rectangle { return atlas.Grid(g.Links, n, 1, buttonGap) }
 
 // Beside is some stones side by side: a photograph and a name at the head of each column,
 // with the names of the rows in Side.
@@ -75,9 +79,11 @@ func (g *Geometry) gemstones() {
 			Words: atlas.Passage{Column: atlas.Column{X: x, Room: w}}}
 		beside, side, columns = Beside{LabelPx: 36, Lines: 3}, 330, 1
 	}
-	const lastUp, overLast = 16, 60
-	one.Last = atlas.Column{X: x, Room: w, TitleY: g.End() - lastUp}
-	one.Words.Foot, one.Words.Px = g.End()-overLast, atlas.LabelPx
+	const lastUp, overLast = 22, 44
+	tall := g.Pager.Earlier.Dy()
+	one.Links = rect(x, g.Pager.Earlier.Min.Y-buttonGap-tall, w, tall)
+	one.Last = atlas.Column{X: x, Room: w, TitleY: one.Links.Min.Y - lastUp}
+	one.Words.Foot, one.Words.Px = one.Last.TitleY-overLast, atlas.LabelPx
 	g.Gemstones = Gemstones{Families: g.bands(bands), One: one, Beside: g.sideBySide(beside, side), Ranked: g.ranked(ranks, foot),
 		Columns: atlas.Columned(rect(x, atlas.PageTop, w, 0), columns), Foot: g.End()}
 }

@@ -91,6 +91,8 @@ func (a *pages) spectraTap(_ Painter, s atlas.Spot, _ image.Point) {
 		desk.SortTurned(application.TurnOrder(s.At))
 	case paint.OpenTurned:
 		desk.OpenTurned(s.At)
+	case paint.ToTheStone:
+		desk.ToTheStone()
 	case paint.TwoRaysOf:
 		desk.TwoRaysOf(s.At)
 	}

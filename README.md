@@ -55,6 +55,8 @@ likes to wander through gemmology and crystallography.
 - **Gemstones:** 149 in 22 families, from diamond, ruby and emerald to red beryl, benitoite
   and painite. All but two have a photograph. Each has its formula, crystal system, hardness,
   specific gravity, indices, birefringence and dispersion; a button shows every figure held.
+  Others lead to why it has its colour, its spectrum, where it is found and its treatments, as far as
+  those are known.
 - **Side by side and ranked:** put two to four gemstones next to each other or rank them all by
   a figure.
 - **Minerals:** the 105 minerals behind them, by name or by crystal system, each with the

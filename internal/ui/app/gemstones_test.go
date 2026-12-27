@@ -113,6 +113,30 @@ func TestWhereAGemstoneLeads(t *testing.T) {
 	r.Sees("mineral: Corundum")
 }
 
+// FR-114, FR-115: a gemstone's page leads to what the other subjects hold of it; the pages of
+// its light lead back.
+func TestTheLinksOfAGemstone(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Gemstones)
+	r.Sees("families")
+	r.Does(paint.OpenGemstone, stoneAt("emerald"))
+	r.Sees("gemstone: Emerald")
+	for link, says := range map[application.StoneLink]string{application.ItsWhy: "why: Emerald: why this colour", application.ItsSpectrum: "row: Emerald over "} {
+		r.Does(paint.FollowLink, int(link))
+		r.Sees(says)
+		r.Does(paint.ToTheStone, 0)
+		r.Sees("gemstone: Emerald")
+	}
+	r.Does(paint.FollowLink, int(application.ItsPlaces))
+	r.Sees("places of emerald")
+	r.Does(paint.AboutOriginStone, 0)
+	r.Sees("gemstone: Emerald")
+	r.Does(paint.FollowLink, int(application.ItsTreatments))
+	r.Sees("known: Emerald")
+	r.Does(paint.ItsOwnPage, 0)
+	r.Sees("gemstone: Emerald")
+}
+
 // FR-026: four stand side by side; any gives way to another, goes or opens its page.
 func TestSideBySide(t *testing.T) {
 	t.Parallel()

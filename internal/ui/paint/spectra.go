@@ -31,7 +31,12 @@ const (
 	SortTurned // the order At of the stones that change colour
 	OpenTurned // the one in place At of the atlas's stones
 	TwoRaysOf  // the same
+	ToTheStone // the page of the one that shows
 )
+
+// theStone is the way back to the page of the stone a spectrum is of (FR-115). The list it is in
+// is under List at the foot of the page.
+var theStone = atlas.Button{Label: "The stone", Act: ToTheStone}
 
 // see is a button to one of the subject's pages.
 func see(label string, v application.SpectraView) atlas.Button {

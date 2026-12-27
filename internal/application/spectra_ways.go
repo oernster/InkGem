@@ -27,15 +27,18 @@ func (d *Desk) OpenRow(i int) {
 // OpenWhy shows what gives the stone in place i of the atlas's its colour, OpenRaman the first
 // of its records and OpenReflected the light it sends back.
 func (d *Desk) OpenWhy(i int) {
-	d.page.Spectra.View, d.page.Spectra.Stone = OneWhy, d.Stones.Stones[i].ID
+	d.SeeSpectra(OneWhy)
+	d.page.Spectra.Stone = d.Stones.Stones[i].ID
 }
 
 func (d *Desk) OpenRaman(i int) {
-	d.page.Spectra.View, d.page.Spectra.Record = OneRaman, d.Spectra.RecordsOf(d.Stones.Stones[i].ID)[0].Key
+	d.SeeSpectra(OneRaman)
+	d.page.Spectra.Record = d.Spectra.RecordsOf(d.Stones.Stones[i].ID)[0].Key
 }
 
 func (d *Desk) OpenReflected(i int) {
-	d.page.Spectra.View, d.page.Spectra.Sample = OneReflected, d.Stones.Stones[i].ID
+	d.SeeSpectra(OneReflected)
+	d.page.Spectra.Sample = d.Stones.Stones[i].ID
 }
 
 // WhyThisStone goes from a stone's bands to why it has its colour, ItsBands the other way: to
@@ -45,13 +48,15 @@ func (d *Desk) WhyThisStone() {
 	at.View, at.Stone = OneWhy, d.Spectra.Row(at.Row).Stone
 }
 
-func (d *Desk) ItsBands() {
+func (d *Desk) ItsBands() { d.openBands(d.page.Spectra.Stone) }
+
+func (d *Desk) openBands(stone string) {
 	at := &d.page.Spectra
-	rows := d.Spectra.RowsOf(at.Stone)
+	rows := d.Spectra.RowsOf(stone)
 	if !slices.ContainsFunc(rows, func(r *spectra.Row) bool { return r.Key() == at.Row }) {
 		at.Row = rows[0].Key()
 	}
-	at.View = OneRow
+	d.SeeSpectra(OneRow)
 }
 
 // ElementAt shows the stones the element in place i is named for; ElementOf those of the first

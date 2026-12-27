@@ -67,6 +67,8 @@ func (a *pages) gemstonesTap(_ Painter, s atlas.Spot, _ image.Point) {
 		a.desk.SeeGemstones(application.WhichGoes)
 	case paint.BackToBeside:
 		a.desk.SeeGemstones(application.SideBySide)
+	case paint.FollowLink:
+		a.desk.Follow(application.StoneLink(s.At))
 	case paint.BackToGemstone:
 		a.desk.SeeGemstones(application.OneGemstone)
 	}

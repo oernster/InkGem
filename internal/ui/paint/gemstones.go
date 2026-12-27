@@ -28,6 +28,7 @@ const (
 	TakeOneAway
 	BackToBeside
 	BackToGemstone
+	FollowLink // the application.StoneLink At
 )
 
 // The buttons that several pages have.
@@ -104,6 +105,11 @@ func (p *Painter) Gemstone(h worded.Head, of application.GemstonePage, says stri
 	s.Passages(of.Words, of.Must, passage)
 	s.Shrunk(of.Note, image.Pt(at.Last.X, at.Last.TitleY), at.Last.Room, canvas.Sans, canvas.Start, lastPx, smallest)
 
+	var links []atlas.Button
+	for _, l := range of.Links {
+		links = append(links, atlas.Button{Label: l.String(), Act: FollowLink, At: int(l)})
+	}
+	s.Pressed(at.Linked(len(links)), links...)
 	buttons := []atlas.Button{{Label: allFigures, Act: AllFigures}}
 	switch {
 	case of.Mineral != "":

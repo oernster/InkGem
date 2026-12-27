@@ -162,8 +162,14 @@ func (p *Painter) Colours(h worded.Head, of application.ColoursPage, says string
 		y += apart / 2
 	}
 	s.coloursFoot(of, at, beside, y)
-	s.Stepped([]atlas.Button{see("The stones", application.TurnedStones),
-		{Label: "Two rays", Act: TwoRaysOf, At: of.At, Idle: !of.Splits}, {Label: "Why this colour", Act: OpenWhy, At: of.At, Idle: !of.Why}}, says)
+	buttons := []atlas.Button{theStone}
+	if of.Splits {
+		buttons = append(buttons, atlas.Button{Label: "Two rays", Act: TwoRaysOf, At: of.At})
+	}
+	if of.Why {
+		buttons = append(buttons, atlas.Button{Label: application.ItsWhy.String(), Act: OpenWhy, At: of.At})
+	}
+	s.Stepped(buttons, says)
 	return s.Finish(h)
 }
 

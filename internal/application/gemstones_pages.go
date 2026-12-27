@@ -90,6 +90,7 @@ type GemstonePage struct {
 	// says that its index was measured over the colours.
 	Mineral string
 	Light   bool
+	Links   []StoneLink
 }
 
 // trueColour is said on each gemstone's page.
@@ -101,6 +102,7 @@ func (d *Desk) TheGemstone() GemstonePage {
 	page := GemstonePage{
 		Likeness: d.gemstoneShown(s), Name: s.Name, What: sentence(d.Stones.Described(s)), Formula: d.worded(s, gems.Formula),
 		Words: passagesOf(s), Must: len(passages(s.What, s.Coloured)), Note: trueColour, Light: d.isLit(lightOf(s)),
+		Links: d.linksOf(s),
 	}
 	page.Credit = pictureCredit(s, page.Likeness)
 	page.Look, page.Brief = looks(s)

@@ -80,7 +80,7 @@ func (p *Painter) Why(h worded.Head, of application.WhyPage, says string) atlas.
 			s.Choice(at.Others[i], o.Name, false, OpenWhy, o.At)
 		}
 	}
-	buttons := []atlas.Button{see("The stones", application.WhyStones)}
+	buttons := []atlas.Button{theStone}
 	if of.Named != "" {
 		buttons = append(buttons, atlas.Button{Label: "By element", Act: ElementOf})
 	}

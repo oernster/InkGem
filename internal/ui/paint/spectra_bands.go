@@ -145,7 +145,7 @@ func (p *Painter) Row(h worded.Head, of application.RowPage, says string) atlas.
 	}
 	s.Passages(seen, len(seen), at.Seen)
 
-	buttons := []atlas.Button{see("All the bands", application.AllBands)}
+	buttons := []atlas.Button{theStone}
 	if of.Why {
 		buttons = append(buttons, atlas.Button{Label: "Why this colour", Act: WhyThisStone})
 	}

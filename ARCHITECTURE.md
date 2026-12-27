@@ -92,7 +92,8 @@ refused.
 Each of the ten has files that start with its own name in every layer: `gemstones`, `minerals`,
 `light`, `cut`, `crystals`, `spectra`, `origins`, `treatments`, `identify` and `collection`. What joins them is `application/topics.go`,
 `application/page.go`, `layout/layout.go`, `paint/acts.go`, `paint/front.go` and
-`app/app.go`. A subject's topic says what the shared desk asks of it.
+`app/app.go`. A subject's topic says what the shared desk asks of it. `application/gemstones_links.go`
+holds which subjects a gemstone's page leads to and the way back.
 
 Light and Cut stones read `packed.Optics()`; `domain/optics`, `cut`, `faceted` and `tworays` work out
 every figure when it is shown. The light in a solid is worked out in parts: the application hands

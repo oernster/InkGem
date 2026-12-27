@@ -47,7 +47,7 @@ func (p *Painter) Raman(h worded.Head, of application.RamanPage, says string) at
 		s.Passages([]string{of.More}, 1, at.Sentences)
 	}
 	s.Shrunk(of.Missing, image.Pt(at.Missing.X, at.Missing.TitleY), at.Missing.Room, canvas.Sans, canvas.Start, missingPx, smallest)
-	buttons := []atlas.Button{see("The minerals", application.RamanMinerals)}
+	buttons := []atlas.Button{theStone}
 	if of.Others {
 		buttons = append(buttons, atlas.Button{Label: "Other records", Act: AnotherRecord})
 	}
@@ -188,8 +188,7 @@ func (p *Painter) Reflected(h worded.Head, of application.ReflectedPage, says st
 		s.smallChart(box, o, smallWide)
 	}
 	s.Shrunk(of.Missing, image.Pt(at.Missing.X, at.Missing.TitleY), at.Missing.Room, canvas.Sans, canvas.Start, missingPx, smallest)
-	s.Stepped([]atlas.Button{{Label: "Light we see", Act: SeePastRed, On: !of.Infrared}, {Label: "Infrared", Act: SeePastRed, At: 1, On: of.Infrared},
-		see("The minerals", application.ReflectedMinerals)}, says)
+	s.Stepped([]atlas.Button{theStone, {Label: "Light we see", Act: SeePastRed, On: !of.Infrared}, {Label: "Infrared", Act: SeePastRed, At: 1, On: of.Infrared}}, says)
 	return s.Finish(h)
 }
 

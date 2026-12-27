@@ -3,6 +3,7 @@
 Written on 2026-12-26 from the user's plan of the same day. The user approved this
 document and all 36 of its drawings the same day. Sections 3.8 and 3.9 were written again on 2026-12-27
 from sources measured by then; the user approved them and their 70 drawings the same day.
+FR-114 to FR-116 and their four drawings were added and approved on 2026-12-27.
 
 ## 1. Introduction
 
@@ -28,6 +29,8 @@ next one starts after it.
 | 1 | 1.0.0 | Gemstones, Minerals, Light, Cut stones (a flat slice), Crystals, Identify, handwritten notes |
 | 2 | 1.1.0 | Spectra, Origins (a map), Treatments (with inclusions and laboratory-grown stones), My collection |
 | 3 | 1.2.0 | Cut stones in three dimensions, double refraction, polarised light and stones of more than one colour |
+
+Version 1.3.0 adds the links from a gemstone's page to the other subjects (3.9, Links of a gemstone).
 
 Won't this time:
 
@@ -86,7 +89,8 @@ Out of scope (decided, not deferred):
   `-TREATMENT`, `-TREATMENT-PLAIN`, `-GROWN-WAYS`, `-GROWN`, `-IMITATIONS`, `-GROWN-OR-IMITATED`,
   `-INCLUSIONS`, `-INCLUSIONS-MORE`, `-INCLUSION`, `-STONE-TREATED`, `-COLLECTION`, `-MY-STONE`,
   `-COLLECTION-COPY`, `-SOLID`, `-SOLID-LIGHT`, `-CUTS`, `-TWO-RAYS`, `-DOUBLED`, `-POLARISERS`,
-  `-COLOURS-ALONG`, `-COLOURS-TANZANITE`, `-COLOURS-LIST`
+  `-COLOURS-ALONG`, `-COLOURS-TANZANITE`, `-COLOURS-LIST`; for the links of a gemstone's page `-GEM-LINKS`
+  and `-GEM-ONE-LINK`
 
 ## 2. Overall description
 
@@ -675,6 +679,23 @@ name stands under a line that says its direction is not known.
 Acceptance: iolite says X "pale yellow, green", Y "violet, blue-violet" and Z "pale blue"; tanzanite says "blue, violet and
 burgundy" with its directions not known.
 
+#### Links of a gemstone
+
+**FR-114 What else is held of a stone** (Must)
+On a gemstone's page InkGem shall show, over the buttons at its foot, a row with a button for each of these: why it has
+its colour, its spectrum, where it is found and its treatments. Where only its colours as it is turned are held, the first is "Its
+colours". The spectrum is what the stone takes out of light, else the light it sends back, else its laser light.
+Acceptance: emerald has all four; of 149 gemstones 75 lead to why, 24 to their colours, 72 to a spectrum, 147 to where they are
+found and 77 to treatments; each opens a page about the stone it was tapped on.
+
+**FR-115 The way back** (Must)
+When the reader taps "The stone" on a page of spectra about one stone, InkGem shall show that stone's own page.
+Acceptance: it is there on all five kinds of page for every stone held.
+
+**FR-116 Nothing held** (Must; the failure path of FR-114 and FR-092)
+If nothing is held of a kind, then InkGem shall leave out its button and share the row among the others.
+Acceptance: taaffeite has "Where found" alone; iolite's colours have no "Why this colour"; every gemstone has one link or more.
+
 ### 3.10 Non-functional requirements
 
 | ID | Requirement | Measured by |
@@ -869,6 +890,9 @@ The test that fails when the requirement breaks. Paths are under
 | FR-111 | `application`: `TestSeenDouble`; `infrastructure/packed`: `TestThePhotographsOfLight` |
 | FR-112 | `domain/tworays`: `TestCrossed`; `application`: `TestPolarisers` |
 | FR-113 | `application`: `TestThreeIndices` |
+| FR-114 | `application`: `TestTheLinksOfEveryGemstone`, `TestTheSpectrumLastLookedAt`; `ui/app`: `TestTheLinksOfAGemstone`; `tests/fit`: `TestEveryGemstoneFits` |
+| FR-115 | `application`: `TestTheWayBackToTheStone`; `ui/app`: `TestTheLinksOfAGemstone` |
+| FR-116 | `application`: `TestALinkThatLeadsNowhereIsLeftOut` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-ACCURATE-001 | `infrastructure/sources`: `TestAFigureAsItsBoxWritesIt`; making the data again gives the same files |
 | NFR-ACCURATE-002 | `domain/optics`: `TestAnIndexIsItsRecords` |

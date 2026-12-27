@@ -332,11 +332,4 @@ func (d *Desk) OpenImitated(i int) {
 func (d *Desk) ShowPicture(i int) { d.page.Treatments.Picture = i }
 
 // ItsOwnPage goes to the page of the stone showing among the gemstones or the minerals.
-func (d *Desk) ItsOwnPage() {
-	id := d.page.Treatments.Stone
-	if d.Stones.Stone(id).Gem {
-		d.OpenGemstone(id)
-		return
-	}
-	d.SeeMineral(id)
-}
+func (d *Desk) ItsOwnPage() { d.openPage(d.Stones.Stone(d.page.Treatments.Stone)) }

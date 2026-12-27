@@ -165,7 +165,7 @@ func TestTheRankingsFit(t *testing.T) {
 func TestTheGemstonesButtonsAreLargeEnough(t *testing.T) {
 	const least = 96
 	over(t, func(r rig) {
-		r.OpenGemstone("emerald")
+		r.OpenGemstone("emerald") // it has every link
 		all := r.p.Gemstone(r.Head(), r.TheGemstone(), "").Spots
 		r.SeeMineral("corundum")
 		for _, s := range append(all, r.p.Mineral(r.Head(), r.TheMineral(), "").Spots...) {
