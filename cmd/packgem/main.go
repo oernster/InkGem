@@ -35,7 +35,7 @@ const (
 var rules = pace.Rules{Gap: 9 * time.Second, Limit: time.Minute, Patience: 5 * time.Minute, Rest: time.Minute}
 
 // parts are what can be made alone, in the order they are made.
-var parts = []string{"structures", "optics", "gems"}
+var parts = []string{"structures", "optics", "gems", "spectra", "origins", "treatments"}
 
 // maker is what the parts are made with.
 type maker struct {
@@ -51,7 +51,10 @@ func main() {
 	paced := pace.New(http.DefaultTransport, rules, pace.SystemClock{}, agent)
 	client := &http.Client{Transport: answers.Kept{Folder: kept, Next: paced.Client(wikipedia.Kind).Transport}}
 	m := maker{client: client, wiki: wikipedia.New(client, wikipedia.API, log.Default())}
-	made := map[string]func(context.Context) error{"structures": m.structures, "optics": Optics, "gems": m.gems}
+	made := map[string]func(context.Context) error{
+		"structures": m.structures, "optics": Optics, "gems": m.gems,
+		"spectra": m.spectra, "origins": m.origins, "treatments": m.treatments,
+	}
 	var err error
 	if *only != "" && made[*only] == nil {
 		err = fmt.Errorf("there is no part called %s", *only)

@@ -61,14 +61,14 @@ func TestFinding(t *testing.T) {
 	board := layout.Portrait.Lists.Keys
 	r.Types(board, "zz")
 	r.Key(board, "z", keys.Typing)
-	r.Sees("find \"zzz\"", application.Open(testkit.Sources(), r.store, r.Books, r.Log).Find("zzz").None)
+	r.Sees("find \"zzz\"", application.Open(testkit.Sources(), r.store, r.Books, r.mine.Cabinet(), r.Log).Find("zzz").None)
 }
 
 // Every subject has a block of acts of its own, none of them the shared ones.
 func TestTheActsStayApart(t *testing.T) {
 	t.Parallel()
 	seen := map[atlas.Act]bool{0: true}
-	for _, a := range []atlas.Act{paint.GemstonesActs, paint.MineralsActs, paint.LightActs, paint.CutActs, paint.CrystalsActs, paint.IdentifyActs} {
+	for _, a := range []atlas.Act{paint.GemstonesActs, paint.MineralsActs, paint.LightActs, paint.CutActs, paint.CrystalsActs, paint.IdentifyActs, paint.SpectraActs, paint.OriginsActs, paint.TreatmentsActs, paint.CollectionActs} {
 		if seen[a] || a.Block() != a {
 			t.Errorf("%d is no block of its own", a)
 		}

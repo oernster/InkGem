@@ -27,14 +27,17 @@ func Draw(from application.Sources, pictures atlas.Pictures, about screens.About
 	}
 	var out []shots.Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		p, d := paint.New(g, fonts, about).Showing(pictures), application.Open(from, shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log)
+		own := &stones{}
+		p := paint.New(g, fonts, about).Showing(pictures)
+		d := application.Open(from, shots.Nowhere[application.Page]{}, &shots.Notebooks{}, application.Cabinet{Stones: own, Copier: own}, log)
 		add := func(name string, of atlas.Drawn) {
 			out = append(out, shots.Of("inkgem", name, g.Layout, of.Frame))
 		}
 		add("front", p.Front(d.TheFront()))
-		for _, draw := range []func(adds, *paint.Painter, *application.Desk){gemstones, minerals, light, cut, crystals, identifies} {
+		for _, draw := range []func(adds, *paint.Painter, *application.Desk){gemstones, minerals, light, cut, crystals, identifies, spectra, origins, treatmentPages} {
 			draw(add, p, d)
 		}
+		mine(add, p, d, own)
 	}
 	return out, nil
 }

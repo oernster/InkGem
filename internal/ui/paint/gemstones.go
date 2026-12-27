@@ -41,12 +41,16 @@ const (
 // Families draws a page of the gemstones by their families, the one that has the gemstone
 // last looked at where page is less than nought (FR-020).
 func (p *Painter) Families(h worded.Head, of application.FamiliesPage, page int) atlas.Drawn {
+	if of.Picking {
+		return p.families(h, of, page, PickGemstone, atlas.Button{Label: screens.BackLabel, Act: BackToBeside})
+	}
+	return p.families(h, of, page, OpenGemstone, atlas.Button{Label: rankThem, Act: SeeRanking})
+}
+
+// families draws that page with what a tap on a gemstone asks for and buttons of its own.
+func (p *Painter) families(h worded.Head, of application.FamiliesPage, page int, act atlas.Act, own ...atlas.Button) atlas.Drawn {
 	s, at := p.head(h), p.g.Gemstones.Families
 	turn := atlas.PlaceIn(len(of.Rows), len(at), page, of.Chosen)
-	act := OpenGemstone
-	if of.Picking {
-		act = PickGemstone
-	}
 	for i, row := range of.Rows[turn.From:turn.To] {
 		from := 0
 		for _, part := range row {
@@ -60,11 +64,7 @@ func (p *Painter) Families(h worded.Head, of application.FamiliesPage, page int)
 			from += len(part.Of)
 		}
 	}
-	between := atlas.Button{Label: rankThem, Act: SeeRanking}
-	if of.Picking {
-		between = atlas.Button{Label: screens.BackLabel, Act: BackToBeside}
-	}
-	s.Turning(turn, between)
+	s.Turning(turn, own...)
 	return s.Finish(h)
 }
 

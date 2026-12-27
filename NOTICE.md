@@ -62,6 +62,35 @@ gives them. The app names each file's number and authors on its page;
 `cmd/packgem/structures.json` lists them. The kinds of symmetry and the densities they are
 checked by are Wikipedia's, under CC BY-SA 4.0.
 
+## Spectra
+
+`internal/infrastructure/packed/data/spectra.json` holds, each under its own terms:
+
+- **Dark bands:** E. T. Wherry, *The Microspectroscope in Mineralogy*, Smithsonian Miscellaneous
+  Collections 65 no. 5, 1915, in the public domain in the USA.
+- **Raman spectra:** the Raman Open Database, in the public domain. Zenodo records 10578499,
+  7424573, 15669779 and 20521762, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+  the app names each record on its page.
+- **Light sent back:** the United States Geological Survey's Spectral Library version 7, in the
+  public domain.
+- **Limits of the colours:** D. Malacara by way of Wikipedia, under CC BY-SA 4.0. So are the
+  sentences on what gives a stone its colour.
+- **Changed here:** the curves are thinned; no peak is lost.
+
+## Origins
+
+`origins.json` beside it holds sentences and positions of Wikipedia's articles, under
+CC BY-SA 4.0, with facts and positions of [Wikidata](https://www.wikidata.org), under CC0 1.0.
+`countries.bin` holds the borders of [Natural Earth](https://www.naturalearthdata.com), 1:50m,
+version 5.1.2, in the public domain.
+
+## Treatments
+
+`treatments.json` holds sentences of 87 Wikipedia articles, under CC BY-SA 4.0, each from the
+revision `cmd/packgem/treatments.json` names. The folder `treatments` beside it holds 71
+photographs from Wikimedia Commons, each under its own licence as above;
+[SOURCES.md](SOURCES.md) names each. The seven drawings of growing a stone are my own.
+
 InkGem is not connected with any of these bodies and uses no emblem of theirs.
 
 ## Articles

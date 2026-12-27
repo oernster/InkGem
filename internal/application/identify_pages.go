@@ -24,6 +24,8 @@ type MeasuresPage struct {
 	Readings []ReadingRow
 	Rays     gems.Rays
 	Colour   gems.Colour
+	// Before says that what was set before a stone of the reader's own is offered back (FR-088).
+	Before bool
 }
 
 // ReadingRow is a number that may have been read off; Test is which.
@@ -36,7 +38,7 @@ type ReadingRow struct {
 // TheMeasures is that page.
 func (d *Desk) TheMeasures() MeasuresPage {
 	at := d.page.Identify
-	page := MeasuresPage{Title: "What did you measure? Leave out what you did not.", Asks: at.Asked, Rays: at.Rays, Colour: at.Colour}
+	page := MeasuresPage{Title: "What did you measure? Leave out what you did not.", Asks: at.Asked, Rays: at.Rays, Colour: at.Colour, Before: d.mine.lent.offered()}
 	if at.Asked {
 		page.Title = identify.NothingSet.String()
 	}
@@ -100,12 +102,45 @@ func (d *Desk) SeeWhatFits() {
 	}
 }
 
-// Entry is a figure being typed. Fresh is what stood there before: the first figure typed
-// takes its place. Refused says that what is typed cannot be.
-type Entry struct {
-	Of             Figure
+// Typing is what is typed on a board. Fresh is what stood there before: the first figure
+// typed takes its place. Refused says that what is typed cannot be.
+type Typing struct {
 	Typed          string
 	Fresh, Refused bool
+}
+
+// figure adds what a key types to a figure of so many letters at most; else it takes the last
+// letter off. A second point is not taken.
+func (e *Typing) figure(types string, deletes bool, most int) {
+	if e.Fresh && !deletes {
+		e.Typed = ""
+	}
+	e.Fresh, e.Refused = false, false
+	if types != "." || !strings.Contains(e.Typed, types) {
+		e.Typed = letters.Entered(e.Typed, types, deletes, most)
+	}
+}
+
+// refusal is why a figure typed is not taken; ends are what it may be.
+func (e Typing) refusal(ends string) string {
+	if !e.Refused {
+		return ""
+	}
+	if _, err := figures.Parse(e.Typed); err != nil {
+		return "No figure is typed yet. Nothing is changed."
+	}
+	return e.Typed + " is not taken: it is not " + ends + ". Nothing is changed."
+}
+
+// between is what a figure may be, in words.
+func between(least, most figures.Decimal) string {
+	return "from " + least.String() + " to " + most.String()
+}
+
+// Entry is the figure being typed.
+type Entry struct {
+	Of Figure
+	Typing
 }
 
 // mostTyped is the most letters a figure may have.
@@ -130,17 +165,9 @@ func (d *Desk) TypeFigure(f Figure) {
 	}
 }
 
-// TypeKey adds what a key types to the figure; else it takes the last letter off. A second
-// point is not taken.
+// TypeKey answers a key of the pad.
 func (d *Desk) TypeKey(types string, deletes bool) {
-	e := &d.page.Identify.Entry
-	if e.Fresh && !deletes {
-		e.Typed = ""
-	}
-	e.Fresh, e.Refused = false, false
-	if types != "." || !strings.Contains(e.Typed, types) {
-		e.Typed = letters.Entered(e.Typed, types, deletes, mostTyped)
-	}
+	d.page.Identify.Entry.figure(types, deletes, mostTyped)
 }
 
 // PutTyped sets what was typed and goes back; what cannot be is refused and nothing is
@@ -173,19 +200,13 @@ func (d *Desk) WithoutTyped() {
 func (d *Desk) TheEntry() EntryPage {
 	e := d.page.Identify.Entry
 	t, s := e.Of.test(), spans[e.Of]
-	ends := "from " + s.Least.String() + " to " + s.Most.String()
+	ends := between(s.Least, s.Most)
 	page := EntryPage{Title: t.String() + ": what did you measure?", Typed: e.Typed, Range: "It may be " + ends + ".", How: upper(how[t]) + ".", Without: "Not measured"}
 	if e.Of.isOff() {
 		page.Title, page.Without = t.String()+": how far off may it be?", "The usual "+s.First.String()
 		page.How = "The measurement is held as a range: from this much less to this much more."
 	}
-	switch _, err := figures.Parse(e.Typed); {
-	case !e.Refused:
-	case err != nil:
-		page.Refused = "No figure is typed yet. Nothing is changed."
-	default:
-		page.Refused = e.Typed + " is not taken: it is not " + ends + ". Nothing is changed."
-	}
+	page.Refused = e.refusal(ends)
 	return page
 }
 

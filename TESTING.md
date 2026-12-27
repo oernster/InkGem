@@ -49,7 +49,11 @@ passed.
 its range; no power is lost at a surface; the shares of the light in a cut stone add up; every
 outline of a cut stone is whole; diamond's cell holds eight atoms and a structure of the wrong
 density is refused; each lattice has its points; a gemstone with a figure missing is never in
-conflict over it.
+conflict over it; a thinned curve keeps its peaks; a record that disagrees is left out; a sentence that
+holds a recipe is refused; a figure of the reader's own stone that cannot be is not taken.
+
+`internal/infrastructure/collection` keeps stones in a real file: after a restart, with a file that
+cannot be read, with nowhere to write. The web page it copies them to is read back.
 
 `internal/infrastructure/packed` reads the data built in: every stone has its photograph or its
 crystal, every sentence its article. A damaged file is refused.
@@ -58,7 +62,7 @@ crystal, every sentence its article. A damaged file is refused.
 a box writes a figure; a contradiction with no ruling is refused; a photograph that is not the
 one recorded is refused.
 
-`internal/application`: six subjects in the order of their tiles; each page has the word
+`internal/application`: ten subjects in the order of their tiles; each page has the word
 for its kind of figure; a page of every subject is kept and shown again; a bookmark that
 cannot be saved is said to be; About these figures has a part for every subject. Every page's
 words and figures: whose a figure is, a range with both its ends, what was left out.
@@ -73,10 +77,11 @@ subject from its tile, turned; a bookmark after a restart; the menu; the search.
 loop does for every atlas is tested in reMarkablePro-common.
 
 `tests/fit` draws every gemstone and mineral with its figures, every ranking, every structure,
-Light and Cut stones for every stone they take and the lists of Identify, in both layouts:
+Light and Cut stones for every stone they take, every spectrum, map, place, treatment, imitation and
+inclusion, the pages of a stone of one's own and the lists of Identify, in both layouts:
 nothing may be cut or lie on anything else. The font must hold every letter.
 
-`cmd/screenshot` compares 33 screens in both layouts with their golden images.
+`cmd/screenshot` compares 78 screens in both layouts with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

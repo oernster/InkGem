@@ -14,16 +14,17 @@ import (
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
-	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
 	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/atlas/loop"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/theme"
 
 	"inkgem"
 	"inkgem/internal/application"
+	"inkgem/internal/infrastructure/collection"
 	"inkgem/internal/infrastructure/packed"
 	"inkgem/internal/ui/app"
 	"inkgem/internal/ui/layout"
@@ -33,7 +34,10 @@ import (
 const (
 	appName   = "inkgem"
 	stateFile = "state.json"
-	notesDir  = "notes"
+	// stonesFile holds the reader's own stones (FR-083); copyFile is their copy, in the home
+	// folder (FR-084).
+	stonesFile = "collection.json"
+	copyFile   = "inkgem-collection.html"
 	// stateFormat versions the state file.
 	stateFormat = 1
 )
@@ -64,24 +68,17 @@ func run() int {
 		log.Printf("%v", err)
 		return 1
 	}
-	structures, err := packed.Structures()
+	builtIn, err := packed.Sources()
 	if err != nil {
 		log.Printf("%v", err)
 		return 1
 	}
+	pictures := atlas.Pictures{Read: packed.Picture, Log: log}
 
-	indices, err := packed.Optics()
+	home, err := os.UserHomeDir()
 	if err != nil {
-		log.Printf("%v", err)
-		return 1
+		log.Printf("the home folder: %v", err)
 	}
-	stones, err := packed.Gems()
-	if err != nil {
-		log.Printf("%v", err)
-		return 1
-	}
-	pictures := atlas.Pictures{Read: packed.GemPicture, Log: log}
-
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
@@ -89,8 +86,9 @@ func run() int {
 			Stock: shelf.Open(session.Cache, inkgem.Agent(), log), Has: atlas.Has(fonts), Log: log, Screen: session.Screen,
 			After: time.After, Awake: awake.New(appName, log).Hold, Info: info,
 		},
-		Desk: application.Open(application.Sources{Structures: structures, Optics: &indices, Stones: stones}, statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
-			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
+		Desk: application.Open(builtIn, statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
+			session.Notebooks(),
+			application.Cabinet{Stones: collection.At(filepath.Join(session.Config, stonesFile)), Copier: collection.CopyTo(filepath.Join(home, copyFile), theme.Ink)}, log),
 		Painters: loop.Painters[app.Painter]{
 			Landscape: paint.New(layout.Landscape, fonts, info.About).Showing(pictures),
 			Portrait:  paint.New(layout.Portrait, fonts, info.About).Showing(pictures),

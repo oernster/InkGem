@@ -14,8 +14,8 @@ import (
 func TestTheTilesAreThoseOfTheDrawings(t *testing.T) {
 	t.Parallel()
 	for l, want := range map[surface.Layout][2]image.Rectangle{
-		surface.Landscape: {image.Rect(40, 156, 717, 786), image.Rect(1442, 810, 2119, 1440)},
-		surface.Portrait:  {image.Rect(60, 156, 798, 748), image.Rect(822, 1388, 1560, 1980)},
+		surface.Landscape: {image.Rect(40, 156, 440, 788), image.Rect(1720, 808, 2120, 1440)},
+		surface.Portrait:  {image.Rect(60, 156, 800, 504), image.Rect(820, 1628, 1560, 1976)},
 	} {
 		g := For(l)
 		if len(g.Front) != len(application.Subjects) {

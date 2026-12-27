@@ -10,4 +10,8 @@ const (
 	CutActs
 	CrystalsActs
 	IdentifyActs
+	SpectraActs
+	OriginsActs
+	TreatmentsActs
+	CollectionActs
 )

@@ -11,19 +11,11 @@ import (
 )
 
 var loaded = sync.OnceValue(func() application.Sources {
-	structures, err := packed.Structures()
+	from, err := packed.Sources()
 	if err != nil {
-		panic(err) // a build defect, which packed's own test names
+		panic(err) // a build defect, which packed's own tests name
 	}
-	indices, err := packed.Optics()
-	if err != nil {
-		panic(err)
-	}
-	stones, err := packed.Gems()
-	if err != nil {
-		panic(err)
-	}
-	return application.Sources{Structures: structures, Optics: &indices, Stones: stones}
+	return from
 })
 
 // Sources are what is built in, read once.

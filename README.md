@@ -15,6 +15,10 @@ The others are [a page of the gemstones](cmd/screenshot/testdata/inkgem-gemstone
 [a cut diamond](cmd/screenshot/testdata/inkgem-cut-landscape.png),
 [the seven crystal systems](cmd/screenshot/testdata/inkgem-crystals-landscape.png),
 [beryl's atoms](cmd/screenshot/testdata/inkgem-structure-landscape.png),
+[the colours stones take away](cmd/screenshot/testdata/inkgem-bands-landscape.png),
+[where gemstones are found](cmd/screenshot/testdata/inkgem-origins-landscape.png),
+[what is inside them](cmd/screenshot/testdata/inkgem-inclusions-landscape.png),
+[a stone of one's own](cmd/screenshot/testdata/inkgem-my-stone-landscape.png),
 [what was measured](cmd/screenshot/testdata/inkgem-identify-landscape.png) and
 [what fits it](cmd/screenshot/testdata/inkgem-identify-fits-landscape.png). Grey boxes in them
 stand where the app shows photographs.*
@@ -57,16 +61,27 @@ likes to wander through gemmology and crystallography.
   much comes back out of the top. A slice is not a real brilliant; the page says so.
 - **Crystals:** the seven crystal systems, the fourteen lattices and the atoms of 23 minerals
   from two sides.
+- **Spectra:** the colours a stone takes out of white light, the light it sends back, how a
+  laser's light comes back from it and what gives it its colour.
+- **Origins:** a world map of 529 places in 70 countries where gemstones are found, with the
+  sentence or record behind each, plus nine ways a gemstone forms. A map tells nothing of
+  where one stone came from; the pages say so.
+- **Treatments:** 12 ways stones are changed, seven ways they are grown, what is sold in their
+  place and 19 kinds of thing found inside them. It gives no recipe and nothing in it is a
+  test of a stone.
+- **My collection:** keep your own stones. Write each one's name and where it came from by
+  hand or type them, add its size, mass and figures and see its outline at life size.
+  One button writes the collection as a web page on the tablet; nothing is sent anywhere.
 - **Identify:** enter what you measured of a stone, such as its index and its specific gravity.
   Each gemstone fits, conflicts or is not known. It is a list to learn from, never a verdict.
-- **Notes by hand:** write with the marker about any one stone, mineral or structure.
+- **Notes by hand:** write with the marker about any page of one thing, your own stones included.
 - **Find** any stone by its name, another name or its formula: "beryl", "olivine" or "al2o3".
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
 - **Bookmarks** keep a page to come back to.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
-Every page says what kind of figure it shows: Measured, Worked out or Schematic. A figure
+Every page says what kind of thing it shows: Measured, Worked out, Quoted, Schematic or Yours. A figure
 the source does not have is written "not known". The panel cannot show a stone's true
 colour. About these figures, in the corner menu, gives the sources and what they leave out.
 
@@ -85,6 +100,8 @@ this page, as Wikipedia asks.
 | Dispersion | G. F. Herbert Smith's [Gem-Stones](https://www.gutenberg.org/ebooks/60990), 1919 |
 | Indices against colour | the published records in the [refractiveindex.info database](https://github.com/polyanskiy/refractiveindex.info-database) |
 | Places of atoms | the [Crystallography Open Database](https://www.crystallography.net/cod/) |
+| Spectra | E. T. Wherry's bands of 1915, the [Raman Open Database](https://solsa.crystallography.net/rod/), [Zenodo](https://zenodo.org) and the USGS Spectral Library |
+| Places | Wikipedia, [Wikidata](https://www.wikidata.org) and the borders of [Natural Earth](https://www.naturalearthdata.com) |
 | Articles | Wikipedia's MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 

@@ -33,6 +33,7 @@ const (
 	PutTyped
 	LeaveTyped
 	WithoutTyped
+	TakeBack // what was set before a stone of the reader's own
 )
 
 // boxPx is the size of the name of what is measured, headPx that over a list's columns.
@@ -54,7 +55,12 @@ func (p *Painter) Measures(h worded.Head, of application.MeasuresPage) atlas.Dra
 	}
 	s.rays(at.Rays, of.Rays)
 	s.colours(at.Colour, of.Colour)
-	s.buttons(at.Buttons, atlas.Button{Label: "Clear all", Act: ClearMeasured}, atlas.Button{Label: "What fits", Act: SeeWhatFits})
+	clear, fits := atlas.Button{Label: "Clear all", Act: ClearMeasured}, atlas.Button{Label: "What fits", Act: SeeWhatFits}
+	if of.Before {
+		s.buttons(at.Offered, clear, atlas.Button{Label: "What you set before", Act: TakeBack}, fits)
+	} else {
+		s.buttons(at.Buttons, clear, fits)
+	}
 	return s.Finish(h)
 }
 
@@ -110,13 +116,18 @@ func (s *sheet) rays(at layout.Rayed, now gems.Rays) {
 	}
 }
 
-// colours draws the colours a stone may have, then the choice of none. The one chosen has a
-// thick edge and bold letters.
+// colours draws the box of the colour.
 func (s *sheet) colours(at layout.Coloured, now gems.Colour) {
-	const thin, thick, inside, wide, rim, plain, after, down = 4, 12, 16, 60, 3, 24, 14, 14
 	s.boxed(at.Box, at.Name, identify.Colour.String())
 	s.Label("it never rules a stone out", image.Pt(at.NoteX, at.Name.TitleY), at.Box.Max.X-at.NoteX, atlas.AxisPx, canvas.Sans, canvas.Start)
-	for i, r := range at.Each {
+	s.colourChoices(at.Each, now, SetColour)
+}
+
+// colourChoices draws the colours a stone may have, then the choice of none. The one chosen
+// has a thick edge and bold letters.
+func (s *sheet) colourChoices(each []image.Rectangle, now gems.Colour, set atlas.Act) {
+	const thin, thick, inside, wide, rim, plain, after, down = 4, 12, 16, 60, 3, 24, 14, 14
+	for i, r := range each {
 		c := gems.Colour(i+1) % gems.Colours // the one for none is the first of them
 		edge, style := float64(thin), canvas.Sans
 		if c == now {
@@ -130,12 +141,19 @@ func (s *sheet) colours(at layout.Coloured, now gems.Colour) {
 			x = box.Max.X + after
 		}
 		s.Label(c.String(), image.Pt(x, r.Min.Y+r.Dy()/2+down), r.Max.X-thick-x, atlas.LabelPx, style, canvas.Start)
-		s.Spot(r, SetColour, int(c))
+		s.Spot(r, set, int(c))
 	}
 }
 
+// padded are what the parts of a number pad ask for.
+type padded struct{ key, leave, without, put atlas.Act }
+
 // Entry draws the number pad with a figure on it.
 func (p *Painter) Entry(h worded.Head, of application.EntryPage) atlas.Drawn {
+	return p.entry(h, of, padded{FigureKey, LeaveTyped, WithoutTyped, PutTyped})
+}
+
+func (p *Painter) entry(h worded.Head, of application.EntryPage, does padded) atlas.Drawn {
 	const typedPx, refusedLines = 84, 4
 	s, at := p.head(h), p.g.Identify.Pad
 	s.titled(of.Title, at.Title, titlePx)
@@ -144,29 +162,33 @@ func (p *Painter) Entry(h worded.Head, of application.EntryPage) atlas.Drawn {
 	board := at.Keys()
 	keys.Draw(s.Canvas, board)
 	for i, k := range board {
-		s.Spot(k.Box, FigureKey, i)
+		s.Spot(k.Box, does.key, i)
 	}
 	s.told(of.How, at.How)
 	if of.Refused != "" {
 		s.Warn(of.Refused, image.Pt(at.Refused.X, at.Refused.TitleY), at.Refused.Room, refusedLines)
 	}
-	s.buttons(at.Buttons, atlas.Button{Label: "Leave it as it was", Act: LeaveTyped}, atlas.Button{Label: of.Without, Act: WithoutTyped}, atlas.Button{Label: "Set it", Act: PutTyped})
+	s.buttons(at.Buttons, atlas.Button{Label: leaveIt, Act: does.leave}, atlas.Button{Label: of.Without, Act: does.without}, atlas.Button{Label: "Set it", Act: does.put})
 	return s.Finish(h)
 }
 
+// leaveIt is the button that goes back from what is being set.
+const leaveIt = "Leave it as it was"
+
 // identifyTile draws what four measurements say of a stone.
 func (s *sheet) identifyTile(r image.Rectangle, _ application.IdentifyTile) {
-	const inside, wide, high, edge, over, baseline, says = 6, 264, 72, 4, 20, 70, 40
+	const inside, wide, edge, most, apart, label, says = 4, 188, 4, 100, 8, 36, 34
 	rows := []struct {
 		label, says string
 		col         color.Color
-	}{{"Index", "fits", theme.Fits}, {"Weight", "fits", theme.Fits}, {"Colour", "conflicts", theme.Conflicts}, {"Two rays", worded.NotKnown, theme.Unknown}}
-	step := (r.Dy() - over) / len(rows)
+	}{{"Index", "fits", theme.Fits}, {"Weight", "fits", theme.Fits}, {"Colour", "conflicts", theme.Conflicts}}
+	step := min(most, r.Dy()/len(rows))
+	first := r.Min.Y + (r.Dy()-step*len(rows))/2
 	for i, row := range rows {
-		top := r.Min.Y + i*step
-		s.Label(row.label, image.Pt(r.Min.X+inside, top+baseline), r.Dx()-wide-inside-inside, atlas.LongPx, canvas.Sans, canvas.Start)
-		box := screens.Rect(r.Max.X-inside-wide, top+over, wide, high)
+		box := screens.Rect(r.Max.X-inside-wide, first+i*step, wide, step-apart)
+		baseline := box.Min.Y + box.Dy()/2 + says/3
+		s.Label(row.label, image.Pt(r.Min.X+inside, baseline), r.Dx()-wide-inside-inside, label, canvas.Sans, canvas.Start)
 		s.Panel(box, 0, edge, row.col, theme.Black)
-		s.Label(row.says, image.Pt(box.Min.X+wide/2, top+baseline), wide, says, canvas.SansBold, canvas.Middle)
+		s.Label(row.says, image.Pt(box.Min.X+wide/2, baseline), wide, says, canvas.SansBold, canvas.Middle)
 	}
 }

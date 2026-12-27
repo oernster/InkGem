@@ -18,7 +18,6 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkgem"
-	"inkgem/internal/application"
 	"inkgem/internal/infrastructure/packed"
 	"inkgem/internal/ui/shot"
 )
@@ -37,20 +36,12 @@ func run(out string) error {
 	if err != nil {
 		return fmt.Errorf("about: %w", err)
 	}
-	structures, err := packed.Structures()
+	builtIn, err := packed.Sources()
 	if err != nil {
 		return err
 	}
-	indices, err := packed.Optics()
-	if err != nil {
-		return err
-	}
-	stones, err := packed.Gems()
-	if err != nil {
-		return err
-	}
-	pictures := atlas.Pictures{Read: packed.GemPicture, Log: log.Default()}
-	shots, err := shot.Draw(application.Sources{Structures: structures, Optics: &indices, Stones: stones}, pictures, about, log.Default())
+	pictures := atlas.Pictures{Read: packed.Picture, Log: log.Default()}
+	shots, err := shot.Draw(builtIn, pictures, about, log.Default())
 	if err != nil {
 		return err
 	}

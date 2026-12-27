@@ -39,9 +39,15 @@ type FamiliesPage struct {
 const acrossARow = 4
 
 // TheFamilies is that page. A family that has room beside the one before it shares its row.
-func (d *Desk) TheFamilies() (page FamiliesPage) {
-	beside := d.page.Gemstones.beside()
-	page.Picking = d.page.Gemstones.View == PickGemstone
+func (d *Desk) TheFamilies() FamiliesPage {
+	at := d.page.Gemstones
+	return d.families(at.View == PickGemstone, at.Stone, at.beside()...)
+}
+
+// families is that page with near as the one last looked at. While one is picked, those of on
+// are marked.
+func (d *Desk) families(picking bool, near string, on ...string) (page FamiliesPage) {
+	page.Picking = picking
 	for _, f := range d.Stones.Families() {
 		rows := slices.Collect(slices.Chunk(f.Stones, acrossARow))
 		for i, some := range rows {
@@ -55,8 +61,8 @@ func (d *Desk) TheFamilies() (page FamiliesPage) {
 			at := len(page.Rows) - 1
 			for _, s := range some {
 				tile := d.gemstoneTile(s)
-				tile.On = page.Picking && slices.Contains(beside, s.ID)
-				if s.ID == d.page.Gemstones.Stone {
+				tile.On = picking && slices.Contains(on, s.ID)
+				if s.ID == near {
 					page.Chosen = at
 				}
 				part.Of = append(part.Of, tile)

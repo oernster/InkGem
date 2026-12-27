@@ -71,14 +71,18 @@ func places(least, first, most int64, at int) span {
 	return span{d(least), d(first), d(most), d(1)}
 }
 
-// spans are what each figure may be, wider than any gemstone's: they catch a slip of the
-// finger and rule no stone out. Nothing slows light less than none at all, so an index is 1
-// or more. The arrows start at the figures of quartz.
+// limited is the span of a test's own figure within its limits.
+func limited(first int64, t identify.Test) span {
+	least, most := identify.Limits(t)
+	return places(least.Digits, first, most.Digits, most.Places)
+}
+
+// spans are what each figure may be. The arrows start at the figures of quartz.
 var spans = [Figures]span{
-	places(1000, 1544, 4000, 3), places(1, 3, 100, 3),
-	places(1000, 1553, 4000, 3), places(1, 3, 100, 3),
-	places(50, 265, 2500, 2), places(1, 5, 100, 2),
-	places(0, 9, 1000, 3), places(1, 2, 100, 3),
+	limited(1544, identify.Index), places(1, 3, 100, 3),
+	limited(1553, identify.Second), places(1, 3, 100, 3),
+	limited(265, identify.Gravity), places(1, 5, 100, 2),
+	limited(9, identify.Birefringence), places(1, 2, 100, 3),
 }
 
 func (s span) holds(d figures.Decimal) bool { return !below(d, s.Least) && !below(s.Most, d) }

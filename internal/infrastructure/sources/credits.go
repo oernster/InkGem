@@ -7,6 +7,7 @@ import (
 	"remarkablepro-common/infrastructure/freepicture"
 
 	"inkgem/internal/domain/gems"
+	"inkgem/internal/domain/treatments"
 )
 
 // creditsHead is the top of SOURCES.md.
@@ -25,8 +26,19 @@ file says why it is free. Where no picture is named, none is built in.
 
 `
 
-// Credits are the photographs of the stones and who made them, as SOURCES.md says it.
-func Credits(all []gems.Stone) string {
+// treatmentsHead is what SOURCES.md says over the photographs of the treatments.
+const treatmentsHead = `
+## Treatments, grown stones, imitations and inclusions
+
+All of these come from Wikimedia Commons, made smaller; some are cut to the stone.
+
+| Photograph | Picture | Picture by | Picture's licence |
+|---|---|---|---|
+`
+
+// Credits are the photographs of the stones and of the treatments with who made them, as
+// SOURCES.md says it.
+func Credits(all []gems.Stone, treated []treatments.Picture) string {
 	var out strings.Builder
 	out.WriteString(creditsHead)
 	fmt.Fprintf(&out, freepicture.Head, "Stone")
@@ -34,6 +46,14 @@ func Credits(all []gems.Stone) string {
 		if p := s.Picture; p != nil {
 			out.WriteString(freepicture.CreditAt(p.Page, freepicture.Cell(s.Name), s.Article, s.Revision, p.File, p.Maker, p.Licence))
 		}
+	}
+	out.WriteString(treatmentsHead)
+	for _, p := range treated {
+		licence := p.Licence
+		if at, _ := freepicture.Licence(licence); at != "" {
+			licence = fmt.Sprintf("[%s](%s)", licence, at)
+		}
+		fmt.Fprintf(&out, "| %s | [%s](%s) | %s | %s |\n", freepicture.Cell(p.Words), freepicture.Cell(p.File), p.Page, freepicture.Cell(p.Maker), licence)
 	}
 	return out.String()
 }

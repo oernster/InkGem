@@ -71,10 +71,15 @@ func (c cropped) Picture(ctx context.Context, link string) (image.Image, error) 
 // Photograph makes the two pictures of a stone that are built in, the one for its
 // page and the one for the grid (FR-020 and FR-021).
 func Photograph(ctx context.Context, from Bytes, may picture.Limits, within func(image.Image, image.Point) image.Image, p WrittenPicture) (whole, small []byte, err error) {
+	return PhotographIn(ctx, from, may, within, p, WholeRoom, SmallRoom)
+}
+
+// PhotographIn is Photograph for two rooms of the caller's.
+func PhotographIn(ctx context.Context, from Bytes, may picture.Limits, within func(image.Image, image.Point) image.Image, p WrittenPicture, wholeRoom, smallRoom image.Point) (whole, small []byte, err error) {
 	for _, one := range []struct {
 		room image.Point
 		into *[]byte
-	}{{WholeRoom, &whole}, {SmallRoom, &small}} {
+	}{{wholeRoom, &whole}, {smallRoom, &small}} {
 		maker := freepicture.Maker{Images: cropped{from, p, may}, Room: one.room, Within: within, Quality: pictureQuality}
 		made, err := maker.Make(ctx, article.Picture{Name: p.File, Link: p.Link, Author: p.Maker, Licence: p.Licence, Width: one.room.X, Height: one.room.Y})
 		if err != nil {

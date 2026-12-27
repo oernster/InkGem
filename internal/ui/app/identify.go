@@ -62,5 +62,7 @@ func (a *pages) identifyTap(p Painter, s atlas.Spot, _ image.Point) {
 		desk.PutTyped()
 	case paint.WithoutTyped:
 		desk.WithoutTyped()
+	case paint.TakeBack:
+		desk.TakeBack()
 	}
 }

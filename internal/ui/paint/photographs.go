@@ -67,7 +67,11 @@ func (p *Painter) credited(s *sheet, of application.Likeness, credit string, r i
 
 // gemstonesTile draws four gemstones on the subject's tile and mineralsTile the one stone.
 func (p *Painter) gemstonesTile(s *sheet, r image.Rectangle, of application.GemstonesTile) {
-	const across, down, apart = 2, 2, 12
+	const four, apart = 4, 12
+	across, down := 2, 2
+	if r.Dx() > r.Dy()*2 {
+		across, down = four, 1
+	}
 	var shown []atlas.Shown
 	for i, box := range atlas.Grid(r, across, down, apart) {
 		shown = append(shown, s.likeness(of.Of[i], box))

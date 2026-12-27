@@ -16,13 +16,17 @@ func rect(x, y, w, h int) image.Rectangle { return screens.Rect(x, y, w, h) }
 type Geometry struct {
 	atlas.Geometry
 
-	Front     []Tile
-	Gemstones Gemstones
-	Minerals  Minerals
-	Light     Light
-	Cut       Cut
-	Crystals  Crystals
-	Identify  Identify
+	Front      []Tile
+	Gemstones  Gemstones
+	Minerals   Minerals
+	Light      Light
+	Cut        Cut
+	Crystals   Crystals
+	Identify   Identify
+	Spectra    Spectra
+	Origins    Origins
+	Treatments Treatments
+	Collection Collection
 }
 
 // The two layouts.
@@ -48,6 +52,10 @@ func of(l surface.Layout) Geometry {
 	g.cut()
 	g.crystals()
 	g.identify()
+	g.spectra()
+	g.origins()
+	g.treatments()
+	g.collection()
 	return g
 }
 
@@ -59,10 +67,10 @@ type Tile struct {
 
 func (g *Geometry) front() {
 	const (
-		top, apart           = 156, 24
-		inside, aside, words = 24, 30, 166 // what is round a drawing
-		nameUp, underUp      = 84, 32
-		long, short          = 3, 2 // how many tiles stand along each side
+		top, apart           = 156, 20
+		inside, aside, words = 20, 24, 136 // what is round a drawing
+		nameUp, underUp      = 70, 24
+		long, short          = 5, 2 // how many tiles stand along each side
 		wideTall, tallTall   = 1284, 1824
 	)
 	boxes := atlas.Grid(rect(atlas.Margin, top, g.Room(), wideTall), long, short, apart)

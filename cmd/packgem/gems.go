@@ -82,5 +82,9 @@ func (m maker) gems(ctx context.Context) error {
 	if err := packed.WriteGems(target, all, photographs); err != nil {
 		return err
 	}
-	return os.WriteFile(credits, []byte(sources.Credits(all)), readable)
+	treated, err := packed.Treatments()
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(credits, []byte(sources.Credits(all, treated.Pictures)), readable)
 }

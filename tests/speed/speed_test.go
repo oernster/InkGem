@@ -34,7 +34,7 @@ func BenchmarkPages(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
-	d := application.Open(testkit.Sources(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log.Default())
+	d := application.Open(testkit.Sources(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, new(testkit.Stones).Cabinet(), log.Default())
 	pages := []page{
 		{"front", func() {}, func(p *paint.Painter) atlas.Drawn { return p.Front(d.TheFront()) }},
 		{"light", func() { d.Show(application.Light) }, func(p *paint.Painter) atlas.Drawn { return p.Light(d.Head(), d.TheLight()) }},
@@ -45,6 +45,7 @@ func BenchmarkPages(b *testing.B) {
 		{"each colour", func() { d.SeeCut(application.EachColour) }, func(p *paint.Painter) atlas.Drawn { return p.Cut(d.Head(), d.TheCut()) }},
 	}
 	pages = append(append(append(pages, crystalPages(d)...), gemPages(d)...), identifyPages(d)...)
+	pages = append(append(append(append(pages, minePages(d)...), spectraPages(d)...), originPages(d)...), treatmentPages(d)...)
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
 	for _, page := range pages {
@@ -63,4 +64,4 @@ func BenchmarkPages(b *testing.B) {
 }
 
 // pictures are the real photographs.
-var pictures = atlas.Pictures{Read: packed.GemPicture, Log: log.Default()}
+var pictures = atlas.Pictures{Read: packed.Picture, Log: log.Default()}

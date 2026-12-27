@@ -1,7 +1,8 @@
 # InkGem: Requirements
 
 Written on 2026-12-26 from the user's plan of the same day. The user approved this
-document and all 36 of its drawings the same day.
+document and all 36 of its drawings the same day. Sections 3.8 and 3.9 were written again on 2026-12-27
+from sources measured by then; the user approved them and their 70 drawings the same day.
 
 ## 1. Introduction
 
@@ -52,8 +53,8 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Subject | One part of the atlas, with a tile of its own on the front page |
-| Kind | What stands behind a figure: Measured, Worked out (from a published equation) or Schematic (a drawing that explains, not to scale) |
+| Subject | One part of InkGem, with a tile of its own on the front page |
+| Kind | What stands behind a figure: Measured, Worked out (from a published equation), Schematic (a drawing that explains, not to scale), Quoted (a source's own words) or Yours (what the reader entered) |
 | Mineral | A natural solid with a composition and a crystal structure of its own, such as corundum |
 | Gemstone | A material cut or worn for its looks. It is a variety of a mineral (ruby), a mineral by its own name (spinel), a rock (lapis lazuli), a mineraloid (opal), organic (amber) or made (cubic zirconia) |
 | Mineraloid | A natural solid with no crystal structure, such as opal |
@@ -79,7 +80,13 @@ Out of scope (decided, not deferred):
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): 
   `-FRONT`, `-GEMS`, `-GEM`, `-GEM-FIGURES`, `-COMPARE`, `-RANKED`, `-MINERALS`,
   `-MINERAL`, `-REFRACTION`, `-THROWN-BACK`, `-BY-COLOUR`, `-CUT`, `-SYSTEMS`,
-  `-LATTICES`, `-STRUCTURES`, `-STRUCTURE`, `-IDENTIFY`, `-CANDIDATES`, each ending `-MOCKUP.svg`
+  `-LATTICES`, `-STRUCTURES`, `-STRUCTURE`, `-IDENTIFY`, `-CANDIDATES`, each ending `-MOCKUP.svg`; for phases 2 and 3 a new `-FRONT`
+  with `-SPECTRA`, `-BANDS`, `-ABSORPTION`, `-WHY-COLOUR`, `-SPECTRUM`, `-REFLECTED`,
+  `-ORIGINS`, `-ORIGIN-STONE`, `-ORIGIN-PLACE`, `-FORMING`, `-TREATMENTS`, `-TREATMENT-LIST`,
+  `-TREATMENT`, `-TREATMENT-PLAIN`, `-GROWN-WAYS`, `-GROWN`, `-IMITATIONS`, `-GROWN-OR-IMITATED`,
+  `-INCLUSIONS`, `-INCLUSIONS-MORE`, `-INCLUSION`, `-STONE-TREATED`, `-COLLECTION`, `-MY-STONE`,
+  `-COLLECTION-COPY`, `-SOLID`, `-SOLID-LIGHT`, `-CUTS`, `-TWO-RAYS`, `-DOUBLED`, `-POLARISERS`,
+  `-COLOURS-ALONG`, `-COLOURS-TANZANITE`, `-COLOURS-LIST`
 
 ## 2. Overall description
 
@@ -107,6 +114,17 @@ The sources, measured on a computer on 2026-12-26:
 | G. F. Herbert Smith, Gem-Stones, 3rd edition, 1919 | The spread of colours from B to G for 17 stones; indices, birefringence, specific gravity and hardness | Its spreads agree with those worked out here for diamond, corundum, quartz and spinel; with the database it covers 36 of the 50 |
 | Crystallography Open Database | Cell, symmetry and atom places | 20 of 22 structures tried have the density their mineral is known to have; spinel came out 4.5% light and the cubic zirconia file is of the pure compound, so neither is shown. Diamond's is built from its edge and symmetry, whose places leave nothing free. Ten more public domain files held impossible atoms or densities, so FR-063 checks every one |
 | Wikimedia Commons | One photograph for each of 46 stones first tried | All 46 have one that may be passed on, with a named maker and at least 1000 pixels on its longer side; each was looked at |
+
+For phases 2 and 3, measured on 2026-12-27:
+
+| Source | What it gives | Measured |
+|---|---|---|
+| E. T. Wherry, The Microspectroscope in Mineralogy, 1915 | The dark bands of a stone in white light | 97 rows; seen by eye through a grain, so the limits vary with its thickness |
+| Raman Open Database and Zenodo | Raman spectra | 47 records of 23 minerals: 34 from the first and 13 from the second. 42 agree on the strongest peak. None of corundum |
+| USGS Spectral Library, version 7 | Light sent back against wavelength | 59 stones and minerals |
+| Wikipedia and Wikidata | Places, ways of forming, treatments, growth, imitations, inclusions | 659 pairs of a gemstone and a place, 99 of them from Wikidata alone; 351 sentences on treatments, growth, imitations and inclusions |
+| Wikimedia Commons | Photographs of treated and grown stones and of inclusions | 74, each looked at; four are under 1000 pixels on their longer side |
+| Marcel Tolkowsky, 1919; C. Huygens, 1690; Herbert Smith, 1919 | Proportions of a brilliant; the split of a ray in calcite; indices and colours | Used as the checks of FR-090 and FR-091 |
 
 Sources in the plan that were turned down are in Appendix A.
 
@@ -150,8 +168,8 @@ tile opens its subject.
 Acceptance: 1.0.0 shows six tiles, 1.1.0 ten.
 
 **FR-002 Kind of figure** (Must, phase 1)
-InkGem shall show on every subject's page the word Measured, Worked out or Schematic for
-what is showing.
+InkGem shall show on every subject's page the word Measured, Worked out, Schematic, Quoted or
+Yours for what is showing.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
 **FR-003 Credit** (Must, phase 1)
@@ -469,54 +487,192 @@ Acceptance: an index of 3.5 shows the words.
 Each subject is drawn in both layouts for the user's approval before it is built. FR-002 to
 FR-005 and FR-011 to FR-017 hold for each.
 
-**FR-080 Spectra** (Must)
-InkGem shall draw measured spectra of gemstones, each with its specimen, its method and its
-conditions; Raman shifts, infrared bands, absorption and diffraction angles are never on one
-scale. It shall explain the colour of ruby, emerald, sapphire and alexandrite.
-Acceptance: each spectrum names its record; ruby's and emerald's chromium bands are marked.
+#### Spectra
 
-**FR-081 Origins** (Must)
-InkGem shall draw a world map of places where a gemstone is found, with the way the stone formed
-there; a place known and an area sketched look different. It shall say that a map tells nothing of
-where one stone came from.
-Acceptance: each place names its source.
+**FR-080 Colours taken away** (Must)
+InkGem shall draw, for each gemstone and mineral E. T. Wherry looked at, the light it lets through from 400 to
+720 nm with its dark bands. A faint band is lined, a wavelength the paper says nothing of is grey and the
+conditions of the paper stand on the page.
+Acceptance: 97 rows; ruby's bands stand at 680 nm and from 600 to 570 nm, emerald's at 640 and 620 nm, both faint; the
+bands of both are marked as chromium's; alexandrite's band runs from 600 to 570 nm and its violet end is grey.
 
-**FR-082 Treatments, growth and inclusions** (Must)
-InkGem shall describe the common treatments, what they change and how lasting they are, how
-laboratory-grown stones differ from imitations and the inclusions seen in natural and grown
-stones, with no instructions for treating a stone.
-Acceptance: each statement is a sentence of its named source.
+**FR-095 Laser light** (Must)
+InkGem shall draw a Raman spectrum against the shift in cm⁻¹ with its strongest peaks marked, its record, laser, specimen
+and temperature as far as the record states them.
+Acceptance: quartz, record 3500272, has its strongest peak at 464.4 cm⁻¹; diamond's says that it is of a mixture
+holding 5% diamond.
+
+**FR-096 Light sent back** (Must)
+InkGem shall draw the share of light a powder or a crystal sends back from 400 to 720 nm as the United States Geological
+Survey measured it, with the sample's name and the instrument.
+Acceptance: 59 stones and minerals; the word Measured stands on the page.
+
+**FR-097 Kinds of spectrum stay apart** (Must)
+InkGem shall never draw two kinds of spectrum on one scale.
+Acceptance: a test over every page of spectra finds one unit on each axis.
+
+**FR-098 Why this colour** (Must)
+InkGem shall say what gives a gemstone its colour in whole sentences of its article.
+Acceptance: ruby, emerald, blue sapphire and alexandrite each have theirs; 84 stones and minerals have one.
+
+**FR-099 A record that disagrees** (Must; the failure path of FR-095)
+If the strongest peak of a Raman record is far from the one the other records of that mineral share, then the command that builds
+the data shall leave that record out.
+Acceptance: 42 of the 47 records read are kept; a planted record is refused.
+
+**FR-100 No spectrum held** (Must; the failure path of FR-080, FR-095 and FR-096)
+If a stone has no spectrum of a kind, then InkGem shall say "not known" for that kind and draw no empty chart.
+Acceptance: ruby and sapphire have no Raman spectrum; their pages say so.
+
+#### Origins
+
+**FR-081 Where gemstones are found** (Must)
+InkGem shall draw a world map of the places its sources name for a gemstone, a mark for each place and a shade for a
+country named without a place, with the sentence or the Wikidata item each rests on.
+Acceptance: 117 gemstones have a mark, 20 a country only and 12 say "not known"; 529 places in 70 countries; amethyst
+has 17 places.
+
+**FR-101 A map is no proof** (Must)
+InkGem shall say on every page with a map that it tells nothing of where one stone came from.
+Acceptance: a test over every such page.
+
+**FR-102 One place** (Must)
+When the reader taps a mark, InkGem shall show the place, its country and every gemstone named there; where marks stand
+too close to tap, a tap shows those marks larger.
+Acceptance: Mogok lists 10 gemstones.
+
+**FR-103 How gemstones form** (Must)
+InkGem shall show nine ways a gemstone forms on one drawing marked Schematic, with the gemstones of each way and the
+sentence that puts a stone there. A stone may have more than one.
+Acceptance: 129 gemstones have a way; the other 20 say "not known".
+
+#### Treatments, growth and inclusions
+
+**FR-082 Treatments** (Must)
+InkGem shall describe the treatments of gemstones in whole sentences of its sources: what each is, what it changes, how
+lasting it is and the gemstones it is said of. Where no source says how lasting it is, the page says "not known".
+Acceptance: 12 treatments lead to 43 stones and back; filling, bleaching and laser drilling say "not known" for how
+lasting they are.
+
+**FR-104 No recipe** (Must)
+InkGem shall name no temperature, pressure, time or mixture for treating or growing a stone on its own pages of
+treatments and growth.
+Acceptance: a test finds no such figure in the sentences built in.
+
+**FR-105 Ways of growing** (Must)
+InkGem shall show seven ways of growing a stone, each with a drawing marked Schematic, its words, photographs where
+held and the stones grown that way; it shall name the stones its source says have never been grown.
+Acceptance: seven ways lead to 30 stones and back; agate and tanzanite stand under "Never grown".
+
+**FR-106 Grown or imitated** (Must)
+InkGem shall say that a grown stone is the same material and an imitation another; it shall show each imitation beside the
+stone it stands in for, with the index and the specific gravity of both.
+Acceptance: 60 pairs for 22 stones; a figure not held says "not known"; synthetic spinel and rutile say that the figures are
+the natural mineral's.
+
+**FR-107 Inclusions** (Must)
+InkGem shall show the kinds of thing found inside a stone, each with its words, the stones it is said of and
+photographs of it. Where no photograph of a kind may be passed on, it shows the stone and says so.
+Acceptance: 19 kinds, 13 with photographs of their own; 48 photographs.
+
+**FR-108 No test of a stone** (Must)
+InkGem shall say on its pages of ways of growing, imitations, inclusions and one stone's treatments that nothing there is a
+test of a stone.
+Acceptance: a test over every such page.
+
+#### My collection
 
 **FR-083 My collection** (Must)
-InkGem shall keep the reader's own stones on the tablet: a name, what it is said to be, its mass in
-carats, its size, where it came from, what the reader measured and pages written by hand. What the
-reader wrote is marked as theirs and never as a finding of the atlas.
-Acceptance: a stone is there after a restart and after an update; its measurements open Identify.
+InkGem shall keep the reader's own stones on the tablet and list them with the name each was given, what it is said
+to be, its mass and its outline at life size.
+Acceptance: a stone 9.1 mm long is drawn 9.1 mm long on the panel within 0.2 mm; a stone is there after a restart and after
+an update.
+
+**FR-085 What a stone holds** (Must)
+InkGem shall let the reader set a stone's name, where it came from, what it is said to be (one of the gemstones or not
+known), its shape, length, width, depth and mass, the two indices, the specific gravity and the colour. The name and where it
+came from are each written by hand or typed. Any of them may be left empty.
+Acceptance: each is as entered after a restart, handwriting included.
+
+**FR-086 Marked as the reader's** (Must)
+InkGem shall mark every page of the collection "Yours" and say that InkGem has not checked what is on it.
+Acceptance: inspection of the golden images.
+
+**FR-087 A figure that cannot be** (Must; the failure path of FR-085)
+If a length, width or depth is not from 0.1 to 999.9 mm or a mass not from 0.01 to 99,999.99 ct, then InkGem shall not take it
+and shall say what may be entered.
+Acceptance: 0 and 1000 mm are refused with the words; what was there before stays.
+
+**FR-088 What fits a stone of one's own** (Must)
+When the reader taps "What fits" on a stone, InkGem shall open Identify with that stone's indices, specific gravity and
+colour. While none of them is set, the button is grey and does nothing.
+Acceptance: index 1.580, second index 1.586, specific gravity 2.72 and green list emerald among the stones nothing conflicts
+with; what Identify held before is offered back.
+
+**FR-089 Pages of notes for a stone of one's own** (Must)
+InkGem shall keep pages written by hand for each stone of the collection, as FR-016 does for a gemstone.
+Acceptance: two stones both said to be emerald have separate pages.
+
+**FR-093 Removing a stone** (Must)
+When the reader taps "Remove", InkGem shall name the stone and ask before removing it with its pages of notes.
+Acceptance: answering No leaves both as they were.
+
+**FR-094 Collection that cannot be saved** (Must; the failure path of FR-083 to FR-093)
+If the collection cannot be saved, then InkGem shall say so, keep what was entered on the screen and log the reason. If the
+file cannot be read at the start, then InkGem shall move it aside, keep it and say so.
+Acceptance: with the folder read-only the words are shown; a damaged file is still there under its new name.
 
 **FR-084 The collection can be copied** (Must)
-When the reader taps "Copy my collection", InkGem shall write it as one file in a folder it names on
-the page; nothing is sent anywhere. If it cannot be written, then InkGem shall say so and leave the
-collection as it was.
-Acceptance: the file read back gives the same stones.
+When the reader taps "Copy my collection", InkGem shall write it as one web page at `/home/root/inkgem-collection.html`,
+with every figure, the handwriting as drawn lines and the pages of notes, then name the file on the page. Nothing is sent
+anywhere. If it cannot be written, then InkGem shall say so and leave the collection as it was.
+Acceptance: the page opens in a browser with no network; the data within it, read back, gives the same stones.
 
 ### 3.9 Phase 3
 
 Each subject is drawn in both layouts for the user's approval before it is built.
 
 **FR-090 A cut stone in three dimensions** (Must)
-InkGem shall draw a stone from a closed set of facets, follow rays through all of them and draw the
-face it shows from above, with the same account of the light as FR-051.
-Acceptance: a stone whose facets do not close is refused; the shares add up to 100% within 0.01%.
+InkGem shall draw 14 cuts from closed sets of flat facets, turned as the reader likes, with its facets named and counted. It
+shall follow rays through every facet, draw the face the stone shows from above and give the same account of the light as
+FR-051.
+Acceptance: a round brilliant has 57 facets and a culet; the shares add up to 100% within 0.01%; the slice of FR-051 drawn out
+into a long solid gives the same 73.8% out by the top.
+
+**FR-109 A solid that cannot be** (Must; the failure path of FR-090)
+If the facets of a cut leave a gap or repeat one another or if a setting cuts one away, then InkGem shall not draw that solid;
+it shall stop that arrow there in grey.
+Acceptance: a test plants each of the three and sees it refused; another tries every end of every setting.
+
+**FR-110 An ideal shape** (Must)
+InkGem shall say on every page of a solid that its shape is ideal, that it is no real stone and no grade and how the
+light falls on it.
+Acceptance: inspection of the golden images.
 
 **FR-091 Two rays** (Must)
-InkGem shall draw how a ray splits in calcite, zircon and other stones with one optic axis, with both
-indices, both directions and their polarisations.
-Acceptance: calcite's two directions agree with a worked example of a published source.
+InkGem shall draw how a ray splits in a stone with one optic axis: both indices, both directions, both polarisations and how far
+apart the two leave. The arrows change the angle of the axis.
+Acceptance: Huygens' own figures for calcite give his 6° 40′ within half a minute of arc; at 45° the two part by 6.23° and
+leave 10 mm of calcite 1.09 mm apart; at 0° and 90° they do not part.
+
+**FR-111 Seen double** (Must)
+InkGem shall show how far apart calcite and other stones with one optic axis set the two images of a line, ranked, beside a photograph.
+Acceptance: the figures are FR-091's for the same thickness.
+
+**FR-112 Between two polarisers** (Must)
+InkGem shall show the share of light a stone passes between two crossed polarisers as it is turned, for a stone with one
+index and for one with two.
+Acceptance: the share follows sin² 2a: none at 0° and 90°, the most at 45°.
+
+**FR-113 A stone with two optic axes** (Must; the failure path of FR-091)
+If a stone has three indices, then InkGem shall list them and say that its rays are not drawn.
+Acceptance: topaz shows three figures and no rays.
 
 **FR-092 More than one colour** (Must)
-InkGem shall show the colours a stone has along its axes, from measured absorption where that is held
-and in the source's words elsewhere.
-Acceptance: tanzanite and iolite each name theirs.
+InkGem shall show the colours a stone has along its axes in its source's words. A colour whose axis the source does not
+name stands under "directions not known".
+Acceptance: iolite says X "pale yellow, green", Y "violet, blue-violet" and Z "pale blue"; tanzanite says "blue, violet and
+burgundy" with its directions not known.
 
 ### 3.10 Non-functional requirements
 
@@ -572,6 +728,12 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 | refractiveindex.info database | CC0 1.0 | Coefficients and tables, never a maker's own words beside them |
 | Wikipedia | CC BY-SA 4.0 | Figures, sentences and articles, each from a recorded revision |
 | Herbert Smith, 1919 | Out of copyright: the author died in 1953; listed as public domain in the USA | Its tables of figures |
+| Wherry, 1915 | Public domain in the USA, where it was published | Its figures only, never its prose |
+| Raman Open Database | Public domain | 34 records read |
+| Zenodo | CC BY 4.0, record by record | 13 records read, each credited |
+| USGS Spectral Library | Public domain | Reflectance |
+| Wikidata | CC0 1.0 | Places and their positions |
+| Natural Earth | Public domain | The map's land and borders |
 | Crystallography Open Database | Public domain, file by file | A file is taken only where its own header says so: 29 of 148 read allow use "within the scientific community" only and are refused |
 | Wikimedia Commons | Public domain, CC0, CC BY or CC BY-SA, picture by picture | Photographs, each with its maker, its licence and links to both |
 
@@ -584,8 +746,8 @@ English only, in British spelling, with IUPAC's names of the elements. Find acce
 
 ### 4.3 Risk
 
-A personal reader; FMEA is disproportionate. The main risk is a list from Identify read as a
-verdict on a stone; FR-072 to FR-074 answer it. The next is a figure lifted out of its
+A personal reader; FMEA is disproportionate. The main risk is a list from Identify or a page of inclusions read as a
+verdict on a stone; FR-072 to FR-074 and FR-108 answer it. The next is a figure lifted out of its
 conditions; every value is compared with its source by a test and says what it was measured on.
 
 ## Appendix A: Where this differs from the original plan
@@ -600,9 +762,12 @@ conditions; every value is compared with its source by a test and says what it w
 | Restrained colours | Pure colours on white | Muted shades read as grey on this panel |
 | Notes in the collection only | Notes by hand on every stone from the start | The shared notebook is ready |
 | Spectrum files of the reader's own | Not planned | No way to bring a file in without a computer; the collection comes first |
-| RRUFF's spectra | Not used; the Raman Open Database (CC0) is looked at first for 1.1.0 | RRUFF's pages refused to be read, so no free licence was found |
+| RRUFF's spectra | Not used; the Raman Open Database and Zenodo are | RRUFF's pages refused to be read, so no free licence was found |
 | Every crystal in the database | Only those whose own file is public domain and passes the density check | Some files are narrower than the database's front page says |
 | Jadeite's structure | Not shown | No file of it opened was free to pass on |
+| Infrared spectra and diffraction angles | Not planned | The three kinds held already explain colour and structure |
+| Pleochroism from measured absorption | The source's words | No free measurement along each axis was found |
+| Cabochons in three dimensions | Not planned | The method follows rays through flat facets only |
 
 ## Appendix B: Open questions
 
@@ -613,6 +778,8 @@ conditions; every value is compared with its source by a test and says what it w
 | OQ-3 | Spinel's record is 4.5% too light. Its atom places could be joined to the edge Wikipedia gives | Answered: no structure is shown, since a joined one is nobody's measurement | FR-060 |
 
 ## Appendix C: Traceability
+
+The tests of FR-090 to FR-092 and FR-109 to FR-113 are named here when each is built.
 
 The test that fails when the requirement breaks. Paths are under
 `internal` unless they start with `cmd` or `tests`; the golden images are those of
@@ -669,6 +836,32 @@ The test that fails when the requirement breaks. Paths are under
 | FR-073 | `application`: `TestNoVerdict` |
 | FR-074 | `application`: `TestColourIsNoProof` |
 | FR-075 | `application`: `TestNothingSetAndNothingFits` |
+| FR-080 | `application`: `TestTheBandsOfRubyAndEmerald`, `TestChromiumIsSaidOfTwo`, `TestABandThatIsNotKnown`; `ui/app`: `TestTheBandsOpen` |
+| FR-081 | `application`: `TestWhereGemstonesAreFound`, `TestWhatEachMarkRestsOn`; `cmd/packgem`: `TestEverySentenceNamesItsPlace` |
+| FR-082 | `application`: `TestTreatmentsLeadToStonesAndBack`; `ui/app`: `TestTheTreatmentsLeadToTheStones`; `tests/fit`: `TestTheTreatmentsFit` |
+| FR-083 | `tests/fit`: `TestAStoneIsDrawnAtLifeSize`; `infrastructure/collection`: `TestStonesAfterARestart`; `application`: `TestTheListOfMyStones` |
+| FR-084 | `infrastructure/collection`: `TestACopyReadBack`, `TestACopyStandsAlone`, `TestACopyThatCannotBeWritten`; `application`: `TestCopyingMyCollection`, `TestACopyThatFails` |
+| FR-085 | `application`: `TestWhatAStoneHolds`, `TestTypingOverHandwriting`; `infrastructure/collection`: `TestStonesAfterARestart`; `ui/app`: `TestAStoneIsEntered`, `TestWritingAStonesName` |
+| FR-086 | `application`: `TestEveryPageIsYours`; the golden images |
+| FR-087 | `domain/collection`: `TestWhatAFigureMayBe`; `application`: `TestAFigureOfAStoneThatCannotBe` |
+| FR-088 | `application`: `TestWhatFitsAStoneOfMine`, `TestWhatIsOfferedBack` |
+| FR-089 | `application`: `TestNotesOfMyStones`, `TestNotesLeftBehind` |
+| FR-093 | `application`: `TestRemovingAStone`; `ui/app`: `TestTheButtonsOfAStone` |
+| FR-094 | `application`: `TestAStoneThatCannotBeSaved`, `TestHandwritingThatCannotBeSaved`, `TestACollectionThatCannotBeRead`; `infrastructure/collection`: `TestAFileThatCannotBeRead`, `TestASaveThatFails` |
+| FR-095 | `application`: `TestTheRamanSpectrumOfQuartz`, `TestTheMixtureWithDiamond`; `infrastructure/sources`: `TestNoPeakIsLostInThinning` |
+| FR-096 | `application`: `TestTheLightMalachiteSendsBack`; `infrastructure/packed`: `TestTheSpectraHeld` |
+| FR-097 | `application`: `TestEachAxisHasOneUnit` |
+| FR-098 | `application`: `TestWhyAStoneHasItsColour`; `infrastructure/packed`: `TestTheSpectraHeld` |
+| FR-099 | `infrastructure/sources`: `TestAPlantedRecordIsRefused`; `domain/spectra`: `TestARecordThatDisagrees` |
+| FR-100 | `application`: `TestWhatIsNotHeldIsSaid`, `TestABandThatIsNotKnown` |
+| FR-101 | `application`: `TestEveryMapSaysWhatItDoesNotTell` |
+| FR-102 | `application`: `TestAPlace`; `ui/app`: `TestATapOnAMark`, `TestTheMapsComeCloser`; `tests/fit`: `TestEveryMarkIsTapped` |
+| FR-103 | `application`: `TestTheNineWays`, `TestHowAGemstoneForms` |
+| FR-104 | `infrastructure/packed`: `TestNoSentenceIsARecipe`; `domain/treatments`: `TestAFigureOfWhatItTakesIsFound` |
+| FR-105 | `application`: `TestWaysLeadToStonesAndBack`; `ui/app`: `TestGrownAndImitated`; `tests/fit`: `TestTheWaysFit` |
+| FR-106 | `application`: `TestWhatStandsInForAStone`; `tests/fit`: `TestTheImitationsFit` |
+| FR-107 | `application`: `TestInclusions`; `infrastructure/packed`: `TestTheTreatmentsPhotographs`; `ui/app`: `TestTheInclusionsOpen` |
+| FR-108 | `application`: `TestNothingIsATestOfAStone` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-ACCURATE-001 | `infrastructure/sources`: `TestAFigureAsItsBoxWritesIt`; making the data again gives the same files |
 | NFR-ACCURATE-002 | `domain/optics`: `TestAnIndexIsItsRecords` |

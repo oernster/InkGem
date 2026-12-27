@@ -18,6 +18,14 @@ func (d *Desk) topic(s Subject) atlas.Topic[Page] {
 		return crystalsTopic{rest}
 	case Identify:
 		return identifyTopic{rest}
+	case Spectra:
+		return spectraTopic{rest}
+	case Origins:
+		return originsTopic{rest}
+	case Treatments:
+		return treatmentsTopic{rest}
+	case Collection:
+		return collectionTopic{rest}
 	}
 	return nil
 }

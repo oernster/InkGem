@@ -3,6 +3,7 @@ package app
 import (
 	"slices"
 	"testing"
+	"time"
 
 	worded "remarkablepro-common/application/atlas"
 	commonkit "remarkablepro-common/testkit"
@@ -33,10 +34,12 @@ func (p drawn) Front(of application.FrontPage) atlas.Drawn {
 type rig struct {
 	*atlaskit.Rig
 	store *commonkit.Kept[worded.State[application.Page]]
+	mine  *testkit.Stones
+	after func(time.Duration) <-chan time.Time // nil for the clock's
 }
 
 func newRig(t *testing.T) *rig {
-	return &rig{Rig: atlaskit.NewRig(t), store: &commonkit.Kept[worded.State[application.Page]]{}}
+	return &rig{Rig: atlaskit.NewRig(t), store: &commonkit.Kept[worded.State[application.Page]]{}, mine: &testkit.Stones{}}
 }
 
 // start runs the app until the test ends.
@@ -45,8 +48,12 @@ func (r *rig) start() {
 		p := paint.New(g, r.Fonts, screens.About{}).Showing(atlas.Pictures{Read: testkit.Picture, Log: r.Log})
 		return drawn{p, atlaskit.Says(p.Painter, r.Places)}
 	}
+	tablet := r.Tablet()
+	if r.after != nil {
+		tablet.After = r.after
+	}
 	r.Runs(New(Deps{
-		Tablet: r.Tablet(), Desk: application.Open(testkit.Sources(), r.store, r.Books, r.Log),
+		Tablet: tablet, Desk: application.Open(testkit.Sources(), r.store, r.Books, r.mine.Cabinet(), r.Log),
 		Painters: loop.Painters[Painter]{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
 	}))
 }

@@ -29,6 +29,10 @@ type Painter interface {
 	cutPainter
 	crystalsPainter
 	identifyPainter
+	spectraPainter
+	originsPainter
+	treatmentsPainter
+	collectionPainter
 }
 
 // Deps are the collaborators the composition root hands over.
@@ -77,6 +81,14 @@ func (a *pages) Page(l surface.Layout, says string) atlas.Drawn {
 		return a.crystals(p, says)
 	case application.Identify:
 		return a.identify(p, says)
+	case application.Spectra:
+		return a.spectra(p, says)
+	case application.Origins:
+		return a.origins(p, says)
+	case application.Treatments:
+		return a.treatments(p, says)
+	case application.Collection:
+		return a.collection(p, says)
 	}
 	return p.Front(a.desk.TheFront())
 }
@@ -97,5 +109,13 @@ func (a *pages) Tap(l surface.Layout, s atlas.Spot, at image.Point) {
 		a.crystalsTap(p, s, at)
 	case paint.IdentifyActs:
 		a.identifyTap(p, s, at)
+	case paint.SpectraActs:
+		a.spectraTap(p, s, at)
+	case paint.OriginsActs:
+		a.originsTap(p, s, at)
+	case paint.TreatmentsActs:
+		a.treatmentsTap(p, s, at)
+	case paint.CollectionActs:
+		a.collectionTap(p, s, at)
 	}
 }

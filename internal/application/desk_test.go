@@ -16,14 +16,17 @@ import (
 
 type desk struct {
 	*Desk
-	kept *commonkit.Kept[atlas.State[Page]]
-	log  *commonkit.Log
+	kept  *commonkit.Kept[atlas.State[Page]]
+	log   *commonkit.Log
+	own   *testkit.Stones
+	books *commonkit.Notebooks[string]
 }
 
 // opened is the desk over what is built in, with pages kept from before.
 func opened(marks ...Page) desk {
-	d := desk{kept: &commonkit.Kept[atlas.State[Page]]{State: atlas.State[Page]{Bookmarks: marks}}, log: &commonkit.Log{}}
-	d.Desk = Open(testkit.Sources(), d.kept, &commonkit.Notebooks[string]{}, d.log)
+	d := desk{kept: &commonkit.Kept[atlas.State[Page]]{State: atlas.State[Page]{Bookmarks: marks}}, log: &commonkit.Log{},
+		own: &testkit.Stones{}, books: &commonkit.Notebooks[string]{}}
+	d.Desk = Open(testkit.Sources(), d.kept, d.books, d.own.Cabinet(), d.log)
 	return d
 }
 
@@ -34,18 +37,19 @@ func same[T comparable](t *testing.T, what string, got, want T) {
 	}
 }
 
-// FR-001: six subjects, each opened by its own tile, in the order of the drawings.
+// FR-001: ten subjects, each opened by its own tile, in the order of the drawings.
 func TestTheSubjects(t *testing.T) {
 	t.Parallel()
 	d := opened()
+	titles := map[Subject]string{Origins: "Where gemstones are found", Treatments: "What happened to a stone"}
 	var said []string
 	for i, s := range Subjects {
 		d.ShowTile(i)
 		same(t, "what the tile opens", d.Page().Subject, s)
-		same(t, "its title", d.Head().Title, s.String())
+		same(t, "its title", d.Head().Title, cmp.Or(titles[s], s.String()))
 		said = append(said, s.String()+": "+s.Under())
 	}
-	same(t, "the tiles", strings.Join(said, "; "), "Gemstones: from agate to zircon; Minerals: what the stones are made of; Light: how a stone bends it; Cut stones: where the light goes; Crystals: systems, lattices, atoms; Identify: what fits what you measured")
+	same(t, "the tiles", strings.Join(said, "; "), "Gemstones: from agate to zircon; Minerals: what stones are made of; Light: how a stone bends it; Cut stones: where the light goes; Crystals: systems, lattices, atoms; Spectra: what gives a colour; Origins: where they are found; Treatments: changed, grown, copied; Identify: what fits your figures; My collection: the stones you keep")
 	front := d.TheFront()
 	same(t, "the crystals' tile", front.Crystals, CrystalsTile{Lattice: crystals.Lattice{System: crystals.Cubic, Centring: crystals.FaceCentred}})
 	var shown []string
@@ -115,7 +119,8 @@ func TestBookmarks(t *testing.T) {
 	rows, _ := after.Bookmarks()
 	names := map[Subject]string{
 		Gemstones: "Gemstones by family", Minerals: "Minerals by name", Light: "One ray: Diamond", Cut: "Cut: Diamond",
-		Crystals: "Seven crystal systems", Identify: "What did you measure?",
+		Crystals: "Seven crystal systems", Identify: "What did you measure?", Origins: "Where gemstones are found",
+		Treatments: "What happened to a stone",
 	}
 	for i, s := range Subjects {
 		at := len(Subjects) - 1 - i

@@ -16,6 +16,7 @@ type Identify struct {
 	Rays     Rayed
 	Colour   Coloured
 	Buttons  []image.Rectangle
+	Offered  []image.Rectangle // the buttons with one more, for what was set before
 	Pad      NumberPad
 	Fits     Fits
 }
@@ -60,7 +61,7 @@ func (p NumberPad) Keys() []keys.Key { return keys.Figures(p.Board, false) }
 
 func (g *Geometry) identify() {
 	x, w := g.Across()
-	at := Identify{Title: atlas.Column{X: x, Room: w, TitleY: 206}, Buttons: g.buttonsUp(2), Pad: g.numberPad(), Fits: g.fits()}
+	at := Identify{Title: atlas.Column{X: x, Room: w, TitleY: 206}, Buttons: g.buttonsUp(2), Offered: g.buttonsUp(3), Pad: g.numberPad(), Fits: g.fits()}
 	g.measured(&at)
 	g.Identify = at
 }

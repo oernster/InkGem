@@ -13,23 +13,31 @@ const (
 	Cut
 	Crystals
 	Identify
+	Spectra
+	Origins
+	Treatments
+	Collection
 	subjects
 )
 
 // Subjects are those with a tile on the front page, in the order of the tiles
 // (FR-001).
-var Subjects = []Subject{Gemstones, Minerals, Light, Cut, Crystals, Identify}
+var Subjects = []Subject{Gemstones, Minerals, Light, Cut, Crystals, Spectra, Origins, Treatments, Identify, Collection}
 
 // Page is what is showing with where each subject was left since the atlas
 // opened. A bookmark is one with its own subject's place alone.
 type Page struct {
-	Subject   Subject
-	Gemstones GemstonesAt
-	Minerals  MineralsAt
-	Light     LightAt
-	Cut       CutAt
-	Crystals  CrystalsAt
-	Identify  IdentifyAt
+	Subject    Subject
+	Gemstones  GemstonesAt
+	Minerals   MineralsAt
+	Light      LightAt
+	Cut        CutAt
+	Crystals   CrystalsAt
+	Identify   IdentifyAt
+	Spectra    SpectraAt
+	Origins    OriginsAt
+	Treatments TreatmentsAt
+	Collection CollectionAt
 }
 
 // Of is the subject showing; At the page with another in its place.
@@ -55,6 +63,14 @@ func (p Page) With(from Page) Page {
 		p.Crystals = from.Crystals
 	case Identify:
 		p.Identify = from.Identify
+	case Spectra:
+		p.Spectra = from.Spectra
+	case Origins:
+		p.Origins = from.Origins
+	case Treatments:
+		p.Treatments = from.Treatments
+	case Collection:
+		p.Collection = from.Collection
 	}
 	return p
 }

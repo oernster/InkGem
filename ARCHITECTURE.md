@@ -27,9 +27,14 @@ internal/domain/
   cut                       a stone as a flat slice, the light followed through it
   crystals                  the seven systems, the fourteen lattices, the structures measured
   identify                  what was measured, held against every gemstone
+  spectra                   bands and curves, the thinning of a curve, which record disagrees
+  origins                   places, ways of forming, marks that stand together on a map
+  treatments                treatments, ways of growing, imitations, inclusions; refuses a recipe
+  collection                a stone of the reader's own and what each figure may be
 internal/application        what the app does: Desk (the page of each subject and every word
                             it shows) over the shared atlas's desk; a file for each subject
 internal/infrastructure/
+  collection                the reader's stones in a file; their copy as a web page
   packed                    the data built in and the format it is written and read in
   sources                   the published pages, tables and files made into that data
 internal/ui/
@@ -68,13 +73,18 @@ refused.
 | `gems/` | 150 photographs, each at two sizes | 15.9 MB |
 | `optics.json` | 36 records of an index, the 28 stones that use them | 0.04 MB |
 | `structures.json` | 23 structures | 0.09 MB |
+| `spectra.json` | 97 rows of bands, 42 Raman records, 59 curves of light sent back, 84 causes of a colour | 0.38 MB |
+| `origins.json` | 529 places and 149 gemstones | 0.49 MB |
+| `countries.bin` | the borders of the map | 0.12 MB |
+| `treatments.json` | 12 treatments, seven ways of growing, 60 imitations, 19 kinds of inclusion | 0.13 MB |
+| `treatments/` | 71 photographs, each at two sizes | 16.6 MB |
 
 `packed` reads each at the start; one that is not this atlas's is refused.
 
 ### 3.2 A subject
 
-Each of the six has a file of its own name in every layer: `gemstones`, `minerals`,
-`light`, `cut`, `crystals` and `identify`. What joins them is `application/topics.go`,
+Each of the ten has files that start with its own name in every layer: `gemstones`, `minerals`,
+`light`, `cut`, `crystals`, `spectra`, `origins`, `treatments`, `identify` and `collection`. What joins them is `application/topics.go`,
 `application/page.go`, `layout/layout.go`, `paint/acts.go`, `paint/front.go` and
 `app/app.go`. A subject's topic says what the shared desk asks of it.
 
@@ -96,11 +106,14 @@ tap finds its way to the subject.
 |---|---|
 | `~/.config/inkgem/state.json` | the bookmarks, the order of the notes, the pens as they were last left |
 | `~/.config/inkgem/notes/` | one file for each thing written about |
+| `~/.config/inkgem/collection.json` | the reader's stones, handwriting included |
+| `~/inkgem-collection.html` | the collection's copy, when asked for |
 | `~/.cache/inkgem/articles/` | one file an article, with an index |
 | `~/.cache/inkgem/pictures/` | each picture as fetched |
 
-Every file is written whole or not at all. Nothing is ever removed to save space. Notes that
-cannot be read are moved aside and kept.
+Every file is written whole or not at all. Nothing is ever removed to save space. Notes or a
+collection that cannot be read are moved aside and kept. A stone's number is never given again,
+so its notes can never turn up beside another.
 
 ## 4. What comes from the shared module
 
@@ -111,7 +124,7 @@ cannot be read are moved aside and kept.
 | `infrastructure/launch`, `statefile`, `notebooks`, `awake`, `genicon`, `pngfile` | the start, the files kept, staying awake while fetching, the launcher icon, the pictures of the screens |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `ui/canvas`, `ui/theme`, `ui/screens` | drawing, the pure hues, the menu, About and the licence |
-| `domain/figures`, `hues`, `passage`, `solid`, `ui/solids`, `ui/keys` | numbers as their sources write them, the colours of light, quoted sentences, the places of atoms and their drawing, the keys figures are typed on |
+| `domain/figures`, `hues`, `passage`, `solid`, `geography`, `ui/solids`, `ui/plot`, `ui/keys` | numbers as their sources write them, the colours of light, quoted sentences, the places of atoms and their drawing, maps, the keys figures are typed on |
 | `infrastructure/wikibox`, `cif`, `pinned`, `answers`, `freepicture` | making the data: boxes of figures, crystal files, sources by SHA-256, answers kept between runs, credits |
 | `testkit`, `testkit/atlaskit`, `archtest` | golden images, the fake screen, an atlas under test, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
@@ -128,6 +141,10 @@ cannot be read are moved aside and kept.
 | An index at a wavelength | the published equation or table worked out within its range | one index for every colour | the spread of colours is what the page is about |
 | Light in a cut stone | a flat slice, 1,000 rays | a picture of a brilliant | a slice explains the angles and can be checked; a real brilliant needs every facet |
 | A structure that is too light or too heavy | refused | shown with a note | some files hold impossible atoms |
+| Two kinds of spectrum | a chart each | both on one scale | light taken away and light shifted are different things measured in different units |
+| A Raman record that disagrees | left out when the data is made | shown with a note | some files are of another mineral |
+| A temperature, pressure or mixture | refused in the data | quoted as the article has it | the app teaches what was done to a stone, never how to do it |
+| The reader's stones | saved at each change | a Save button | nothing written is lost when the tablet sleeps |
 | What fits | every gemstone listed, the conflicts named | a name with a probability | these measurements cannot settle what a stone is |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

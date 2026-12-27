@@ -13,7 +13,7 @@ import (
 // Front draws the front page: a tile for each subject with a drawing of its own
 // (FR-001).
 func (p *Painter) Front(of application.FrontPage) atlas.Drawn {
-	const edge, namePx, underPx, aside = 4, 60, 36, 30
+	const edge, namePx, underPx, aside = 4, 50, 31, 12
 	s := p.over(p.HeadedOver(p.Name(), application.Subtitle))
 	for i, subject := range application.Subjects {
 		t := s.g.Front[i]
@@ -31,6 +31,14 @@ func (p *Painter) Front(of application.FrontPage) atlas.Drawn {
 			s.crystalsTile(t.Art, of.Crystals)
 		case application.Identify:
 			s.identifyTile(t.Art, of.Identify)
+		case application.Spectra:
+			p.spectraTile(s, t.Art, of.Spectra)
+		case application.Origins:
+			p.originsTile(s, t.Art, of.Origins)
+		case application.Treatments:
+			p.treatmentsTile(s, t.Art, of.Treatments)
+		case application.Collection:
+			p.collectionTile(s, t.Art, of.Collection)
 		}
 		mid, room := t.Box.Min.X+t.Box.Dx()/2, t.Box.Dx()-aside
 		s.Label(subject.String(), image.Pt(mid, t.NameY), room, namePx, canvas.SansBold, canvas.Middle)

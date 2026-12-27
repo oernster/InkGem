@@ -91,16 +91,26 @@ func WriteGems(data string, all []gems.Stone, of map[string]Photographed) error 
 	if err != nil {
 		return err
 	}
-	const readable, open = 0o644, 0o755
-	in := filepath.Join(data, gemsFolder)
+	if err := writePhotographs(filepath.Join(data, gemsFolder), of); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(data, GemsFile), append(raw, '\n'), readable)
+}
+
+// readable is how what the maker writes may be used.
+const readable = 0o644
+
+// writePhotographs writes the photographs of a folder in the place of all that were in it.
+func writePhotographs(in string, of map[string]Photographed) error {
+	const open = 0o755
 	if err := errors.Join(os.RemoveAll(in), os.MkdirAll(in, open)); err != nil {
 		return err
 	}
-	for id, p := range of {
-		at := filepath.Join(in, id)
+	for key, p := range of {
+		at := filepath.Join(in, key)
 		if err := errors.Join(os.WriteFile(at+wholeEnds, p.Whole, readable), os.WriteFile(at+smallEnds, p.Small, readable)); err != nil {
 			return err
 		}
 	}
-	return os.WriteFile(filepath.Join(data, GemsFile), append(raw, '\n'), readable)
+	return nil
 }
