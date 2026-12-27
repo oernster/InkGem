@@ -48,6 +48,8 @@ func spectraPages(d *application.Desk) []page {
 			return p.Held(d.Head(), d.TheReflectedMinerals(), 0, paint.OpenReflected, paint.SpectraButtons...)
 		}},
 		{"reflected", func() { d.OpenReflected(named("malachite")) }, reflected},
+		{"colours", func() { d.OpenTurned(named("iolite")) }, func(p *paint.Painter) atlas.Drawn { return p.Colours(d.Head(), d.TheColours(), "") }},
+		{"colours list", see(application.TurnedStones), func(p *paint.Painter) atlas.Drawn { return p.Turned(d.Head(), d.TheTurned(), 0) }},
 		{"reflected past red", func() { d.SeePastRed(true) }, reflected},
 	}
 }

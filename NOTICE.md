@@ -19,7 +19,8 @@ Wikipedia's articles, under
 
 You may use the file under CC BY-SA 4.0 alone, without the GPL.
 
-The dispersions in it are from G. F. Herbert Smith, *Gem-Stones*, 3rd edition, 1919, as
+The dispersions in it, seven pairs of indices in `optics.json` and some colours and sentences in
+the app are from G. F. Herbert Smith, *Gem-Stones*, 3rd edition, 1919, as
 [Project Gutenberg](https://www.gutenberg.org/ebooks/60990) has it. The book is in the public
 domain in the USA; its author died in 1953.
 
@@ -49,6 +50,10 @@ release v2026-05-24, dedicated to the public domain under
 - **Changed here:** only the equation or the table of each record is kept, with its range,
   material, temperature and ray.
 
+Six more pairs of indices in it are those of Wikipedia's articles, which the app names, under
+CC BY-SA 4.0. The folder `photos` beside it holds two photographs from Wikimedia Commons, one CC0 and one in
+the public domain; [SOURCES.md](SOURCES.md) names both.
+
 The limits of the spectral colours are those of Wikipedia's
 [Template:Spectral colors](https://en.wikipedia.org/w/index.php?title=Template:Spectral_colors&oldid=1371101177),
 under CC BY-SA 4.0.
@@ -74,7 +79,7 @@ checked by are Wikipedia's, under CC BY-SA 4.0.
 - **Light sent back:** the United States Geological Survey's Spectral Library version 7, in the
   public domain.
 - **Limits of the colours:** D. Malacara by way of Wikipedia, under CC BY-SA 4.0. So are the
-  sentences on what gives a stone its colour.
+  sentences on what gives a stone its colour and the colours a stone shows as it is turned.
 - **Changed here:** the curves are thinned; no peak is lost.
 
 ## Origins

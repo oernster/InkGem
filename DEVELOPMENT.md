@@ -113,7 +113,7 @@ go run ./cmd/screenshot -out build
 
 `internal/infrastructure/packed/data` and `SOURCES.md` are made by a command, never by hand.
 It reads Wikipedia's articles at the revisions of `cmd/packgem/gems.json` and
-`cmd/packgem/structures.json`, those of `origins.json` and `treatments.json` beside them, downloads the photographs, the refractive index database, the
+`cmd/packgem/structures.json`, those of `origins.json`, `treatments.json` and `colours.json` beside them, downloads the photographs, the refractive index database, the
 book of dispersions, the crystal files, the spectra and the borders of the map, checks each against the SHA-256 written down for it,
 then checks every sentence against its article's revision:
 
@@ -123,7 +123,7 @@ go run ./cmd/packgem
 
 Every answer is kept in `build\sources`, so a second run asks for nothing twice. The first
 asks slowly, as the sites wish, so it takes several minutes. One part can be made alone:
-`structures`, `optics`, `gems`, `spectra`, `origins` or `treatments`:
+`structures`, `optics`, `gems`, `spectra`, `origins`, `treatments` or `photos`:
 
 ```powershell
 go run ./cmd/packgem -only gems

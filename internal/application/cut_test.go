@@ -166,7 +166,8 @@ func TestCutKeptAndNoted(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	d.Show(Cut)
-	for v, want := range map[CutView]string{WholeCut: "Cut: Diamond", EachColour: "Each colour: Diamond", CutStones: "Choose a stone"} {
+	for v, want := range map[CutView]string{WholeCut: "Cut: Diamond", EachColour: "Each colour: Diamond", CutStones: "Choose a stone",
+		SolidCut: "Round brilliant: its facets", SolidLit: "Round brilliant: light in a diamond", AllCuts: "All cuts"} {
 		d.SeeCut(v)
 		d.Keep()
 		after := opened(d.kept.State.Bookmarks[0])
@@ -174,7 +175,7 @@ func TestCutKeptAndNoted(t *testing.T) {
 		same(t, "its name", rows[0].Name, want)
 		after.Return(0)
 		same(t, "the page kept", after.Page().Cut, d.Page().Cut)
-		same(t, want+" has notes", d.NotesLabel() != "", v != CutStones)
+		same(t, want+" has notes", d.NotesLabel() != "", v != CutStones && v != AllCuts)
 	}
 }
 
@@ -183,5 +184,5 @@ func TestCutMended(t *testing.T) {
 	t.Parallel()
 	d := opened(Page{Subject: Cut, Cut: CutAt{View: 99, From: CutStones, Stone: "unobtainium"}})
 	d.Return(0)
-	same(t, "what shows", d.Page().Cut, CutAt{Stone: "diamond", Settings: cut.Usual(), Wave: optics.Sodium})
+	same(t, "what shows", d.Page().Cut, CutAt{Stone: "diamond", Settings: cut.Usual(), Wave: optics.Sodium, Solid: SolidAt{Cut: "round", Sky: SmallLamps, Turn: 14}})
 }

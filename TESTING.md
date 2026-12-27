@@ -47,7 +47,8 @@ passed.
 
 `internal/domain`: each index agrees with its record's own values and says nothing outside
 its range; no power is lost at a surface; the shares of the light in a cut stone add up; every
-outline of a cut stone is whole; diamond's cell holds eight atoms and a structure of the wrong
+outline of a cut stone is whole; each of the 14 cuts closes, loses no light at any end of its settings and
+gives the flat slice's own account when the slice is drawn out; Huygens' figures for calcite give his angle; diamond's cell holds eight atoms and a structure of the wrong
 density is refused; each lattice has its points; a gemstone with a figure missing is never in
 conflict over it; a thinned curve keeps its peaks; a record that disagrees is left out; a sentence that
 holds a recipe is refused; a figure of the reader's own stone that cannot be is not taken.
@@ -77,11 +78,12 @@ subject from its tile, turned; a bookmark after a restart; the menu; the search.
 loop does for every atlas is tested in reMarkablePro-common.
 
 `tests/fit` draws every gemstone and mineral with its figures, every ranking, every structure,
-Light and Cut stones for every stone they take, every spectrum, map, place, treatment, imitation and
+Light and Cut stones for every stone they take, every cut at the ends of its settings, the colours of
+every stone that changes as it is turned, every spectrum, map, place, treatment, imitation and
 inclusion, the pages of a stone of one's own and the lists of Identify, in both layouts:
 nothing may be cut or lie on anything else. The font must hold every letter.
 
-`cmd/screenshot` compares 78 screens in both layouts with their golden images.
+`cmd/screenshot` compares 96 screens in both layouts with their golden images.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

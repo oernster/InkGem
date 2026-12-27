@@ -48,7 +48,7 @@ func ReadSpectra(raw []byte) (all spectra.Atlas, err error) {
 	if err := json.Unmarshal(raw, &all); err != nil {
 		return spectra.Atlas{}, fmt.Errorf("%w: %w", ErrSpectra, err)
 	}
-	for _, n := range []int{len(all.Rows), len(all.Records), len(all.Reflected), len(all.Why), len(all.Elements)} {
+	for _, n := range []int{len(all.Rows), len(all.Records), len(all.Reflected), len(all.Why), len(all.Elements), len(all.Turned)} {
 		if n == 0 || n > mostSpectra {
 			return spectra.Atlas{}, fmt.Errorf("%w: %d of a kind", ErrSpectra, n)
 		}

@@ -27,7 +27,7 @@ const (
 	mostIndices    = 200
 	mostIndexRows  = 5000
 	mostIndexed    = 500 // stones
-	mostNames      = 50  // records of a stone or stones told of together
+	mostNames      = 50  // records of a stone, stones told of together or stones of two rays
 	mostPlaces     = 30  // powers of ten either way of a figure's last digit
 )
 
@@ -88,6 +88,19 @@ func opticsCounts(all *optics.Atlas) string {
 	for _, s := range all.Stones {
 		if len(s.Records) > mostNames {
 			return fmt.Sprintf("%s has %d records", s.Key, len(s.Records))
+		}
+	}
+	if n := len(all.Doubles); n > mostNames {
+		return fmt.Sprintf("%d stones of two rays", n)
+	}
+	for _, d := range all.Doubles {
+		if len(d.Records)+len(d.Told) > mostNames {
+			return fmt.Sprintf("%s has %d records and %d figures", d.Key, len(d.Records), len(d.Told))
+		}
+		for _, t := range d.Told {
+			if t.Places > mostPlaces || t.Places < 0 {
+				return fmt.Sprintf("%s has a figure of %d places", d.Key, t.Places)
+			}
 		}
 	}
 	for _, t := range all.Told {

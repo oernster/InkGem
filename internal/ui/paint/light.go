@@ -22,8 +22,14 @@ const (
 	TurnLight                               // so many steps of the angle
 	ShiftLight                              // so many steps of the wavelength
 	ResetLight
-	CutLight  // the same stone, cut
-	PickLight // the stone's place in the list
+	CutLight   // the same stone, cut
+	PickLight  // the stone's place in the list
+	SplitLight // to the two rays
+	LessTwo    // of what the arrows of those pages change
+	MoreTwo
+	PickTwo  // the stone's place in the atlas
+	SeePlain // 1 for a stone that splits no light, 0 for one that does
+	ResetTwo
 )
 
 var (
@@ -46,7 +52,7 @@ func (p *Painter) Light(h worded.Head, of application.RayPage) atlas.Drawn {
 	s.stepper(at.Steppers[1], of.Wave, asks{ShiftLight, -1}, asks{ShiftLight, 1})
 	s.figured(of.Rows, at.Rows)
 	s.told(of.Words+" "+of.Whose, at.Words)
-	s.buttons(at.Buttons, toThrown, toByColour, toCutStone, atlas.Button{Label: "Reset", Act: ResetLight})
+	s.buttons(at.Buttons, toThrown, toByColour, atlas.Button{Label: "Two rays", Act: SplitLight}, toCutStone, atlas.Button{Label: "Reset", Act: ResetLight})
 	return s.Finish(h)
 }
 

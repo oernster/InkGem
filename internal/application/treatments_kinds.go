@@ -1,7 +1,6 @@
 package application
 
 import (
-	"cmp"
 	"slices"
 	"strings"
 
@@ -9,8 +8,18 @@ import (
 	"inkgem/internal/domain/treatments"
 )
 
-// TreatmentPictures starts the key of a photograph of this subject's own, which no stone's does.
-const TreatmentPictures = "treatments/"
+// TreatmentPictures starts the key of a photograph of this subject's own, LightPictures that
+// of one of light in a stone; no stone's starts so.
+const (
+	TreatmentPictures = "treatments/"
+	LightPictures     = "photos/"
+)
+
+// The photographs of light in a stone by their keys.
+const (
+	CalcitePicture = "calcite-double"
+	IolitePicture  = "iolite-turned"
+)
 
 // shotOf is a photograph of the subject's own by its key.
 func shotOf(key string) Likeness { return Likeness{Key: TreatmentPictures + key, Photographed: true} }
@@ -166,8 +175,8 @@ type Shot struct {
 }
 
 func (d *Desk) shot(key string, at int) Shot {
-	p, _ := d.Treated.Picture(key)
-	return Shot{shotOf(key), p.Words, cmp.Or(p.Shown, p.Maker) + ", " + p.Licence, at}
+	p := d.Treated.Pictures.Of(key)
+	return Shot{shotOf(key), p.Words, p.Credit(), at}
 }
 
 // WordsPart is some sentences under a heading.

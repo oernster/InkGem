@@ -18,6 +18,9 @@ type Spectra struct {
 	WhyAlone  WhyColour // of a stone whose bands are not held
 	Raman     Charted
 	Reflected Charted
+	Turned    TurnedList
+	Along     Colours // of a stone whose directions are known
+	Unplaced  Colours // of one whose are not
 }
 
 // SpectraOpening is the page the subject opens on: a photograph, what is said beside it and two

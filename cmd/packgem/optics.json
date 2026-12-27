@@ -85,6 +85,31 @@
   {"Of": "Sphene", "Stones": ["titanite"]},
   {"Of": "Garnet (Demantoid)", "Stones": ["demantoid", "andradite"]}
  ],
+ "Doubles": [
+  {"Key": "calcite", "Records": ["calcite-o", "calcite-e"]},
+  {"Key": "quartz", "Records": ["quartz-o", "quartz-e"]},
+  {"Key": "corundum", "Records": ["corundum-o", "corundum-e"]},
+  {"Key": "moissanite", "Records": ["moissanite-6h-o", "moissanite-6h-e"]},
+  {"Key": "rutile", "Records": ["rutile-o", "rutile-e"]},
+  {"Key": "scheelite", "Records": ["scheelite-o", "scheelite-e"]},
+  {"Key": "beryl", "Smith": "Beryl"},
+  {"Key": "tourmaline", "Smith": "Tourmaline"},
+  {"Key": "apatite", "Smith": "Apatite"},
+  {"Key": "phenakite", "Smith": "Phenakite"},
+  {"Key": "vesuvianite", "Smith": "Idocrase"},
+  {"Key": "benitoite", "Smith": "Benitoite"},
+  {"Key": "zircon", "Smith": "Zircon (b)"},
+  {"Key": "painite", "Gem": "painite"},
+  {"Key": "hibonite", "Gem": "hibonite"},
+  {"Key": "fluor-liddicoatite", "Gem": "fluor-liddicoatite"},
+  {"Key": "jeremejevite", "Gem": "jeremejevite"},
+  {"Key": "ekanite", "Gem": "ekanite"},
+  {"Key": "sugilite", "Gem": "sugilite"}
+ ],
+ "Quoted": {
+  "Edges": "A keen eye can detect the phenomenon even in the case of such substances as quartz with small double refraction.",
+  "Turned": "On rotation of the plate, or, if possible, of the nicols together, the field passes from darkness to maximum brightness four times in a complete revolution, the relative angular intervals between these positions being right angles."
+ },
  "Left": [
   {"File": "main/C/nk/Phillip.yml", "Why": "it is held with an absorption, so that no ray may be followed by its index alone; its spread is 0.0398 against Peter's 0.0444"},
   {"File": "specs/crystran/optical/diamond.yml", "Why": "a maker's catalogue, which copies figures of others and names no specimen"},

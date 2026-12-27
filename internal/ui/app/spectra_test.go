@@ -42,6 +42,14 @@ func (p drawn) Reflected(h worded.Head, of application.ReflectedPage, says strin
 	return p.Said(p.Painter.Reflected(h, of, says), "reflected: %s, past red %v", h.Title, of.Infrared)
 }
 
+func (p drawn) Turned(h worded.Head, of application.TurnedPage, page int) atlas.Drawn {
+	return p.Said(p.Painter.Turned(h, of, page), "turned: order %d, page %d", of.Order, page)
+}
+
+func (p drawn) Colours(h worded.Head, of application.ColoursPage, says string) atlas.Drawn {
+	return p.Said(p.Painter.Colours(h, of, says), "colours: %s", h.Title)
+}
+
 // rowAt is the place of a stone's row in the paper's.
 func rowAt(stone string) int {
 	key := testkit.Sources().Spectra.RowsOf(stone)[0].Key()
@@ -127,6 +135,32 @@ func TestTheMeasuredSpectraOpen(t *testing.T) {
 	r.Sees("reflected: Malachite: light sent back, past red true")
 	r.Does(paint.SeePastRed, 0)
 	r.Sees("reflected: Malachite: light sent back, past red false")
+}
+
+// FR-092: the stones that change colour open from those with a reason for theirs; one leads to
+// its two rays and to why it has its colour, from where it is a button away.
+func TestTheColoursOpen(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Spectra)
+	r.Sees("spectra")
+	r.Does(paint.SeeSpectra, int(application.WhyStones))
+	r.Sees("held: Why this colour, page 0")
+	r.Does(paint.SeeSpectra, int(application.TurnedStones))
+	r.Sees("turned: order 0, page 0")
+	r.Does(paint.SortTurned, int(application.StrongestFirst))
+	r.Sees("turned: order 1, page 0")
+	r.Does(paint.SortTurned, int(application.NoChange))
+	r.Sees("held: More than one colour, page 0")
+	r.Does(paint.SortTurned, int(application.TurnedByName))
+	r.Sees("turned: order 0, page 0")
+	r.opensListed("turned: ", paint.OpenTurned, stoneAt("emerald"))
+	r.Sees("colours: Emerald: its colours")
+	r.Does(paint.OpenWhy, stoneAt("emerald"))
+	r.Sees("why: Emerald: why this colour")
+	r.Does(paint.OpenTurned, stoneAt("emerald"))
+	r.Sees("colours: Emerald: its colours")
+	r.Does(paint.TwoRaysOf, stoneAt("emerald"))
+	r.Sees("two rays")
 }
 
 // opensListed turns the pages of a list to one of its rows and taps it.

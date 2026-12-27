@@ -50,4 +50,14 @@ func spectra(add adds, p *paint.Painter, d *application.Desk) {
 	d.SeePastRed(true)
 	add("reflected-infrared", p.Reflected(d.Head(), d.TheReflected(), ""))
 	d.SeePastRed(false)
+	for name, id := range map[string]string{"colours-iolite": "iolite", "colours-tanzanite": "tanzanite", "colours-listed": "zircon", "colours-rays": "benitoite"} {
+		d.OpenTurned(named(id))
+		add(name, p.Colours(d.Head(), d.TheColours(), ""))
+	}
+	d.SortTurned(application.StrongestFirst)
+	add("colours-strongest", p.Turned(d.Head(), d.TheTurned(), first))
+	d.SortTurned(application.NoChange)
+	add("colours-none", p.Held(d.Head(), d.TheUnturned(), first, paint.OpenGemstone, paint.TurnedButtons(application.NoChange)...))
+	d.SortTurned(application.TurnedByName)
+	add("colours-list", p.Turned(d.Head(), d.TheTurned(), first))
 }

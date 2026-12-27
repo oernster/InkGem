@@ -28,8 +28,19 @@ func (s *sheet) stepper(r image.Rectangle, of application.Stepper, less, more as
 	s.Arrow(left, -1, of.Less, less.act, less.at)
 	s.Arrow(right, 1, of.More, more.act, more.at)
 	mid, wide := r.Min.X+r.Dx()/2, r.Dx()-2*(arrow+room)
+	if s.WidthOf(of.Value, atlas.AxisPx, canvas.SansBold) > wide { // a long name takes the label's place too
+		s.InTwo(of.Value, image.Pt(mid, r.Min.Y+r.Dy()/2), wide, atlas.LabelPx, canvas.SansBold, canvas.Middle)
+		return
+	}
 	s.Shrunk(of.Label, image.Pt(mid, r.Min.Y+labelDown), wide, canvas.Sans, canvas.Middle, atlas.AppNamePx, atlas.LeastPx)
 	s.Shrunk(of.Value, image.Pt(mid, r.Min.Y+sizeDown), wide, canvas.SansBold, canvas.Middle, atlas.LabelPx, atlas.AxisPx)
+}
+
+// steppers draws several, whose arrows ask with what they change.
+func (s *sheet) steppers(at []image.Rectangle, of []application.CutStepper, less, more atlas.Act) {
+	for i, step := range of {
+		s.stepper(at[i], step.Stepper, asks{less, step.At}, asks{more, step.At})
+	}
 }
 
 // choice draws a button as large as its label may be in it; on is one that stands out.

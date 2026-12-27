@@ -7,6 +7,7 @@ import (
 	"remarkablepro-common/application/atlas"
 
 	"inkgem/internal/domain/cut"
+	"inkgem/internal/domain/faceted"
 	"inkgem/internal/domain/optics"
 )
 
@@ -18,6 +19,11 @@ const (
 	WholeCut CutView = iota
 	EachColour
 	CutStones
+	// SolidCut is the stone in three dimensions, SolidLight the light in it and AllCuts the
+	// list of the ways to cut one (FR-090).
+	SolidCut
+	SolidLit
+	AllCuts
 	cutViews
 )
 
@@ -31,6 +37,7 @@ type CutAt struct {
 	// Settings are in the order of the domain's, to which a new one is added at the end.
 	Settings cut.Settings
 	Wave     optics.Nanometres
+	Solid    SolidAt
 }
 
 // CutTile is what the subject's tile shows.
@@ -38,12 +45,23 @@ type CutTile struct{}
 
 func (d *Desk) cutTile() CutTile { return CutTile{} }
 
+// cutsOfAStone are the pages of one stone, which the list of stones goes back to.
+var cutsOfAStone = []CutView{WholeCut, EachColour, SolidLit}
+
 // cutTopic is the desk as this subject uses it.
 type cutTopic struct{ subject }
 
 func (t cutTopic) Basis() string { return workedOut }
 
 func (t cutTopic) Credits() string {
+	switch at := t.page.Cut; {
+	case at.View == SolidLit:
+		return "Indices: " + indexDatabase + ". " + ideal
+	case at.View == SolidCut && at.Solid.Cut == faceted.Usually:
+		return "Proportions: M. Tolkowsky, 1919, in Wikipedia, Diamond cut, revision 1391144609, CC BY-SA 4.0."
+	case at.View == SolidCut || at.View == AllCuts:
+		return "Shapes: Smith, Whitlock, Tolkowsky, U.S. patents 4,020,649 and 10,321,743; Wikipedia, CC BY-SA."
+	}
 	return credit(" A flat slice, not a real stone.", t.lit(t.page.Cut.Stone))
 }
 
@@ -59,18 +77,22 @@ func (t cutTopic) Mend(p *Page) {
 	if at.View < 0 || at.View >= cutViews {
 		at.View = WholeCut
 	}
-	if at.From < 0 || at.From > EachColour {
+	if !slices.Contains(cutsOfAStone, at.From) {
 		at.From = WholeCut
 	}
 	if !t.isLit(at.Stone) {
 		at.Stone = opensOn
 	}
+	at.Solid = at.Solid.mended()
 }
 
 func (t cutTopic) Enter() { t.page.Cut.View = WholeCut }
 
 func (t cutTopic) Lead() {
-	if at := &t.page.Cut; at.View != CutStones {
+	switch at := &t.page.Cut; {
+	case at.View == SolidCut:
+		at.View = AllCuts
+	case slices.Contains(cutsOfAStone, at.View):
 		at.From, at.View = at.View, CutStones
 	}
 }
@@ -82,23 +104,48 @@ func (t cutTopic) Called() string {
 		return "Cut: " + name
 	case EachColour:
 		return "Each colour: " + name
+	case SolidCut:
+		return t.cutShowing().Name + ": its facets"
+	case SolidLit:
+		return t.cutShowing().Name + ": light in " + t.lit(t.page.Cut.Stone).within
+	case AllCuts:
+		return "All cuts"
 	}
 	return chooseAStone
 }
 
-// Matter is the stone, whose notebook is that of the pages of light.
+// cutShowing is the way of cutting that the pages of the solids show.
+func (d *Desk) cutShowing() faceted.Cut {
+	c, _ := d.page.Cut.Solid.of()
+	return c
+}
+
+// Matter is the stone, whose notebook is that of the pages of light; on the page of its
+// facets it is the way of cutting.
 func (t cutTopic) Matter() (atlas.Thing, bool) {
-	if t.page.Cut.View == CutStones {
+	switch t.page.Cut.View {
+	case CutStones, AllCuts:
 		return atlas.Thing{}, false
+	case SolidCut:
+		c := t.cutShowing()
+		return atlas.Thing{Key: "cut/" + c.Key, Name: c.Name, Sort: "A way of cutting"}, true
 	}
 	return t.lit(t.page.Cut.Stone).onStone(), true
 }
 
+// Entries are the ways of cutting.
+func (t cutTopic) Entries() (all []atlas.Findable[Page]) {
+	for _, c := range faceted.Cuts {
+		all = append(all, atlas.Findable[Page]{Name: c.Name, Under: "Cut stones: its facets", Page: Page{Subject: Cut, Cut: CutAt{View: SolidCut, Solid: usualSolid(c.Key)}}})
+	}
+	return all
+}
+
 func (t cutTopic) Behind() (heading string, words []string) {
-	return Cut.String(), append([]string{
+	return Cut.String(), slices.Concat([]string{
 		fmt.Sprintf("A stone is drawn as a flat slice, which explains the angles; it is not a real round brilliant and its shares are no grade. %s rays spread evenly over it are followed through it: at each surface Snell's law gives the angles and Fresnel's equations the share thrown back.", atlas.Count(cut.Rays)),
 		"The light is not polarised at any surface it meets. A ray is followed until one part in ten thousand of it is left. What a stone soaks up is left out; around it is air, whose own index counts as 1.",
-	}, t.behindTheIndex()...)
+	}, behindSolids, t.behindTheIndex())
 }
 
 // SeeCut goes to one of the pages of the cut stones.
@@ -198,12 +245,19 @@ func (d *Desk) TheCut() CutPage {
 	for i, across := range cut.Shown() {
 		page.Paths = append(page.Paths, CutPath{Which: i, Pieces: at.Settings.Path(index, across).Pieces})
 	}
-	all := at.Settings.Account(index)
-	shares := [...]string{inHundredths(all.Top), inHundredths(all.Near), inHundredths(all.Below), inHundredths(all.Thrown), inHundredths(all.Left)}
-	for i, label := range []string{"Back out of the top", "of it, within " + bare(float64(cut.Near)) + "° of straight up", "Lost through the bottom and sides", "Thrown back before going in", "Not followed to its end"} {
-		page.Rows = append(page.Rows, atlas.Plain(label, shares[i]))
-	}
+	page.Rows = shares(at.Settings.Account(index))
 	return page
+}
+
+// shares are the rows of where light went, in a slice as in a solid.
+func shares(all cut.Account) []atlas.Row {
+	return []atlas.Row{
+		atlas.Plain("Back out of the top", inHundredths(all.Top)),
+		atlas.Plain("of it, within "+bare(float64(cut.Near))+"° of straight up", inHundredths(all.Near)),
+		atlas.Plain("Lost through the bottom and sides", inHundredths(all.Below)),
+		atlas.Plain("Thrown back before going in", inHundredths(all.Thrown)),
+		atlas.Plain("Not followed to its end", inHundredths(all.Left)),
+	}
 }
 
 // theColours names the light a ray is shown in, in the order of the domain's (FR-054).

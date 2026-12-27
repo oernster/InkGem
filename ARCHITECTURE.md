@@ -25,9 +25,14 @@ internal/domain/
                             families, the rankings
   optics                    an index from its published record; a ray at a flat surface
   cut                       a stone as a flat slice, the light followed through it
+  space                     points and directions in three dimensions
+  faceted                   14 cuts as closed solids, the light followed through every facet
+  tworays                   one ray that becomes two, what crossed polarisers let through
+  photo                     the photographs of light in a stone
   crystals                  the seven systems, the fourteen lattices, the structures measured
   identify                  what was measured, held against every gemstone
-  spectra                   bands and curves, the thinning of a curve, which record disagrees
+  spectra                   bands and curves, the thinning of a curve, which record disagrees;
+                            the colours of a stone as it is turned
   origins                   places, ways of forming, marks that stand together on a map
   treatments                treatments, ways of growing, imitations, inclusions; refuses a recipe
   collection                a stone of the reader's own and what each figure may be
@@ -71,13 +76,14 @@ refused.
 |---|---|---|
 | `gems.json` | 149 gemstones and 105 minerals, 175 stones in all | 0.35 MB |
 | `gems/` | 150 photographs, each at two sizes | 15.9 MB |
-| `optics.json` | 36 records of an index, the 28 stones that use them | 0.04 MB |
+| `optics.json` | 36 records of an index, the 28 stones that use them, the 19 that split a ray in two | 0.04 MB |
 | `structures.json` | 23 structures | 0.09 MB |
-| `spectra.json` | 97 rows of bands, 42 Raman records, 59 curves of light sent back, 84 causes of a colour | 0.38 MB |
+| `spectra.json` | 97 rows of bands, 42 Raman records, 59 curves of light sent back, 84 causes of a colour, the colours of 48 stones as they are turned | 0.39 MB |
 | `origins.json` | 529 places and 149 gemstones | 0.49 MB |
 | `countries.bin` | the borders of the map | 0.12 MB |
 | `treatments.json` | 12 treatments, seven ways of growing, 60 imitations, 19 kinds of inclusion | 0.13 MB |
 | `treatments/` | 71 photographs, each at two sizes | 16.6 MB |
+| `photos.json`, `photos/` | two photographs of light in a stone, each at two sizes | 0.30 MB |
 
 `packed` reads each at the start; one that is not this atlas's is refused.
 
@@ -88,8 +94,10 @@ Each of the ten has files that start with its own name in every layer: `gemstone
 `application/page.go`, `layout/layout.go`, `paint/acts.go`, `paint/front.go` and
 `app/app.go`. A subject's topic says what the shared desk asks of it.
 
-Light and Cut stones read `packed.Optics()`; `domain/optics` and `domain/cut` work out every
-figure when it is shown. The hue of a wavelength comes from the shared `domain/hues`.
+Light and Cut stones read `packed.Optics()`; `domain/optics`, `cut`, `faceted` and `tworays` work out
+every figure when it is shown. The light in a solid is worked out in parts: the application hands
+them out (`SolidLight`), `paint.Worked` shares them between the processor's cores, so neither the
+domain nor the application starts a thread. The hue of a wavelength comes from the shared `domain/hues`.
 `paint.DrawCrystal` is the one drawing of a mineral's crystal, on its own page and in place of
 a photograph that is not held.
 
@@ -140,6 +148,9 @@ so its notes can never turn up beside another.
 | A figure that contradicts another | the part that agrees, with what was left out told | the source's figure as it stands | two figures that cannot both hold teach neither |
 | An index at a wavelength | the published equation or table worked out within its range | one index for every colour | the spread of colours is what the page is about |
 | Light in a cut stone | a flat slice, 1,000 rays | a picture of a brilliant | a slice explains the angles and can be checked; a real brilliant needs every facet |
+| A cut stone in three dimensions | closed sets of flat facets, checked for gaps and repeats before light is followed | a mesh from a file | the angles can be changed and a shape that cannot be is refused |
+| A stone with three indices | its figures listed, no ray drawn | the rule for one optic axis stretched to it | in general neither ray keeps Snell's law there |
+| A colour named in words | the nearest pure hue, in thin lines where it is called pale, crossed with black where dark | a mixed shade | muted shades read as grey on the panel; the words stand beside it |
 | A structure that is too light or too heavy | refused | shown with a note | some files hold impossible atoms |
 | Two kinds of spectrum | a chart each | both on one scale | light taken away and light shifted are different things measured in different units |
 | A Raman record that disagrees | left out when the data is made | shown with a note | some files are of another mineral |

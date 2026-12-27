@@ -10,14 +10,28 @@ import (
 	"remarkablepro-common/domain/passage"
 
 	"inkgem/internal/domain/gems"
+	"inkgem/internal/domain/photo"
 	"inkgem/internal/domain/treatments"
 )
 
-// WrittenShot is a photograph of the treatments as it is kept by hand: its key, the words
+// WrittenShot is a photograph that is no stone's own as it is kept by hand: its key, the words
 // that stand under it and what stands there for a maker the panel has no letters for.
 type WrittenShot struct {
 	Key, Words, Shown string
 	WrittenPicture
+}
+
+// told is what the atlas says of it.
+func (w WrittenShot) told() photo.Picture {
+	return photo.Picture{Key: w.Key, Words: w.Words, File: w.File, Page: w.Page, Maker: w.Maker, Licence: w.Licence, Shown: w.Shown}
+}
+
+// Album is what the atlas says of some.
+func Album(of []WrittenShot) (out photo.Album) {
+	for _, w := range of {
+		out = append(out, w.told())
+	}
+	return out
 }
 
 // WrittenTreatments is the list of the treatments, the grown stones, the imitations and the
@@ -41,7 +55,7 @@ var (
 // treating or growing a stone takes (FR-104).
 func Treatments(in WrittenTreatments, stones *gems.Atlas) (out treatments.Atlas, err error) {
 	out = in.Atlas
-	out.Pictures, out.Otherwise = nil, slices.Clone(in.Otherwise)
+	out.Pictures, out.Otherwise = Album(in.Pictures), slices.Clone(in.Otherwise)
 	for i, s := range out.Otherwise {
 		if s.Mixture {
 			out.Otherwise[i].Says.Text = "" // its article stays, its words do not
@@ -53,7 +67,6 @@ func Treatments(in WrittenTreatments, stones *gems.Atlas) (out treatments.Atlas,
 	used, stands := map[string]bool{}, map[string]bool{}
 	for _, p := range in.Pictures {
 		used[p.Key] = false
-		out.Pictures = append(out.Pictures, treatments.Picture{Key: p.Key, Words: p.Words, File: p.File, Page: p.Page, Maker: p.Maker, Licence: p.Licence, Shown: p.Shown})
 	}
 	known := func(id, where string) {
 		if id != "" && stones.Stone(id) == nil {

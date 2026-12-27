@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/passage"
 
 	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/spectra"
@@ -27,6 +28,8 @@ const (
 	OneRaman                      // one record of one
 	ReflectedMinerals             // those whose light sent back was measured
 	OneReflected                  // that of one
+	TurnedStones                  // those whose colour changes as they are turned
+	OneTurned                     // the colours of one
 	spectraViews
 )
 
@@ -56,6 +59,9 @@ type SpectraAt struct {
 	// Sample is the stone whose light sent back shows; Infrared that it is past red.
 	Sample   string
 	Infrared bool
+	// Turned is the stone whose colours show as it is turned; Turns how the list of them goes.
+	Turned string
+	Turns  TurnOrder
 }
 
 // What a part of the subject opens on where none of it was looked at, as it is drawn.
@@ -101,12 +107,17 @@ func (t spectraTopic) Heading() string {
 		return "Light sent back"
 	case OneReflected:
 		return t.spectrumOf() + ": light sent back"
+	case TurnedStones:
+		return "More than one colour"
+	case OneTurned:
+		return t.spectrumOf() + ": its colours"
 	}
 	return Spectra.String()
 }
 
 func (t spectraTopic) Basis() string {
-	if v := t.page.Spectra.View; v == WhyStones || v == OneWhy || v == ByElement {
+	switch t.page.Spectra.View {
+	case WhyStones, OneWhy, ByElement, TurnedStones, OneTurned:
 		return quoted
 	}
 	return measured
@@ -136,6 +147,13 @@ func (t spectraTopic) Credits() string {
 		return "Words: " + credit
 	case RamanMinerals:
 		return "Spectra: Raman Open Database; Zenodo. " + namesFirst
+	case TurnedStones:
+		if at.Turns == NoChange {
+			return "Words: " + wikipedia + ". " + namesFirst
+		}
+		return "Words: " + wikipedia + ", the list in Pleochroism and each stone's own article."
+	case OneTurned:
+		return t.turnedCredit()
 	case OneRaman:
 		return sentence(t.Spectra.Record(at.Record).Archive) + "." + wordsCredit
 	case ReflectedMinerals:
@@ -159,6 +177,8 @@ func (d *Desk) spectrumStone() *gems.Stone {
 		return d.Stones.Stone(d.Spectra.Record(at.Record).Stone)
 	case OneReflected:
 		return d.Stones.Stone(at.Sample)
+	case OneTurned:
+		return d.turnedStone()
 	}
 	return nil
 }
@@ -189,6 +209,9 @@ func (t spectraTopic) Mend(p *Page) {
 	if at.Order < 0 || at.Order >= bandOrders {
 		at.Order = BandsByStone
 	}
+	if at.Turns < 0 || at.Turns >= turnOrders {
+		at.Turns = TurnedByName
+	}
 	// lost empties a key of what is not held and leads away from the page about it
 	lost := func(key *string, held bool, one, list SpectraView) {
 		if !held {
@@ -204,6 +227,7 @@ func (t spectraTopic) Mend(p *Page) {
 	lost(&at.Element, t.element(at.Element) != nil, spectraViews, WhyStones)
 	lost(&at.Record, t.Spectra.Record(at.Record) != nil, OneRaman, RamanMinerals)
 	lost(&at.Sample, t.Spectra.ReflectedBy(at.Sample) != nil, OneReflected, ReflectedMinerals)
+	lost(&at.Turned, t.Spectra.TurnedOf(at.Turned) != nil, OneTurned, TurnedStones)
 	if at.View == RowBeside && at.Row == "" {
 		at.View = AllBands
 	}
@@ -223,6 +247,8 @@ func (t spectraTopic) Lead() {
 		at.View = RamanMinerals
 	case OneReflected:
 		at.View = ReflectedMinerals
+	case OneTurned:
+		at.View = TurnedStones
 	default:
 		at.View = AllSpectra
 	}
@@ -247,6 +273,8 @@ func (t spectraTopic) Step(n int) {
 		at.Record = t.Spectra.RecordsOf(round(t.ramanStones(), t.Spectra.Record(at.Record).Stone))[0].Key
 	case OneReflected:
 		at.Sample = round(t.reflectingStones(), at.Sample)
+	case OneTurned:
+		at.Turned = round(t.turnedStones(), at.Turned)
 	}
 }
 
@@ -275,15 +303,21 @@ func (t spectraTopic) Behind() (heading string, words []string) {
 	if s := t.spectrumStone(); s != nil {
 		if why := t.Spectra.WhyOf(s.ID); why != nil {
 			for _, p := range why.Passages {
-				words = append(words, p.Text()+" (Wikipedia, "+p.Article+")")
+				words = append(words, saidIn(p))
 			}
 		}
 	}
 	if r := t.Spectra.Record(t.page.Spectra.Record); r != nil && t.page.Spectra.View == OneRaman {
 		words = append(words, "The spectrum is of "+strings.Join(r.By, ", ")+", "+r.Year+" ("+r.Archive+", "+r.Address+").")
 	}
+	if t.page.Spectra.View == OneTurned {
+		words = append(words, t.behindColours()...)
+	}
 	return Spectra.String(), append(words, behindSpectra...)
 }
+
+// saidIn is a passage with whose it is.
+func saidIn(p passage.Passage) string { return p.Text() + " (Wikipedia, " + p.Article + ")" }
 
 // element is the one with a name; nil for none.
 func (d *Desk) element(name string) *spectra.Element {

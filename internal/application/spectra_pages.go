@@ -134,6 +134,8 @@ type WhyPage struct {
 	Others  []GemstoneTile
 	Missing string
 	Bands   bool
+	At      int  // the stone's place among the atlas's
+	Turned  bool // its colours as it is turned are held
 }
 
 // howGone is said of the light in a band by whether that is faint.
@@ -146,7 +148,7 @@ const otherStones = 6
 func (d *Desk) TheWhy() WhyPage {
 	s := d.colouredStone()
 	of := sentencesOf(d.Spectra.WhyOf(s.ID))
-	page := WhyPage{Likeness: d.spectrumShown(s), Scale: lightScale(), Missing: d.notHeld(s.ID)}
+	page := WhyPage{Likeness: d.spectrumShown(s), Scale: lightScale(), Missing: d.notHeld(s.ID), At: d.numbered(s), Turned: d.Spectra.TurnedOf(s.ID) != nil}
 	page.Credit = pictureCredit(s, page.Likeness)
 	if told, ok := d.Spectra.Told[spectra.Headline+s.ID]; ok {
 		page.First, page.Sentences = told.Text(), of
@@ -195,5 +197,6 @@ var behindSpectra = []string{
 	"What gives a stone its colour is told in whole sentences of its Wikipedia article. An element is named only where they name it; the bands of a stone are told to be an element's for ruby and emerald alone.",
 	"The Raman spectra are records of the Raman Open Database (public domain) and files on Zenodo (CC BY 4.0). The light counted depends on the instrument, so it has no figures; the least of a record stands at the foot of its chart. A peak is a top that stands well over the ground beside it. Five records of 47 are left out since they disagree with the others of their mineral or come from an instrument that does: of corundum none is left. The spectrum of diamond is of a mixture with 5% diamond in it.",
 	"The light sent back is from the Spectral Library Version 7 of the United States Geological Survey, which is in the public domain. Most samples are crushed to grains; another sample of the same mineral sends back another share.",
+	"The colours a stone shows as it is turned are those of the list in Wikipedia's article Pleochroism, of the stone's own article and of G. F. Herbert Smith, Gem-Stones, 1919. How strong the change is has the list's word where it is there. A swatch is the nearest pure hue, in thin lines where the words call the colour pale, crossed with black where they call it dark; two hues stand side by side where the words name both.",
 	"The curves are kept with fewer places than were measured. None is left out that the panel would show; no peak is.",
 }

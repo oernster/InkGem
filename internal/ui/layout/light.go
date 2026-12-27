@@ -88,7 +88,7 @@ func (g *Geometry) ray() (r Ray) {
 		wideStep, tallStep, count = 66, 60, 5
 	)
 	r = Ray{Box: rect(atlas.Margin, atlas.PageTop, 1040, 1112), Inner: 340, Title: atlas.Column{X: 1120, Room: 1000, TitleY: 206},
-		Words: Told{Column: atlas.Column{TitleY: 40}, Lines: 7, Px: atlas.SmallPx, Step: 54}, Buttons: g.buttonsUp(4)}
+		Words: Told{Column: atlas.Column{TitleY: 40}, Lines: 7, Px: atlas.SmallPx, Step: 54}, Buttons: g.buttonsUp(5)}
 	step := wideStep
 	if !g.Wide() {
 		r.Box, r.Inner = rect(atlas.Side, atlas.PageTop, atlas.SideRoom, 800), 260

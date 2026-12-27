@@ -7,7 +7,7 @@ import (
 	"remarkablepro-common/infrastructure/freepicture"
 
 	"inkgem/internal/domain/gems"
-	"inkgem/internal/domain/treatments"
+	"inkgem/internal/domain/photo"
 )
 
 // creditsHead is the top of SOURCES.md.
@@ -26,19 +26,27 @@ file says why it is free. Where no picture is named, none is built in.
 
 `
 
+// lightHead is what SOURCES.md says over the photographs of light in a stone.
+const lightHead = `
+## Light in a stone
+`
+
 // treatmentsHead is what SOURCES.md says over the photographs of the treatments.
 const treatmentsHead = `
 ## Treatments, grown stones, imitations and inclusions
+`
 
+// shotsHead is the head of a table of either.
+const shotsHead = `
 All of these come from Wikimedia Commons, made smaller; some are cut to the stone.
 
 | Photograph | Picture | Picture by | Picture's licence |
 |---|---|---|---|
 `
 
-// Credits are the photographs of the stones and of the treatments with who made them, as
+// Credits are the photographs of the stones, of light in a stone and of the treatments with who made them, as
 // SOURCES.md says it.
-func Credits(all []gems.Stone, treated []treatments.Picture) string {
+func Credits(all []gems.Stone, light, treated photo.Album) string {
 	var out strings.Builder
 	out.WriteString(creditsHead)
 	fmt.Fprintf(&out, freepicture.Head, "Stone")
@@ -47,13 +55,19 @@ func Credits(all []gems.Stone, treated []treatments.Picture) string {
 			out.WriteString(freepicture.CreditAt(p.Page, freepicture.Cell(s.Name), s.Article, s.Revision, p.File, p.Maker, p.Licence))
 		}
 	}
-	out.WriteString(treatmentsHead)
-	for _, p := range treated {
+	shots(&out, lightHead, light)
+	shots(&out, treatmentsHead, treated)
+	return out.String()
+}
+
+// shots writes some photographs that are no stone's own under a heading.
+func shots(out *strings.Builder, head string, of photo.Album) {
+	out.WriteString(head + shotsHead)
+	for _, p := range of {
 		licence := p.Licence
 		if at, _ := freepicture.Licence(licence); at != "" {
 			licence = fmt.Sprintf("[%s](%s)", licence, at)
 		}
-		fmt.Fprintf(&out, "| %s | [%s](%s) | %s | %s |\n", freepicture.Cell(p.Words), freepicture.Cell(p.File), p.Page, freepicture.Cell(p.Maker), licence)
+		fmt.Fprintf(out, "| %s | [%s](%s) | %s | %s |\n", freepicture.Cell(p.Words), freepicture.Cell(p.File), p.Page, freepicture.Cell(p.Maker), licence)
 	}
-	return out.String()
 }

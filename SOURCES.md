@@ -164,6 +164,15 @@ file says why it is free. Where no picture is named, none is built in.
 | Moissanite | [Moissanite](https://en.wikipedia.org/w/index.php?oldid=1378525025&title=Moissanite) | [Moissanite Diamond - Emerald Cut.jpg](https://commons.wikimedia.org/wiki/File:Moissanite_Diamond_-_Emerald_Cut.jpg) | Emilian101 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Glass | [Glass](https://en.wikipedia.org/w/index.php?oldid=1392500951&title=Glass) | [Spoonful of blue faceted glass paste gems (47049696284).jpg](https://commons.wikimedia.org/wiki/File:Spoonful_of_blue_faceted_glass_paste_gems_(47049696284).jpg) | Rolf Dietrich Brecher | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 
+## Light in a stone
+
+All of these come from Wikimedia Commons, made smaller; some are cut to the stone.
+
+| Photograph | Picture | Picture by | Picture's licence |
+|---|---|---|---|
+| A letter seen double through a piece of calcite | [Calcite and double refraction (GeoDIL number - 670).jpg](https://commons.wikimedia.org/wiki/File:Calcite_and_double_refraction_(GeoDIL_number_-_670).jpg) | Twyla Baker | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| The same stone, photographed through a polarising filter as the filter is turned | [Cordierite2.JPG](https://commons.wikimedia.org/wiki/File:Cordierite2.JPG) | Mauswiesel | Public domain |
+
 ## Treatments, grown stones, imitations and inclusions
 
 All of these come from Wikimedia Commons, made smaller; some are cut to the stone.

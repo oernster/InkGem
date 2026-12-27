@@ -22,12 +22,22 @@ const (
 	ResetCut
 	RayOfCut // one ray in the same stone
 	PickCut  // the stone's place in the list
+	LessSolid
+	MoreSolid
+	ResetSolid
+	SeeSky    // how light falls on a solid
+	PickSolid // the way of cutting
 )
 
 var (
 	rayOfCut  = atlas.Button{Label: "One ray", Act: RayOfCut}
 	wholeCut  = atlas.Button{Label: "A cut stone", Act: SeeCut, At: int(application.WholeCut)}
+	solidCut  = atlas.Button{Label: "In 3D", Act: SeeCut, At: int(application.SolidCut)}
+	allCuts   = atlas.Button{Label: "All cuts", Act: SeeCut, At: int(application.AllCuts)}
 	eachOfCut = atlas.Button{Label: "Each colour", Act: SeeCut, At: int(application.EachColour)}
+
+	stonesToCut  = atlas.Button{Label: "The stones", Act: SeeCut, At: int(application.CutStones)}
+	anotherToCut = atlas.Button{Label: "Another stone", Act: SeeCut, At: int(application.CutStones)}
 )
 
 // Cut draws the light in a slice of a cut stone, the page the subject opens on. With Each colour it is one ray
@@ -46,13 +56,13 @@ func (p *Painter) Cut(h worded.Head, of application.CutPage) atlas.Drawn {
 	if of.Colours {
 		other = atlas.Button{Label: "All the light", Act: SeeCut, At: int(application.WholeCut)}
 	}
-	s.buttons(at.Buttons, atlas.Button{Label: "Another stone", Act: SeeCut, At: int(application.CutStones)}, rayOfCut, other, atlas.Button{Label: "Reset", Act: ResetCut})
+	s.buttons(at.Buttons, stonesToCut, rayOfCut, other, solidCut, atlas.Button{Label: "Reset", Act: ResetCut})
 	return s.Finish(h)
 }
 
 // CutStones draws the list of stones.
 func (p *Painter) CutStones(h worded.Head, of application.Stones) atlas.Drawn {
-	return p.stones(h, of, PickCut, wholeCut, rayOfCut)
+	return p.stones(h, of, PickCut, wholeCut, rayOfCut, solidCut)
 }
 
 // inColour is how the light of each path is drawn: by its place among the few of the whole

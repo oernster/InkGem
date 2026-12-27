@@ -27,7 +27,7 @@ next one starts after it.
 |---|---|---|
 | 1 | 1.0.0 | Gemstones, Minerals, Light, Cut stones (a flat slice), Crystals, Identify, handwritten notes |
 | 2 | 1.1.0 | Spectra, Origins (a map), Treatments (with inclusions and laboratory-grown stones), My collection |
-| 3 | 1.2.0 | Cut stones in three dimensions, double refraction and polarised light |
+| 3 | 1.2.0 | Cut stones in three dimensions, double refraction, polarised light and stones of more than one colour |
 
 Won't this time:
 
@@ -124,6 +124,7 @@ For phases 2 and 3, measured on 2026-12-27:
 | USGS Spectral Library, version 7 | Light sent back against wavelength | 59 stones and minerals |
 | Wikipedia and Wikidata | Places, ways of forming, treatments, growth, imitations, inclusions | 659 pairs of a gemstone and a place, 99 of them from Wikidata alone; 351 sentences on treatments, growth, imitations and inclusions |
 | Wikimedia Commons | Photographs of treated and grown stones and of inclusions | 74, each looked at; four are under 1000 pixels on their longer side |
+| Wikipedia's list in Pleochroism, each stone's article and Herbert Smith, 1919 | The colours a stone shows as it is turned | 48 gemstones have colours named, 38 are said to show no change; of the rest neither is said |
 | Marcel Tolkowsky, 1919; C. Huygens, 1690; Herbert Smith, 1919 | Proportions of a brilliant; the split of a ray in calcite; indices and colours | Used as the checks of FR-090 and FR-091 |
 
 Sources in the plan that were turned down are in Appendix A.
@@ -670,7 +671,7 @@ Acceptance: topaz shows three figures and no rays.
 
 **FR-092 More than one colour** (Must)
 InkGem shall show the colours a stone has along its axes in its source's words. A colour whose axis the source does not
-name stands under "directions not known".
+name stands under a line that says its direction is not known.
 Acceptance: iolite says X "pale yellow, green", Y "violet, blue-violet" and Z "pale blue"; tanzanite says "blue, violet and
 burgundy" with its directions not known.
 
@@ -727,7 +728,7 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 |---|---|---|
 | refractiveindex.info database | CC0 1.0 | Coefficients and tables, never a maker's own words beside them |
 | Wikipedia | CC BY-SA 4.0 | Figures, sentences and articles, each from a recorded revision |
-| Herbert Smith, 1919 | Out of copyright: the author died in 1953; listed as public domain in the USA | Its tables of figures |
+| Herbert Smith, 1919 | Out of copyright: the author died in 1953; listed as public domain in the USA | Its figures; the colours and sentences the pages quote |
 | Wherry, 1915 | Public domain in the USA, where it was published | Its figures only, never its prose |
 | Raman Open Database | Public domain | 34 records read |
 | Zenodo | CC BY 4.0, record by record | 13 records read, each credited |
@@ -778,8 +779,6 @@ conditions; every value is compared with its source by a test and says what it w
 | OQ-3 | Spinel's record is 4.5% too light. Its atom places could be joined to the edge Wikipedia gives | Answered: no structure is shown, since a joined one is nobody's measurement | FR-060 |
 
 ## Appendix C: Traceability
-
-The tests of FR-090 to FR-092 and FR-109 to FR-113 are named here when each is built.
 
 The test that fails when the requirement breaks. Paths are under
 `internal` unless they start with `cmd` or `tests`; the golden images are those of
@@ -862,6 +861,14 @@ The test that fails when the requirement breaks. Paths are under
 | FR-106 | `application`: `TestWhatStandsInForAStone`; `tests/fit`: `TestTheImitationsFit` |
 | FR-107 | `application`: `TestInclusions`; `infrastructure/packed`: `TestTheTreatmentsPhotographs`; `ui/app`: `TestTheInclusionsOpen` |
 | FR-108 | `application`: `TestNothingIsATestOfAStone` |
+| FR-090 | `domain/faceted`: `TestTheRoundBrilliant`, `TestEveryCutCloses`, `TestNothingIsLost`, `TestAgainstTheFlatSlice`; `application`: `TestTheSolid`, `TestTheLightInASolid`; `ui/app`: `TestTheSolidsOpen`; `tests/fit`: `TestSolidsFit` |
+| FR-091 | `domain/tworays`: `TestHuygens`, `TestSparToday`, `TestSnellForBoth`; `application`: `TestTwoRays`, `TestTheWaysOfTheAxis`; `infrastructure/packed`: `TestTheStonesOfTwoRays`; `ui/app`: `TestTheTwoRaysOpen` |
+| FR-092 | `application`: `TestTheColoursAlongEachDirection`, `TestColoursOfNoKnownDirection`, `TestTheListOfThoseThatChange`; `infrastructure/sources`: `TestTheColoursAreReadAsWritten`, `TestAColourNobodyNamesIsRefused`; `ui/app`: `TestTheColoursOpen`; `tests/fit`: `TestTheColoursFit` |
+| FR-109 | `domain/faceted`: `TestASolidThatCannotBeIsRefused`, `TestEveryEndOfEverySetting`; `application`: `TestTheArrowsOfASolid` |
+| FR-110 | `application`: `TestTheSolid`; the golden images |
+| FR-111 | `application`: `TestSeenDouble`; `infrastructure/packed`: `TestThePhotographsOfLight` |
+| FR-112 | `domain/tworays`: `TestCrossed`; `application`: `TestPolarisers` |
+| FR-113 | `application`: `TestThreeIndices` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-ACCURATE-001 | `infrastructure/sources`: `TestAFigureAsItsBoxWritesIt`; making the data again gives the same files |
 | NFR-ACCURATE-002 | `domain/optics`: `TestAnIndexIsItsRecords` |

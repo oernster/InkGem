@@ -6,6 +6,8 @@ package treatments
 import (
 	"regexp"
 	"slices"
+
+	"inkgem/internal/domain/photo"
 )
 
 // Saying is a sentence with the article it is in and that article's revision.
@@ -78,15 +80,6 @@ type Apart struct {
 	Pictures      []string
 }
 
-// Picture is a photograph: what it shows, then its file's name and page on Wikimedia Commons,
-// who made it and the licence it is passed on under. Shown stands on the page for a maker
-// whose name the panel has no letters for.
-type Picture struct {
-	Key, Words                 string
-	File, Page, Maker, Licence string
-	Shown                      string `json:",omitzero"`
-}
-
 // Atlas is all of it. Otherwise are the stones grown in ways that have no page of their own,
 // Never those never grown.
 type Atlas struct {
@@ -95,20 +88,12 @@ type Atlas struct {
 	Inclusions       []Kind
 	Pairs            []Pair
 	Apart            Apart
-	Pictures         []Picture
+	Pictures         photo.Album
 }
 
 // Find is where a kind stands among some; -1 where it does not.
 func Find(among []Kind, id string) int {
 	return slices.IndexFunc(among, func(k Kind) bool { return k.ID == id })
-}
-
-// Picture is the photograph with a key; false where there is none.
-func (a *Atlas) Picture(key string) (Picture, bool) {
-	if i := slices.IndexFunc(a.Pictures, func(p Picture) bool { return p.Key == key }); i >= 0 {
-		return a.Pictures[i], true
-	}
-	return Picture{}, false
 }
 
 // Said is a kind with what is said of one stone there.

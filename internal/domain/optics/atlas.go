@@ -29,6 +29,8 @@ type Atlas struct {
 	Records []Record
 	Stones  []Stone
 	Told    []Told
+	Doubles []Double
+	Quoted  Quoted
 }
 
 // Record is the one with a key; nil where there is none.
@@ -106,5 +108,5 @@ func (a *Atlas) Check() error {
 			}
 		}
 	}
-	return nil
+	return a.checkDoubles()
 }

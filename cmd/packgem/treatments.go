@@ -6,14 +6,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"os"
 	"time"
 
 	_ "golang.org/x/image/tiff" // one photograph is kept so
 
 	"remarkablepro-common/infrastructure/pinned"
 	"remarkablepro-common/infrastructure/wikibox"
-	"remarkablepro-common/ui/canvas"
 
 	"inkgem/internal/infrastructure/packed"
 	"inkgem/internal/infrastructure/sources"
@@ -50,15 +48,8 @@ func (m maker) treatments(ctx context.Context) error {
 	if err = errors.Join(err, wikibox.Check(ctx, m.wiki, passages)); err != nil {
 		return err
 	}
-	photographs := map[string]packed.Photographed{}
-	for _, p := range in.Pictures {
-		whole, small, fault := sources.PhotographIn(ctx, shot(p), originals, canvas.Whole, p.WrittenPicture, sources.ShotRoom, sources.SmallShotRoom)
-		if fault != nil {
-			err = errors.Join(err, fmt.Errorf("%s: %w", p.Key, fault))
-		}
-		photographs[p.Key] = packed.Photographed{Whole: whole, Small: small}
-	}
-	if err != nil {
+	photographs, fault := photographed(ctx, in.Pictures)
+	if err = errors.Join(err, fault); err != nil {
 		return err
 	}
 	size := 0
@@ -70,5 +61,5 @@ func (m maker) treatments(ctx context.Context) error {
 	if err := packed.WriteTreatments(target, all, photographs); err != nil {
 		return err
 	}
-	return os.WriteFile(credits, []byte(sources.Credits(stones.Stones, all.Pictures)), readable)
+	return writeCredits()
 }

@@ -35,11 +35,15 @@ func Optics(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	stones, err := packed.Gems()
+	if err != nil {
+		return err
+	}
 	archive, err := zip.NewReader(bytes.NewReader(body), int64(len(body)))
 	if err != nil {
 		return err
 	}
-	all, err := sources.Optics(in, func(path string) ([]byte, error) { return fs.ReadFile(archive, path) }, book)
+	all, err := sources.Optics(in, func(path string) ([]byte, error) { return fs.ReadFile(archive, path) }, book, stones)
 	if err != nil {
 		return err
 	}
@@ -47,7 +51,7 @@ func Optics(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	fmt.Println(len(all.Records), "records of an index for", len(all.Stones), "stones,", len(all.Told), "spreads told and", len(in.Left), "records left out")
+	fmt.Println(len(all.Records), "records of an index for", len(all.Stones), "stones,", len(all.Told), "spreads told,", len(all.Doubles), "stones of two rays and", len(in.Left), "records left out")
 	fmt.Println(packed.OpticsFile, len(raw), "bytes")
 	return os.WriteFile(filepath.Join(target, packed.OpticsFile), raw, readable)
 }

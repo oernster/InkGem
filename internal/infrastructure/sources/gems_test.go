@@ -292,9 +292,10 @@ func TestTheRaysInAStone(t *testing.T) {
 func TestReadSmith(t *testing.T) {
 	t.Parallel()
 	const book = "TABLE III\r\n\r\n   _Refractive Indices of Gem-Stones_[8]\r\n\r\n  Opal                       1\u00b7454\r\n  Moonstone           1\u00b753          1\u00b754\r\n\r\n" +
-		"   TABLE IV\r\n\r\n   _Colour-Dispersion of Gem-Stones_[9]\r\n\r\n  Garnet (Demantoid)  \u00b7057\r\n\r\n   TABLE V\r\n  Quartz         \u00b7009\r\n"
+		"   TABLE IV\r\n\r\n   _Colour-Dispersion of Gem-Stones_[9]\r\n\r\n  Garnet (Demantoid)  \u00b7057\r\n\r\n   TABLE V\r\n   _Character of the Refraction of Gem-Stones_\r\n (_b_) UNIAXIAL, POSITIVE\r\n      Quartz         \u00b7009\r\n (_c_) UNIAXIAL, NEGATIVE\r\n      Beryl          \u00b7007\r\n (_d_) BIAXIAL, POSITIVE\r\n      Topaz          \u00b7009\r\n"
 	got, err := ReadSmith(book)
-	if err != nil || len(got.Dispersion) != 1 || got.Dispersion["Garnet (Demantoid)"] != "0.057" || got.Index["Opal"] != "1.454" || got.Index["Moonstone"] != "1.53 to 1.54" {
+	if err != nil || len(got.Dispersion) != 1 || got.Dispersion["Garnet (Demantoid)"] != "0.057" || got.Index["Opal"] != "1.454" || got.Index["Moonstone"] != "1.53 to 1.54" ||
+		len(got.Positive) != 2 || !got.Positive["Quartz"] || got.Positive["Beryl"] {
 		t.Errorf("%v, %v", got, err)
 	}
 	twice := strings.Replace(book, "  Garnet (Demantoid)  \u00b7057\r\n", "  Garnet (Demantoid)  \u00b7057\r\n  Garnet (Demantoid)  \u00b7058\r\n", 1)

@@ -26,8 +26,7 @@ func some() *Atlas {
 		Otherwise: append(of("opal"), azurite), Never: of("agate"), Inclusions: []Kind{kind("silk", of("ruby"))},
 		Pairs: []Pair{{Stone: "ruby", By: "Glass", Says: say("Glass is.")}, {Stone: "jet", By: "Glass", Says: say("Too.")},
 			{Stone: "ruby", By: "Paste", Says: say("Paste is."), Figures: &Figures{Index: "1.5", Says: say("Its index is 1.5.")}}},
-		Apart:    Apart{Grown: say("The same."), Copied: say("Another."), Twice: []Saying{say("Both.")}},
-		Pictures: []Picture{{Key: "a", Words: "A ruby"}},
+		Apart: Apart{Grown: say("The same."), Copied: say("Another."), Twice: []Saying{say("Both.")}},
 	}
 }
 
@@ -50,12 +49,6 @@ func TestWhatIsToldOfAStone(t *testing.T) {
 	}
 	if Find(a.Ways, "flame") != 0 || Find(a.Ways, "heating") != -1 {
 		t.Error("a way is not where it stands")
-	}
-	if p, has := a.Picture("a"); !has || p.Words != "A ruby" {
-		t.Errorf("the photograph is %+v", p)
-	}
-	if _, has := a.Picture("b"); has {
-		t.Error("there is a photograph of nothing")
 	}
 }
 

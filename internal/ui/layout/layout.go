@@ -20,7 +20,13 @@ type Geometry struct {
 	Gemstones  Gemstones
 	Minerals   Minerals
 	Light      Light
+	TwoRays    TwoRays
+	Doubled    Doubled
+	Polarisers Polarisers
 	Cut        Cut
+	Solid      Solid
+	SolidLit   SolidLit
+	Cuts       Cuts
 	Crystals   Crystals
 	Identify   Identify
 	Spectra    Spectra
@@ -49,10 +55,17 @@ func of(l surface.Layout) Geometry {
 	g.gemstones()
 	g.minerals()
 	g.light()
+	g.twoRays()
+	g.doubled()
+	g.polarisers()
 	g.cut()
+	g.solid()
+	g.solidLit()
+	g.cuts()
 	g.crystals()
 	g.identify()
 	g.spectra()
+	g.colours()
 	g.origins()
 	g.treatments()
 	g.collection()

@@ -27,15 +27,18 @@ type Atlas struct {
 	Reflected []Reflected
 	Why       []Why
 	Elements  []Element
+	Turned    []Turned
 	Told      map[string]passage.Passage
 }
 
 // The keys of what is Told.
 const (
-	Unabsorbed = "unabsorbed" // what makes a mineral's colour
-	Used       = "raman"      // what a Raman spectrum is for
-	Scattered  = "scattering" // what the laser's light does
-	Headline   = "headline/"  // with a stone after it: what stands over why it has its colour
+	Unabsorbed = "unabsorbed"  // what makes a mineral's colour
+	Used       = "raman"       // what a Raman spectrum is for
+	Scattered  = "scattering"  // what the laser's light does
+	Pleochroic = "pleochroism" // what it is to change colour as it is turned
+	Trichroic  = "trichroic"   // which crystals show three
+	Headline   = "headline/"   // with a stone after it: what stands over why it has its colour
 )
 
 // RowsOf are a stone's rows of the paper, the one with the most bands first; none where the
@@ -114,6 +117,9 @@ func (a *Atlas) Stones() (out []string) {
 	for _, w := range a.Why {
 		out = append(out, w.Stone)
 	}
+	for _, t := range a.Turned {
+		out = append(out, t.Stone)
+	}
 	slices.Sort(out)
 	return slices.Compact(out)
 }
@@ -149,6 +155,11 @@ func (a *Atlas) Check() error {
 			return fmt.Errorf("%w: nothing says why %s has its colour", ErrSpectra, w.Stone)
 		}
 		if err := once("why " + w.Stone); err != nil {
+			return err
+		}
+	}
+	for _, t := range a.Turned {
+		if err := first(t.Check(), once("colours of "+t.Stone)); err != nil {
 			return err
 		}
 	}

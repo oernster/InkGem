@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/domain/figures"
 
 	"inkgem/internal/domain/cut"
+	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/optics"
 )
 
@@ -185,6 +186,45 @@ func TestNoLightIsLostInAnyStone(t *testing.T) {
 	}
 }
 
+// FR-091: nineteen stones split a ray in two. Where the indices are an article's, both lie in
+// the range that the atlas of gemstones has from the same article.
+func TestTheStonesOfTwoRays(t *testing.T) {
+	t.Parallel()
+	all := builtIn(t)
+	if len(all.Doubles) != 19 {
+		t.Errorf("%d stones of two rays, not 19", len(all.Doubles))
+	}
+	from, err := Sources()
+	if err != nil {
+		t.Fatal(err)
+	}
+	checked := 0
+	for _, d := range all.Doubles {
+		s := from.Stones.Stone(d.Key)
+		if s == nil {
+			t.Errorf("there is no stone %s", d.Key)
+			continue
+		}
+		if !strings.Contains(d.From, "Wikipedia") {
+			continue
+		}
+		in, known := s.Figures[gems.Index].Span()
+		if !known {
+			t.Errorf("no index of %s is held", d.Key)
+			continue
+		}
+		checked++
+		for _, n := range d.Told {
+			if n.Float() < in.Low.Float()-1e-9 || n.Float() > in.High.Float()+1e-9 {
+				t.Errorf("%s: %v lies outside %v", d.Key, n, in)
+			}
+		}
+	}
+	if checked != 6 {
+		t.Errorf("%d checked against their article, not 6", checked)
+	}
+}
+
 // What is written is read back whole; a file cut short, one of nothing and one with more of
 // anything than an atlas has are refused.
 func TestPackingOptics(t *testing.T) {
@@ -202,16 +242,19 @@ func TestPackingOptics(t *testing.T) {
 		}
 	}
 	for what, spoil := range map[string]func(*optics.Atlas){
-		"records":          func(a *optics.Atlas) { a.Records = make([]optics.Record, mostIndices+1) },
-		"stones":           func(a *optics.Atlas) { a.Stones = make([]optics.Stone, mostIndexed) },
-		"rows":             func(a *optics.Atlas) { a.Records[0].Rows = make([]optics.Row, mostIndexRows+1) },
-		"constants":        func(a *optics.Atlas) { a.Records[0].Constants = make([]figures.Decimal, mostNames+1) },
-		"places":           func(a *optics.Atlas) { a.Records[0].Constants[1].Places = 1 << 30 },
-		"noughts":          func(a *optics.Atlas) { a.Records[0].Low.Places = -1 << 30 },
-		"a stone's":        func(a *optics.Atlas) { a.Stones[0].Records = make([]string, mostNames+1) },
-		"stones told of":   func(a *optics.Atlas) { a.Told[0].Stones = make([]string, mostNames+1) },
-		"places told":      func(a *optics.Atlas) { a.Told[0].Spread.Places = -1 },
-		"an index below 1": func(a *optics.Atlas) { a.Records[0].Constants[3].Digits *= -1 },
+		"records":            func(a *optics.Atlas) { a.Records = make([]optics.Record, mostIndices+1) },
+		"stones":             func(a *optics.Atlas) { a.Stones = make([]optics.Stone, mostIndexed) },
+		"rows":               func(a *optics.Atlas) { a.Records[0].Rows = make([]optics.Row, mostIndexRows+1) },
+		"constants":          func(a *optics.Atlas) { a.Records[0].Constants = make([]figures.Decimal, mostNames+1) },
+		"places":             func(a *optics.Atlas) { a.Records[0].Constants[1].Places = 1 << 30 },
+		"noughts":            func(a *optics.Atlas) { a.Records[0].Low.Places = -1 << 30 },
+		"a stone's":          func(a *optics.Atlas) { a.Stones[0].Records = make([]string, mostNames+1) },
+		"stones told of":     func(a *optics.Atlas) { a.Told[0].Stones = make([]string, mostNames+1) },
+		"places told":        func(a *optics.Atlas) { a.Told[0].Spread.Places = -1 },
+		"stones of two rays": func(a *optics.Atlas) { a.Doubles = make([]optics.Double, mostNames+1) },
+		"figures of one":     func(a *optics.Atlas) { a.Doubles[0].Told = make([]figures.Decimal, mostNames+1) },
+		"places of one":      func(a *optics.Atlas) { a.Doubles[len(a.Doubles)-1].Told[0].Places = 1 << 30 },
+		"an index below 1":   func(a *optics.Atlas) { a.Records[0].Constants[3].Digits *= -1 },
 	} {
 		all := builtIn(t)
 		spoil(&all)

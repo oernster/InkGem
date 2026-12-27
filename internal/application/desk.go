@@ -12,6 +12,7 @@ import (
 	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/optics"
 	"inkgem/internal/domain/origins"
+	"inkgem/internal/domain/photo"
 	"inkgem/internal/domain/spectra"
 	"inkgem/internal/domain/treatments"
 )
@@ -24,6 +25,7 @@ type Sources struct {
 	Spectra    *spectra.Atlas    // what light each takes and sends back
 	Origins    *origins.Atlas    // where they are found and how they form
 	Treated    *treatments.Atlas // what people do to them and grow
+	Photos     photo.Album       // the photographs of light in a stone
 }
 
 // Desk is what is showing. Only the run loop uses it.

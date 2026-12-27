@@ -28,6 +28,9 @@ const (
 	AnotherRecord
 	SeePeaks
 	SeePastRed // 1 for the light past red, 0 for the light we see
+	SortTurned // the order At of the stones that change colour
+	OpenTurned // the one in place At of the atlas's stones
+	TwoRaysOf  // the same
 )
 
 // see is a button to one of the subject's pages.

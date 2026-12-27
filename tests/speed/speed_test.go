@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"image"
 	"log"
+	"slices"
 	"testing"
 
 	"remarkablepro-common/infrastructure/qtfb"
@@ -15,6 +16,7 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkgem/internal/application"
+	"inkgem/internal/domain/faceted"
 	"inkgem/internal/infrastructure/packed"
 	"inkgem/internal/ui/layout"
 	"inkgem/internal/ui/paint"
@@ -35,14 +37,24 @@ func BenchmarkPages(b *testing.B) {
 		b.Fatal(err)
 	}
 	d := application.Open(testkit.Sources(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, new(testkit.Stones).Cabinet(), log.Default())
+	// The light in a pear, whose halves differ, is the most there is to follow.
+	pear := slices.IndexFunc(faceted.Cuts, func(c faceted.Cut) bool { return c.Key == "pear" })
+	lit := func(p *paint.Painter) atlas.Drawn { return p.SolidLit(d.Head(), paint.Worked(d.TheSolidLight())) }
 	pages := []page{
 		{"front", func() {}, func(p *paint.Painter) atlas.Drawn { return p.Front(d.TheFront()) }},
 		{"light", func() { d.Show(application.Light) }, func(p *paint.Painter) atlas.Drawn { return p.Light(d.Head(), d.TheLight()) }},
 		{"thrown back", func() { d.SeeLight(application.ThrownBack) }, func(p *paint.Painter) atlas.Drawn { return p.ThrownBack(d.Head(), d.TheThrownBack()) }},
 		{"by colour", func() { d.SeeLight(application.ByColour) }, func(p *paint.Painter) atlas.Drawn { return p.ByColour(d.Head(), d.TheByColour()) }},
 		{"light's stones", func() { d.SeeLight(application.ColourStones) }, func(p *paint.Painter) atlas.Drawn { return p.LightStones(d.Head(), d.TheLightStones()) }},
+		{"two rays", d.SplitLight, func(p *paint.Painter) atlas.Drawn { return p.TwoRays(d.Head(), d.TheTwoRays()) }},
+		{"seen double", func() { d.SeeLight(application.SeenDouble) }, func(p *paint.Painter) atlas.Drawn { return p.Doubled(d.Head(), d.TheDoubled()) }},
+		{"polarisers", func() { d.SeeLight(application.Polarisers) }, func(p *paint.Painter) atlas.Drawn { return p.Polarisers(d.Head(), d.ThePolarisers()) }},
 		{"cut", func() { d.Show(application.Cut) }, func(p *paint.Painter) atlas.Drawn { return p.Cut(d.Head(), d.TheCut()) }},
 		{"each colour", func() { d.SeeCut(application.EachColour) }, func(p *paint.Painter) atlas.Drawn { return p.Cut(d.Head(), d.TheCut()) }},
+		{"all cuts", func() { d.SeeCut(application.AllCuts) }, func(p *paint.Painter) atlas.Drawn { return p.Cuts(d.Head(), d.TheCuts()) }},
+		{"solid", func() { d.SeeCut(application.SolidCut) }, func(p *paint.Painter) atlas.Drawn { return p.Solid(d.Head(), d.TheSolid()) }},
+		{"solid light", func() { d.SeeCut(application.SolidLit) }, lit},
+		{"solid light in a pear", func() { d.PickSolid(pear); d.SeeCut(application.SolidLit) }, lit},
 	}
 	pages = append(append(append(pages, crystalPages(d)...), gemPages(d)...), identifyPages(d)...)
 	pages = append(append(append(append(pages, minePages(d)...), spectraPages(d)...), originPages(d)...), treatmentPages(d)...)

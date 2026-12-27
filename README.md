@@ -13,6 +13,10 @@ The others are [a page of the gemstones](cmd/screenshot/testdata/inkgem-gemstone
 [diamond, sapphire and quartz by colour](cmd/screenshot/testdata/inkgem-light-by-colour-landscape.png),
 [how much light is thrown back](cmd/screenshot/testdata/inkgem-light-thrown-back-landscape.png),
 [a cut diamond](cmd/screenshot/testdata/inkgem-cut-landscape.png),
+[its facets](cmd/screenshot/testdata/inkgem-cut-solid-landscape.png),
+[the light in it](cmd/screenshot/testdata/inkgem-cut-solid-light-landscape.png),
+[one ray that becomes two](cmd/screenshot/testdata/inkgem-two-rays-landscape.png),
+[iolite's colours](cmd/screenshot/testdata/inkgem-colours-iolite-landscape.png),
 [the seven crystal systems](cmd/screenshot/testdata/inkgem-crystals-landscape.png),
 [beryl's atoms](cmd/screenshot/testdata/inkgem-structure-landscape.png),
 [the colours stones take away](cmd/screenshot/testdata/inkgem-bands-landscape.png),
@@ -57,12 +61,19 @@ likes to wander through gemmology and crystallography.
   gemstones made of it.
 - **Light:** one ray meets the surface of a stone. Change the angle and the colour to see it
   bend, split off a part and be trapped inside; compare how three stones spread the colours.
+- **Two rays:** see one ray become two in 19 stones such as calcite and zircon, why print seen
+  through calcite is doubled and what a stone does between two polarisers.
 - **Cut stones:** follow light through a slice of a cut stone. Change its angles and see how
   much comes back out of the top. A slice is not a real brilliant; the page says so.
+- **Cuts in three dimensions:** 14 cuts from four sides, every facet named and counted, then the
+  face each stone shows as light is followed through all its facets. Each is an ideal shape,
+  no real stone and no grade.
 - **Crystals:** the seven crystal systems, the fourteen lattices and the atoms of 23 minerals
   from two sides.
 - **Spectra:** the colours a stone takes out of white light, the light it sends back, how a
   laser's light comes back from it and what gives it its colour.
+- **More than one colour:** the colours that 48 gemstones, such as iolite and tanzanite, show as
+  they are turned, direction by direction where that is known.
 - **Origins:** a world map of 529 places in 70 countries where gemstones are found, with the
   sentence or record behind each, plus nine ways a gemstone forms. A map tells nothing of
   where one stone came from; the pages say so.
@@ -97,7 +108,7 @@ this page, as Wikipedia asks.
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Gemstones and minerals | the data boxes and sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision |
 | Photographs | [Wikimedia Commons](https://commons.wikimedia.org) and the Smithsonian's National Museum of Natural History; [SOURCES.md](SOURCES.md) names each maker |
-| Dispersion | G. F. Herbert Smith's [Gem-Stones](https://www.gutenberg.org/ebooks/60990), 1919 |
+| Dispersion, some indices and colours | G. F. Herbert Smith's [Gem-Stones](https://www.gutenberg.org/ebooks/60990), 1919 |
 | Indices against colour | the published records in the [refractiveindex.info database](https://github.com/polyanskiy/refractiveindex.info-database) |
 | Places of atoms | the [Crystallography Open Database](https://www.crystallography.net/cod/) |
 | Spectra | E. T. Wherry's bands of 1915, the [Raman Open Database](https://solsa.crystallography.net/rod/), [Zenodo](https://zenodo.org) and the USGS Spectral Library |

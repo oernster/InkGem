@@ -30,6 +30,7 @@ func TestTheSpectraHeld(t *testing.T) {
 	for what, n := range map[string][2]int{
 		"rows of the paper": {len(all.Rows), 97}, "Raman records": {len(all.Records), 42}, "minerals with one": {len(slices.Compact(minerals)), 22},
 		"samples": {len(all.Reflected), 59}, "stones with a cause": {len(all.Why), 84},
+		"stones that change colour": {len(all.Turned), 48},
 	} {
 		if n[0] != n[1] {
 			t.Errorf("%s: %d, not %d", what, n[0], n[1])
@@ -63,6 +64,14 @@ func TestEachSpectrumIsOfAStone(t *testing.T) {
 	for _, stone := range all.Stones() {
 		if from.Stones.Stone(stone) == nil {
 			t.Errorf("there is no stone %s", stone)
+		}
+	}
+	for _, of := range all.Turned {
+		if s := from.Stones.Stone(of.Stone); s != nil && !s.Gem {
+			t.Errorf("%s changes colour and is no gemstone", of.Stone)
+		}
+		if of.Mineral != "" && from.Stones.Stone(of.Mineral) == nil {
+			t.Errorf("%s has the directions of %s, which is not held", of.Stone, of.Mineral)
 		}
 	}
 }

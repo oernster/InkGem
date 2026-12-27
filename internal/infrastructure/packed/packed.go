@@ -28,8 +28,12 @@ func Sources() (application.Sources, error) {
 	if err != nil {
 		return application.Sources{}, err
 	}
+	light, err := Photos()
+	if err != nil {
+		return application.Sources{}, err
+	}
 	return application.Sources{
 		Structures: structures, Optics: &indices, Stones: stones,
-		Spectra: &spectra, Origins: found, Treated: treated,
+		Spectra: &spectra, Origins: found, Treated: treated, Photos: light,
 	}, nil
 }

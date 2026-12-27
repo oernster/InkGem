@@ -6,8 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/infrastructure/pinned"
 
+	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/optics"
 )
 
@@ -47,6 +49,7 @@ DATA:
 	bookText = `   _Refractive Indices of Gem-Stones_
 
   Opal                       1·454
+  Beryl               1·578         1·585
 
    TABLE
 
@@ -62,24 +65,44 @@ DATA:
 
                                 TABLE V
 
-  Quartz         ·009
+              _Character of the Refraction of Gem-Stones_
+
+                       (_c_) UNIAXIAL, NEGATIVE
+
+      Beryl          ·007
+
+  Each edge
+is seen twice. It turns dark.
 `
 )
 
 // asked is a made-up archive with what is written of it.
 type asked struct {
-	in    WrittenOptics
-	files map[string]string
-	book  string
+	in     WrittenOptics
+	files  map[string]string
+	book   string
+	stones *gems.Atlas
+}
+
+// twoIndices are the stones with one of them, whose article gives an index for each ray.
+func twoIndices(ordinary, extraordinary string) *gems.Atlas {
+	s := gems.Stone{ID: "painite", Article: "Painite"}
+	for i, text := range []string{ordinary, extraordinary} {
+		d, _ := figures.Parse(text)
+		s.Figures[gems.Index].Ranges = append(s.Figures[gems.Index].Ranges, gems.Range{Low: d, High: d, Ray: gems.Ordinary + gems.Ray(i)})
+	}
+	return gems.New([]gems.Stone{s})
 }
 
 func asking() asked {
-	a := asked{files: map[string]string{"in/a-o.yml": equation, "in/t.yml": strings.ReplaceAll(rows, "\n", "\r\n")}, book: bookText}
+	a := asked{files: map[string]string{"in/a-o.yml": equation, "in/t.yml": strings.ReplaceAll(rows, "\n", "\r\n")}, book: bookText, stones: twoIndices("1.8159", "1.7875")}
 	a.in = WrittenOptics{Folder: "in/", Agree: "0.003", Book: pinned.Source{Name: "book"},
 		Records: []WrittenIndex{
 			{Key: "a", File: "a-o.yml", Material: "glass", Note: "a note", By: "A. First and B. Second", Year: 1963},
 			{Key: "t", File: "t.yml", Material: "garnet", By: "C. Third and others", Year: 1965}},
-		Stones: []optics.Stone{{Key: "ruby", Records: []string{"a", "t"}, Stands: "measured on glass"}},
+		Stones:  []optics.Stone{{Key: "ruby", Records: []string{"a", "t"}, Stands: "measured on glass"}},
+		Doubles: []WrittenDouble{{Key: "beryl", Smith: "Beryl"}, {Key: "painite", Gem: "painite"}},
+		Quoted:  optics.Quoted{Edges: "Each edge is seen twice.", Turned: "It turns dark."},
 	}
 	a.in.Told = append(a.in.Told, struct {
 		Of     string
@@ -103,7 +126,7 @@ func (a asked) made() (optics.Atlas, error) {
 			return []byte(text), nil
 		}
 		return nil, fs.ErrNotExist
-	}, []byte(a.book))
+	}, []byte(a.book), a.stones)
 }
 
 // FR-040 to FR-045: a record is read with its figures digit for digit, its range, ray,
@@ -135,6 +158,11 @@ func TestARecordIsReadAsWritten(t *testing.T) {
 	}
 	if _, stands := all.Of("ruby"); stands != "measured on glass" {
 		t.Errorf("ruby is %q", stands)
+	}
+	for i, want := range []string{"1.585 and 1.578 of G. F. Herbert Smith, 1919, public domain", "1.8159 and 1.7875 of Wikipedia, Painite, CC BY-SA 4.0"} {
+		if d := all.Doubles[i]; d.Told[0].String()+" and "+d.Told[1].String()+" of "+d.From != want {
+			t.Errorf("%s has %v of %s", d.Key, d.Told, d.From)
+		}
 	}
 }
 
@@ -199,7 +227,12 @@ func TestAFaultStopsTheMaking(t *testing.T) {
 			a.files["in/t-o.yml"] = a.files["in/t.yml"]
 			a.in.Records[1].File = "t-o.yml"
 		},
-		"no word of how far that": func(a *asked) { a.in.Agree = "" },
+		"two rays of a stone the book has not": func(a *asked) { a.in.Doubles[0].Smith = "Topaz" },
+		"two rays with one index in the book":  func(a *asked) { a.book = strings.Replace(bookText, "         1·585", "", 1) },
+		"two rays of no stone":                 func(a *asked) { a.in.Doubles[1].Gem = "none" },
+		"two rays with one index":              func(a *asked) { a.stones.Stones[0].Figures[gems.Index].Ranges = nil },
+		"a sentence not in the book":           func(a *asked) { a.in.Quoted.Turned = "It stays dark." },
+		"no word of how far that":              func(a *asked) { a.in.Agree = "" },
 	} {
 		a := asking()
 		spoil(&a)

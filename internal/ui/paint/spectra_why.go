@@ -33,7 +33,7 @@ func (p *Painter) Held(h worded.Head, of application.HeldPage, page int, open at
 
 // The buttons of the lists.
 var (
-	WhyButtons     = []atlas.Button{see(toAllSpectra, application.AllSpectra), see("By element", application.ByElement)}
+	WhyButtons     = []atlas.Button{see(toAllSpectra, application.AllSpectra), see("By element", application.ByElement), see("More than one colour", application.TurnedStones)}
 	ElementButtons = []atlas.Button{see("All the stones", application.WhyStones)}
 	SpectraButtons = []atlas.Button{see(toAllSpectra, application.AllSpectra)}
 )
@@ -44,9 +44,8 @@ const toAllSpectra = "All the spectra"
 // article, empty for nothing.
 func (p *Painter) Why(h worded.Head, of application.WhyPage, says string) atlas.Drawn {
 	const (
-		firstPx, firstStep, firstLeast, firstRoom = 46, 58, 40, 5 // smaller only where more lines than this
-		missingPx, namedPx                        = 34, atlas.KeyPx
-		toWords                                   = 24
+		missingPx, namedPx = 34, atlas.KeyPx
+		toWords            = 24
 	)
 	s, at := p.head(h), p.g.Spectra.Why
 	if !of.Bands {
@@ -61,12 +60,7 @@ func (p *Painter) Why(h worded.Head, of application.WhyPage, says string) atlas.
 		}
 	}
 	p.pictured(s, of.Likeness, at.Photo)
-	px, step := firstPx, firstStep
-	lines := func() int { return len(s.Broken(of.First, at.First.Room, px, canvas.SerifBold)) }
-	for px > firstLeast && lines() > firstRoom || px > smallest && lines() > linesFrom(at.First.TitleY, at.Foot, step) {
-		px, step = px-1, step-1
-	}
-	y := s.serif(of.First, image.Pt(at.First.X, at.First.TitleY), at.First.Room, linesFrom(at.First.TitleY, at.Foot, step), px, step)
+	y := s.leading(of.First, at.First, at.Foot)
 	beside := atlas.Passage{Column: atlas.Column{X: at.First.X, Room: at.First.Room, TitleY: y + toWords}, Foot: at.Foot, Px: atlas.SmallPx}
 	s.passed(of.Sentences, append([]atlas.Passage{beside}, at.Under...))
 	if of.Bands {
@@ -93,8 +87,23 @@ func (p *Painter) Why(h worded.Head, of application.WhyPage, says string) atlas.
 	if of.Bands {
 		buttons = append(buttons, atlas.Button{Label: "Its bands", Act: ItsBands})
 	}
+	if of.Turned {
+		buttons = append(buttons, atlas.Button{Label: "Its colours", Act: OpenTurned, At: of.At})
+	}
 	s.Stepped(buttons, says)
 	return s.Finish(h)
+}
+
+// leading draws the line over the rest of a page down to a foot at most: smaller where it takes
+// many lines or has no room. It answers the next baseline.
+func (s *sheet) leading(words string, at atlas.Column, foot int) int {
+	const firstPx, firstStep, firstLeast, firstRoom = 46, 58, 40, 5 // smaller only where more lines than this
+	px, step := firstPx, firstStep
+	lines := func() int { return len(s.Broken(words, at.Room, px, canvas.SerifBold)) }
+	for px > firstLeast && lines() > firstRoom || px > smallest && lines() > linesFrom(at.TitleY, foot, step) {
+		px, step = px-1, step-1
+	}
+	return s.serif(words, image.Pt(at.X, at.TitleY), at.Room, linesFrom(at.TitleY, foot, step), px, step)
 }
 
 // letThrough draws the strip of light of a stone on the page of why it has its colour.

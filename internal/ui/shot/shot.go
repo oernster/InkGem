@@ -34,7 +34,7 @@ func Draw(from application.Sources, pictures atlas.Pictures, about screens.About
 			out = append(out, shots.Of("inkgem", name, g.Layout, of.Frame))
 		}
 		add("front", p.Front(d.TheFront()))
-		for _, draw := range []func(adds, *paint.Painter, *application.Desk){gemstones, minerals, light, cut, crystals, identifies, spectra, origins, treatmentPages} {
+		for _, draw := range []func(adds, *paint.Painter, *application.Desk){gemstones, minerals, light, lightTwo, cut, crystals, identifies, spectra, origins, treatmentPages} {
 			draw(add, p, d)
 		}
 		mine(add, p, d, own)

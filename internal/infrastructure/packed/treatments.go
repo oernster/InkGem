@@ -1,19 +1,14 @@
 package packed
 
 import (
-	"bytes"
 	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image"
-	"image/jpeg"
 	"os"
 	"path"
 	"path/filepath"
-	"strings"
 
-	"inkgem/internal/application"
 	"inkgem/internal/domain/treatments"
 )
 
@@ -49,23 +44,6 @@ func ReadTreatments(raw []byte) (*treatments.Atlas, error) {
 		return nil, fmt.Errorf("%w: there are none", ErrTreatments)
 	}
 	return &out, nil
-}
-
-// Picture is a photograph by the key a page gives it: one of the treatments' own or a stone's.
-func Picture(key string, small bool) (image.Image, error) {
-	own, ours := strings.CutPrefix(key, application.TreatmentPictures)
-	if !ours {
-		return GemPicture(key, small)
-	}
-	ends := wholeEnds
-	if small {
-		ends = smallEnds
-	}
-	raw, err := treatmentFiles.ReadFile(path.Join(gemsUnder, treatmentsFolder, own+ends))
-	if err != nil {
-		return nil, err
-	}
-	return jpeg.Decode(bytes.NewReader(raw))
 }
 
 // WriteTreatments writes the treatments and their photographs by their keys into a folder.

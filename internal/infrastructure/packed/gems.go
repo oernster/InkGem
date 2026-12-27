@@ -4,16 +4,12 @@
 package packed
 
 import (
-	"bytes"
 	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image"
-	"image/jpeg"
 	"io/fs"
 	"os"
-	"path"
 	"path/filepath"
 
 	"inkgem/internal/domain/gems"
@@ -66,19 +62,6 @@ func ReadGems(in fs.FS) (*gems.Atlas, error) {
 		}
 	}
 	return atlas, nil
-}
-
-// GemPicture is a stone's photograph, whole for its page or small for the grid.
-func GemPicture(id string, small bool) (image.Image, error) {
-	ends := wholeEnds
-	if small {
-		ends = smallEnds
-	}
-	raw, err := gemFiles.ReadFile(path.Join(gemsUnder, gemsFolder, id+ends))
-	if err != nil {
-		return nil, err
-	}
-	return jpeg.Decode(bytes.NewReader(raw))
 }
 
 // Photographed is a stone's two pictures as JPEGs.

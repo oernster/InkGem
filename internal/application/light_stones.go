@@ -230,7 +230,10 @@ const creditRoom = 96
 // credit names the papers behind some stones' indices with what is said after them. Where
 // that is too long for its line it leaves out the authors' first letters, then the years;
 // About these figures has both (FR-003).
-func credit(after string, of ...lit) (words string) {
+func credit(after string, of ...lit) string { return credited("Index: ", after, of...) }
+
+// credited is credit with other words before the papers.
+func credited(before, after string, of ...lit) (words string) {
 	for _, paper := range []func(l lit) string{
 		func(l lit) string { return fmt.Sprintf("%s, %d", l.record.Paper.By, l.record.Paper.Year) },
 		func(l lit) string { return fmt.Sprintf("%s, %d", surnames(l.record.Paper.By), l.record.Paper.Year) },
@@ -242,7 +245,7 @@ func credit(after string, of ...lit) (words string) {
 				papers = append(papers, said)
 			}
 		}
-		words = "Index: " + strings.Join(papers, "; ") + ", from " + indexDatabase + "." + after
+		words = before + strings.Join(papers, "; ") + ", from " + indexDatabase + "." + after
 		if utf8.RuneCountInString(words) <= creditRoom {
 			break
 		}

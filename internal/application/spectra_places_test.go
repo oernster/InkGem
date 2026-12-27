@@ -119,6 +119,9 @@ func TestThePlacesOfTheSpectra(t *testing.T) {
 		{func() { d.OpenRaman(quartz) }, "Quartz: laser light", "Quartz", RamanMinerals},
 		{func() { d.SeeSpectra(ReflectedMinerals) }, "Light sent back", "", AllSpectra},
 		{func() { d.OpenReflected(malachite) }, "Malachite: light sent back", "Malachite", ReflectedMinerals},
+		{func() { d.SeeSpectra(TurnedStones) }, "More than one colour", "", AllSpectra},
+		{func() { d.SortTurned(NoChange) }, "More than one colour", "", AllSpectra},
+		{func() { d.OpenTurned(ruby) }, "Ruby: its colours", "Ruby", TurnedStones},
 	} {
 		c.to()
 		same(t, "its title", d.Head().Title, c.title)

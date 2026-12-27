@@ -101,5 +101,6 @@ func TestLightMended(t *testing.T) {
 	t.Parallel()
 	d := opened(Page{Subject: Light, Light: LightAt{View: 99, From: LightStones, Stone: "unobtainium", Angle: 400, Wave: optics.Sodium, Beside: [3]string{"gone", "ruby", "ruby"}}})
 	d.Return(0)
-	same(t, "what shows", d.Page().Light, LightAt{Stone: "diamond", Angle: 89, Wave: optics.Sodium, Beside: [3]string{"ruby"}})
+	same(t, "what shows", d.Page().Light, LightAt{Stone: "diamond", Angle: 89, Wave: optics.Sodium, Beside: [3]string{"ruby"},
+		Two: TwoAt{Stone: "calcite", From: TwoRays, Lean: 45, Thick: 10, Seen: 20, Turn: 30}})
 }

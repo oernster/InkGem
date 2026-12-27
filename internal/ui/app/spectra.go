@@ -19,6 +19,8 @@ type spectraPainter interface {
 	Why(h worded.Head, of application.WhyPage, says string) atlas.Drawn
 	Raman(h worded.Head, of application.RamanPage, says string) atlas.Drawn
 	Reflected(h worded.Head, of application.ReflectedPage, says string) atlas.Drawn
+	Turned(h worded.Head, of application.TurnedPage, page int) atlas.Drawn
+	Colours(h worded.Head, of application.ColoursPage, says string) atlas.Drawn
 }
 
 func (a *pages) spectra(p Painter, says string) atlas.Drawn {
@@ -42,6 +44,13 @@ func (a *pages) spectra(p Painter, says string) atlas.Drawn {
 		return p.Held(h, desk.TheReflectedMinerals(), page, paint.OpenReflected, paint.SpectraButtons...)
 	case application.OneReflected:
 		return p.Reflected(h, desk.TheReflected(), says)
+	case application.TurnedStones:
+		if of := desk.TheTurned(); of.Order != application.NoChange {
+			return p.Turned(h, of, page)
+		}
+		return p.Held(h, desk.TheUnturned(), page, paint.OpenGemstone, paint.TurnedButtons(application.NoChange)...)
+	case application.OneTurned:
+		return p.Colours(h, desk.TheColours(), says)
 	}
 	return p.Spectra(h, desk.TheSpectra())
 }
@@ -78,5 +87,11 @@ func (a *pages) spectraTap(_ Painter, s atlas.Spot, _ image.Point) {
 		desk.SeePeaks()
 	case paint.SeePastRed:
 		desk.SeePastRed(s.At == 1)
+	case paint.SortTurned:
+		desk.SortTurned(application.TurnOrder(s.At))
+	case paint.OpenTurned:
+		desk.OpenTurned(s.At)
+	case paint.TwoRaysOf:
+		desk.TwoRaysOf(s.At)
 	}
 }

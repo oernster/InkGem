@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/infrastructure/pinned"
 
+	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/optics"
 )
 
@@ -40,13 +41,16 @@ type WrittenOptics struct {
 		Of     string
 		Stones []string
 	}
-	Left []struct{ File, Why string }
+	Doubles []WrittenDouble
+	Quoted  optics.Quoted
+	Left    []struct{ File, Why string }
 }
 
 // Optics makes the indices from the files of the refractiveindex.info database, which open
 // gives by their path in it; the spreads are from the text of G. F. Herbert Smith's book of
-// 1919 (FR-040 to FR-046).
-func Optics(in WrittenOptics, open func(path string) ([]byte, error), book []byte) (out optics.Atlas, faults error) {
+// 1919 (FR-040 to FR-046). The two indices of a stone with no records are the book's or those
+// of its article, which the stones hold (FR-091).
+func Optics(in WrittenOptics, open func(path string) ([]byte, error), book []byte, stones *gems.Atlas) (out optics.Atlas, faults error) {
 	used := map[string]bool{}
 	for _, w := range in.Records {
 		used[w.File] = true
@@ -79,6 +83,13 @@ func Optics(in WrittenOptics, open func(path string) ([]byte, error), book []byt
 		}
 		out.Told = append(out.Told, optics.Told{Of: t.Of, Spread: spread, Stones: t.Stones})
 	}
+	for _, w := range in.Doubles {
+		d, err := w.double(smith, stones)
+		faults = errors.Join(faults, err)
+		out.Doubles = append(out.Doubles, d)
+	}
+	out.Quoted = in.Quoted
+	faults = errors.Join(faults, quoted(string(book), in.Quoted.Edges), quoted(string(book), in.Quoted.Turned))
 	if faults == nil {
 		faults = out.Check()
 	}

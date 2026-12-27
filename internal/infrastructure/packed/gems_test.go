@@ -98,7 +98,7 @@ func TestThePhotographs(t *testing.T) {
 			t.Errorf("%s is credited %+v", s.ID, s.Picture)
 		}
 		for small, room := range map[bool]image.Point{false: sources.WholeRoom, true: sources.SmallRoom} {
-			img, err := GemPicture(s.ID, small)
+			img, err := Picture(s.ID, small)
 			if err != nil {
 				t.Errorf("%s: %v", s.ID, err)
 				continue
@@ -112,7 +112,7 @@ func TestThePhotographs(t *testing.T) {
 	if len(files) != sizes*n {
 		t.Errorf("%d files for %d photographs", len(files), n)
 	}
-	if _, err := GemPicture("none", true); err == nil {
+	if _, err := Picture("none", true); err == nil {
 		t.Error("there is a photograph of nothing")
 	}
 }
