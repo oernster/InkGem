@@ -34,7 +34,7 @@ Version 1.3.0 adds the links from a gemstone's page to the other subjects (3.9, 
 
 Won't this time:
 
-- Links to InkMatter or InkCosmos: neither has to be there.
+- Links to InkCosmos or InkMatter: neither has to be there.
 - Reading a crystal structure or a spectrum from a file of the reader's own.
 - Downloads of newer data: newer data comes with a new version of the app.
 
@@ -86,8 +86,8 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-An eighth AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch, WildFolio,
-InkCosmos and InkMatter, sharing their code through the `reMarkablePro-common` module.
+An eighth AppLoad application beside CurioVault, InkBoard, InkCosmos, InkEpoch, InkMatter,
+Inkquirer and WildFolio, sharing their code through the `reMarkablePro-common` module.
 
 ### 2.2 User classes
 
