@@ -4,28 +4,27 @@
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/inkgem-light-portrait.png).
-The others are [a page of the gemstones](cmd/screenshot/testdata/inkgem-gemstones-landscape.png),
+The others are [a page of the gemstones](docs/inkgem-gemstones-landscape.png),
 [every figure of emerald](cmd/screenshot/testdata/inkgem-gemstone-figures-landscape.png),
-[four side by side](cmd/screenshot/testdata/inkgem-side-by-side-landscape.png),
+[four side by side](docs/inkgem-side-by-side-landscape.png),
 [the hardest first](cmd/screenshot/testdata/inkgem-ranked-landscape.png),
 [the minerals](cmd/screenshot/testdata/inkgem-minerals-landscape.png),
-[corundum](cmd/screenshot/testdata/inkgem-mineral-landscape.png),
+[corundum](docs/inkgem-mineral-landscape.png),
 [diamond, sapphire and quartz by colour](cmd/screenshot/testdata/inkgem-light-by-colour-landscape.png),
 [how much light is thrown back](cmd/screenshot/testdata/inkgem-light-thrown-back-landscape.png),
 [a cut diamond](cmd/screenshot/testdata/inkgem-cut-landscape.png),
 [its facets](cmd/screenshot/testdata/inkgem-cut-solid-landscape.png),
 [the light in it](cmd/screenshot/testdata/inkgem-cut-solid-light-landscape.png),
 [one ray that becomes two](cmd/screenshot/testdata/inkgem-two-rays-landscape.png),
-[iolite's colours](cmd/screenshot/testdata/inkgem-colours-iolite-landscape.png),
+[iolite's colours](docs/inkgem-colours-iolite-landscape.png),
 [the seven crystal systems](cmd/screenshot/testdata/inkgem-crystals-landscape.png),
 [beryl's atoms](cmd/screenshot/testdata/inkgem-structure-landscape.png),
 [the colours stones take away](cmd/screenshot/testdata/inkgem-bands-landscape.png),
 [where gemstones are found](cmd/screenshot/testdata/inkgem-origins-landscape.png),
-[what is inside them](cmd/screenshot/testdata/inkgem-inclusions-landscape.png),
+[what is inside them](docs/inkgem-inclusions-landscape.png),
 [a stone of one's own](cmd/screenshot/testdata/inkgem-my-stone-landscape.png),
 [what was measured](cmd/screenshot/testdata/inkgem-identify-landscape.png) and
-[what fits it](cmd/screenshot/testdata/inkgem-identify-fits-landscape.png). Grey boxes in them
-stand where the app shows photographs.*
+[what fits it](cmd/screenshot/testdata/inkgem-identify-fits-landscape.png).*
 
 Explore the science of gemstones and minerals on the reMarkable Paper Pro.
 Its figures and photographs are built in, so it needs no network.
