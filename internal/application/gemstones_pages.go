@@ -151,7 +151,7 @@ func looks(s *gems.Stone) (whole, brief string) {
 	join := func(parts ...string) string {
 		return sentence(strings.Join(slices.DeleteFunc(parts, func(p string) bool { return p == "" }), "; "))
 	}
-	return join(said(colour), shine), join(listed(named), shine)
+	return join(said(colour), shine), join(atlas.InARow(named), shine)
 }
 
 // mineralOf is what a stone is made of: itself where it is a mineral; nil where there is none.

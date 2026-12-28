@@ -5,6 +5,7 @@ import (
 
 	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/domain/letters"
+	"remarkablepro-common/domain/text"
 
 	"inkgem/internal/domain/gems"
 	"inkgem/internal/domain/identify"
@@ -201,7 +202,7 @@ func (d *Desk) TheEntry() EntryPage {
 	e := d.page.Identify.Entry
 	t, s := e.Of.test(), spans[e.Of]
 	ends := between(s.Least, s.Most)
-	page := EntryPage{Title: t.String() + ": what did you measure?", Typed: e.Typed, Range: "It may be " + ends + ".", How: upper(how[t]) + ".", Without: "Not measured"}
+	page := EntryPage{Title: t.String() + ": what did you measure?", Typed: e.Typed, Range: "It may be " + ends + ".", How: text.Capital(how[t]) + ".", Without: "Not measured"}
 	if e.Of.isOff() {
 		page.Title, page.Without = t.String()+": how far off may it be?", "The usual "+s.First.String()
 		page.How = "The measurement is held as a range: from this much less to this much more."
@@ -240,7 +241,7 @@ func (d *Desk) candidates() (identify.Outcome, []identify.Candidate) {
 // TheFits is the page of what fits.
 func (d *Desk) TheFits() FitsPage {
 	came, all := d.candidates()
-	page := FitsPage{Title: upper(strings.Join(d.page.Identify.said(), ", ")), Says: came.String(), Words: identify.NoVerdict}
+	page := FitsPage{Title: text.Capital(strings.Join(d.page.Identify.said(), ", ")), Says: came.String(), Words: identify.NoVerdict}
 	for _, h := range all[0].Held {
 		page.Tests = append(page.Tests, h.Test)
 	}

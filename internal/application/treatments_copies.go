@@ -188,7 +188,7 @@ func (d *Desk) standInsCredit() string {
 // it is said of and beside the article it is from.
 func (d *Desk) WhatArticlesSay() (all []atlas.Group) {
 	for _, l := range pairLines(d.Treated.Imitations(d.page.Treatments.Imitated)) {
-		all = append(all, atlas.Group{Title: listed(l.names), Rows: []atlas.Row{atlas.Plain(l.article, l.words)}})
+		all = append(all, atlas.Group{Title: atlas.InARow(l.names), Rows: []atlas.Row{atlas.Plain(l.article, l.words)}})
 	}
 	return all
 }

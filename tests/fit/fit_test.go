@@ -36,7 +36,7 @@ func (rig) over(own application.Cabinet) *application.Desk {
 func over(t *testing.T, test func(rig)) {
 	atlaskit.Over(t, 1, func(f atlaskit.Fit, l surface.Layout, _ int) {
 		g := layout.For(l)
-		p := paint.New(g, f.Fonts, screens.About{Title: "InkGem"}).Showing(atlas.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}})
+		p := paint.New(g, f.Fonts, screens.About{Title: "InkGem"}).Showing(atlas.Pictures{Read: commonkit.Picture, Log: &commonkit.Log{}})
 		test(rig{f, rig{}.over(new(testkit.Stones).Cabinet()), p, g})
 	})
 }

@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/text"
 
 	"inkgem/internal/domain/optics"
 )
@@ -269,13 +270,13 @@ func (d *Desk) behindTheIndex() []string {
 		}
 		said = append(said, r.Key)
 		l := lit{record: r}
-		of := upper(l.whom())
+		of := text.Capital(l.whom())
 		if l.ray() != "" {
 			of += ", " + l.ray()
 		}
 		line := fmt.Sprintf("%s: %s, %d; measured from %s to %s.", of, r.Paper.By, r.Paper.Year, r.Low.Shift(toNanometres).String()+" nm", r.High.Shift(toNanometres).String()+" nm")
 		if r.Note != "" {
-			line += " " + upper(r.Note) + "."
+			line += " " + text.Capital(r.Note) + "."
 		}
 		words = append(words, line)
 	}
@@ -284,6 +285,3 @@ func (d *Desk) behindTheIndex() []string {
 
 // toNanometres is the power of ten from a micrometre, which the records are written in.
 const toNanometres = 3
-
-// upper is words with a capital at their start.
-func upper(words string) string { return strings.ToUpper(words[:1]) + words[1:] }

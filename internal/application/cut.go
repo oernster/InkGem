@@ -5,6 +5,7 @@ import (
 	"slices"
 
 	"remarkablepro-common/application/atlas"
+	"remarkablepro-common/domain/text"
 
 	"inkgem/internal/domain/cut"
 	"inkgem/internal/domain/faceted"
@@ -223,7 +224,7 @@ func (d *Desk) TheCut() CutPage {
 	at := d.page.Cut
 	l := d.lit(at.Stone)
 	outline := at.Settings.Outline()
-	page := CutPage{Title: upper(l.within) + " lit from above", Colours: at.View == EachColour, Outline: outline[:], Words: notABrilliant + " " + l.followed()}
+	page := CutPage{Title: text.Capital(l.within) + " lit from above", Colours: at.View == EachColour, Outline: outline[:], Words: notABrilliant + " " + l.followed()}
 	for _, of := range []cut.Setting{cut.Crown, cut.Pavilion, cut.Table, cut.Girdle, cut.Tilt} {
 		if of == cut.Tilt && !page.Colours { // the light's own stands before it
 			page.Steppers = append(page.Steppers, CutStepper{waveStepper(at.Wave), inLight})

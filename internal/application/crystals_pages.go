@@ -8,6 +8,7 @@ import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/domain/solid"
+	"remarkablepro-common/domain/text"
 
 	"inkgem/internal/domain/crystals"
 )
@@ -111,7 +112,7 @@ func (d *Desk) structurePage() CrystalPage {
 	if at.Corner {
 		seen = "seen from a corner, "
 	}
-	page.Seen, page.Size = seen+shown, strings.ToUpper(other[:1])+other[1:]
+	page.Seen, page.Size = seen+shown, text.Capital(other)
 	return page
 }
 
@@ -155,7 +156,7 @@ func structureRows(s *crystals.Structure) []atlas.Row {
 		least += " to " + most
 	}
 	return []atlas.Row{
-		atlas.Plain("Edges of the cell", listed(edges)+nanometres),
+		atlas.Plain("Edges of the cell", atlas.InARow(edges)+nanometres),
 		atlas.Plain("Angles", strings.Join(angles, ", ")),
 		atlas.Plain("Space group", strings.ReplaceAll(group, " ", "")),
 		atlas.Plain("Density worked out", s.Density.Round(asKnown).Shift(toCubicCentimetres).String()+density),
@@ -171,15 +172,6 @@ func whole(a figures.Decimal) figures.Decimal {
 	return a
 }
 
-// listed is names or figures as a sentence has them.
-func listed(of []string) string {
-	last := len(of) - 1
-	if last < 1 {
-		return strings.Join(of, "")
-	}
-	return strings.Join(of[:last], ", ") + " and " + of[last]
-}
-
 // aboutStructure is what the page says of the drawing: that the balls are places, the
 // rule by which two are joined and what is not drawn (FR-062, FR-064).
 func aboutStructure(s *crystals.Structure) string {
@@ -193,7 +185,7 @@ func aboutStructure(s *crystals.Structure) string {
 		hidden = append(hidden, crystals.ElementName(e))
 	}
 	if len(hidden) > 0 {
-		words += " Not drawn: " + listed(hidden) + ", which fill less than half of a place or less of it than another element."
+		words += " Not drawn: " + atlas.InARow(hidden) + ", which fill less than half of a place or less of it than another element."
 	}
 	if s.Record != "" {
 		words += " The measured density is Wikipedia's, CC BY-SA 4.0."
@@ -224,7 +216,7 @@ func joins(pairs []solid.Pair) string {
 	var out []string
 	for _, hub := range hubs {
 		name := crystals.ElementName(hub)
-		out = append(out, article(name)+name+" to "+listed(to[hub]))
+		out = append(out, article(name)+name+" to "+atlas.InARow(to[hub]))
 	}
 	return strings.Join(out, "; ")
 }
@@ -247,7 +239,7 @@ func publishedBy(authors []string, brief bool) string {
 	if brief && len(out) > named {
 		return out[0] + " and others"
 	}
-	return listed(out)
+	return atlas.InARow(out)
 }
 
 // person is a name with its initials in front, each with its point, however its record

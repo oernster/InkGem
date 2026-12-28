@@ -281,11 +281,11 @@ func (d *Desk) turnedFigures(s *gems.Stone, of *spectra.Turned, lists, seen bool
 			for ; i < len(of.Listed) && slices.Equal(of.Listed[i].Colours, first.Colours); i++ { // those alike are told once
 				stones = append(stones, strings.Split(gems.Within(of.Listed[i].Of), " and ")...)
 			}
-			add("In the list of "+listed(stones)+" stones", note, strings.Join(first.Colours, ", "))
+			add("In the list of "+atlas.InARow(stones)+" stones", note, strings.Join(first.Colours, ", "))
 		}
 	}
 	if len(of.Seen) > 0 && !seen {
-		add(smithSaw, smithYear, listed(of.Seen))
+		add(smithSaw, smithYear, atlas.InARow(of.Seen))
 	}
 	add("Crystal", "", gems.Within(d.systemNamed(s)))
 	return rows
@@ -330,7 +330,7 @@ func (d *Desk) behindColours() (words []string) {
 		words = append(words, fmt.Sprintf("The list in Pleochroism has %s among the %s as %s: %s.", gems.Within(l.Name), gems.Within(listedOf(l)), l.Strength, strings.Join(l.Colours, ", ")))
 	}
 	if len(of.Seen) > 0 {
-		words = append(words, "G. F. Herbert Smith saw "+listed(of.Seen)+" (Gem-Stones, 1919).")
+		words = append(words, "G. F. Herbert Smith saw "+atlas.InARow(of.Seen)+" (Gem-Stones, 1919).")
 	}
 	return words
 }
