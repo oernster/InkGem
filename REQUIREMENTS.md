@@ -80,17 +80,7 @@ Out of scope (decided, not deferred):
 - Wikimedia Commons: <https://commons.wikimedia.org>
 - InkMatter: REQUIREMENTS.md, the nearest app in shape
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002 (colours)
-- The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): 
-  `-FRONT`, `-GEMS`, `-GEM`, `-GEM-FIGURES`, `-COMPARE`, `-RANKED`, `-MINERALS`,
-  `-MINERAL`, `-REFRACTION`, `-THROWN-BACK`, `-BY-COLOUR`, `-CUT`, `-SYSTEMS`,
-  `-LATTICES`, `-STRUCTURES`, `-STRUCTURE`, `-IDENTIFY`, `-CANDIDATES`, each ending `-MOCKUP.svg`; for phases 2 and 3 a new `-FRONT`
-  with `-SPECTRA`, `-BANDS`, `-ABSORPTION`, `-WHY-COLOUR`, `-SPECTRUM`, `-REFLECTED`,
-  `-ORIGINS`, `-ORIGIN-STONE`, `-ORIGIN-PLACE`, `-FORMING`, `-TREATMENTS`, `-TREATMENT-LIST`,
-  `-TREATMENT`, `-TREATMENT-PLAIN`, `-GROWN-WAYS`, `-GROWN`, `-IMITATIONS`, `-GROWN-OR-IMITATED`,
-  `-INCLUSIONS`, `-INCLUSIONS-MORE`, `-INCLUSION`, `-STONE-TREATED`, `-COLLECTION`, `-MY-STONE`,
-  `-COLLECTION-COPY`, `-SOLID`, `-SOLID-LIGHT`, `-CUTS`, `-TWO-RAYS`, `-DOUBLED`, `-POLARISERS`,
-  `-COLOURS-ALONG`, `-COLOURS-TANZANITE`, `-COLOURS-LIST`; for the links of a gemstone's page `-GEM-LINKS`
-  and `-GEM-ONE-LINK`
+- The approved screens, one per layout: the golden images in `cmd/screenshot/testdata`
 
 ## 2. Overall description
 
