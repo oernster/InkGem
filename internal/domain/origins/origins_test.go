@@ -182,3 +182,13 @@ func TestMarksTogether(t *testing.T) {
 	is(t, "a chain", len(chain), 1)
 	is(t, "all of it", len(chain[0].Of), 3)
 }
+
+// A stone of which nothing is told has no page on where it is found; one place, one country or one
+// way of forming is enough for it.
+func TestWhetherAnythingIsTold(t *testing.T) {
+	t.Parallel()
+	is(t, "nothing", (&Stone{ID: "ruby", FormsOf: "corundum"}).Any(), false)
+	is(t, "a place", (&Stone{Found: make([]Found, 1)}).Any(), true)
+	is(t, "a country", (&Stone{Lands: make([]Land, 1)}).Any(), true)
+	is(t, "how it forms", (&Stone{Forms: make([]Formed, 1)}).Any(), true)
+}
