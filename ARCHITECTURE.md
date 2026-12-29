@@ -2,6 +2,7 @@
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
 are the golden images in `cmd/screenshot/testdata`, one for each layout.
+What was chosen, what it costs and why is in [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 ## 1. Invariants
 

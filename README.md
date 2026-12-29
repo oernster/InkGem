@@ -27,7 +27,7 @@ The others are [a page of the gemstones](docs/inkgem-gemstones-landscape.png),
 [what fits it](cmd/screenshot/testdata/inkgem-identify-fits-landscape.png).*
 
 Explore the science of gemstones and minerals on the reMarkable Paper Pro.
-Its figures and photographs are built in, so it needs no network.
+Its figures and photographs are built in, so they need no network.
 
 > **Commercial licences available.** InkGem is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -56,7 +56,7 @@ likes to wander through gemmology and crystallography.
   specific gravity, indices, birefringence and dispersion; a button shows every figure held.
   Others lead to why it has its colour, its spectrum, where it is found and its treatments, as far as
   those are known.
-- **Side by side and ranked:** put two to four gemstones next to each other or rank them all by
+- **Side by side and sorted:** put two to four gemstones next to each other or sort them all by
   a figure.
 - **Minerals:** the 105 minerals behind them, by name or by crystal system, each with the
   gemstones made of it.
@@ -132,7 +132,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/InkGem.git
@@ -165,6 +165,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

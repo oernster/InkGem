@@ -38,7 +38,7 @@ func TestWhatEachGemstonesPageIsCalled(t *testing.T) {
 	}{
 		{AllFamilies, "Gemstones", "Gemstones by family", false}, {OneGemstone, "Ruby", "Ruby", true}, {GemstoneFigures, "Ruby", "All figures: Ruby", true},
 		{SideBySide, "Gemstones", "Side by side: Diamond, Ruby, Emerald, Tanzanite", false}, {PickGemstone, "Choose a gemstone", "Choose a gemstone", false},
-		{RankedGemstones, "Gemstones", "Ranked: hardness", false},
+		{RankedGemstones, "Gemstones", "Sorted: hardness", false},
 	} {
 		d.SeeGemstones(c.to)
 		h := d.Head()

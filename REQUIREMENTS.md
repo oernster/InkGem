@@ -305,8 +305,8 @@ one figure with its unit and conditions; a stone with two indices says so and is
 value for both.
 Acceptance: emerald, ruby, diamond and tanzanite in both layouts.
 
-**FR-027 Ranked by a figure** (Must)
-When the reader taps Rank and chooses hardness, specific gravity, index, birefringence or
+**FR-027 Sorted by a figure** (Must)
+When the reader taps Sort by a figure and chooses hardness, specific gravity, index, birefringence or
 dispersion, InkGem shall list the gemstones by it with a bar on a scale; a range is drawn as
 one. The scale of hardness says that its steps are an order and not equal.
 Acceptance: diamond is first by hardness; a stone with no value stands in a count at the foot.

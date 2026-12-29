@@ -36,7 +36,7 @@ const (
 	allFigures   = "All its figures"
 	itsLight     = "Its light"
 	aboutFigures = worded.FiguresName
-	rankThem     = "Rank by a figure"
+	rankThem     = "Sort by a figure"
 )
 
 // Families draws a page of the gemstones by their families, the one that has the gemstone

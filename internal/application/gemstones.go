@@ -167,7 +167,7 @@ func (t gemstonesTopic) Called() string {
 	case PickGemstone:
 		return "Choose a gemstone"
 	case RankedGemstones:
-		return "Ranked: " + gems.Within(at.By.String())
+		return "Sorted: " + gems.Within(at.By.String())
 	}
 	return "Gemstones by family"
 }
