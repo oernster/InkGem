@@ -229,7 +229,7 @@ func TestTheStonesOfTwoRays(t *testing.T) {
 	}
 }
 
-// FR-006, FR-008, FR-013: the pages are kept, found by their names and have a notebook.
+// FR-006, FR-014, FR-016: the pages are kept, found by their names and have a notebook.
 func TestTwoRaysKeptAndFound(t *testing.T) {
 	t.Parallel()
 	d := split()

@@ -18,7 +18,7 @@ func keptAt(p Page) desk {
 	return d
 }
 
-// FR-005, FR-002: the arrows of each page go to the ones beside it, round the end; List goes to
+// FR-082, FR-105 to FR-107: the arrows of each page go to the ones beside it, round the end; List goes to
 // the list it is on.
 func TestHowTheTreatmentsAreTurned(t *testing.T) {
 	t.Parallel()
@@ -65,7 +65,7 @@ func TestHowTheTreatmentsAreTurned(t *testing.T) {
 	title("a list has nothing beside it", "By stone")
 }
 
-// FR-022, FR-010: a stone's page leads to its own; its notes are those of that page, for a
+// FR-016, FR-022: a stone's page leads to its own; its notes are those of that page, for a
 // gemstone as for a mineral.
 func TestAStonesOwnPageAndNotes(t *testing.T) {
 	t.Parallel()
@@ -83,7 +83,7 @@ func TestAStonesOwnPageAndNotes(t *testing.T) {
 	same(t, "the notes of its imitations", of.Name, "Ruby")
 }
 
-// FR-015: every treatment, way and inclusion is found by its name; so is what stands in for a
+// FR-014: every treatment, way and inclusion is found by its name; so is what stands in for a
 // stone without being one of the stones.
 func TestTheTreatmentsAreFound(t *testing.T) {
 	t.Parallel()

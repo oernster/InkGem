@@ -160,7 +160,7 @@ func TestChoosingAStoneToCut(t *testing.T) {
 	same(t, "from the tile", d.TheCut().Title, "A spinel lit from above")
 }
 
-// FR-006, FR-013: each page has a name of its own; a stone's notes are those of the pages
+// FR-006, FR-016: each page has a name of its own; a stone's notes are those of the pages
 // of light.
 func TestCutKeptAndNoted(t *testing.T) {
 	t.Parallel()

@@ -25,7 +25,7 @@ func TestAPlaceAmongTheGemstonesIsMended(t *testing.T) {
 	}
 }
 
-// FR-002, FR-005, FR-006: each of the pages has a name of its own in the bookmarks, a
+// FR-002, FR-003, FR-006: each of the pages has a name of its own in the bookmarks, a
 // source and the title of its approved drawing; the list has no notes.
 func TestWhatEachGemstonesPageIsCalled(t *testing.T) {
 	t.Parallel()
@@ -58,7 +58,7 @@ func TestWhatEachGemstonesPageIsCalled(t *testing.T) {
 	}), true)
 }
 
-// FR-022, FR-081: a gemstone is opened by its ID or its place; what is none is not.
+// FR-022: a gemstone is opened by its ID or its place; what is none is not.
 func TestOpeningAGemstone(t *testing.T) {
 	t.Parallel()
 	d := opened()

@@ -163,7 +163,7 @@ func TestASwatchIsItsWords(t *testing.T) {
 	same(t, "gray", tints(zircon[2]), fmt.Sprintf("%+v", []Tint{{Grey: true}}))
 }
 
-// FR-004, FR-008: what is behind a page has every sentence of it; a bookmark on a stone or an
+// FR-004, FR-006: what is behind a page has every sentence of it; a bookmark on a stone or an
 // order no longer held leads to the list.
 func TestWhatIsBehindTheColours(t *testing.T) {
 	t.Parallel()

@@ -8,7 +8,7 @@ import (
 	. "inkgem/internal/application"
 )
 
-// FR-018: notes belong to the gemstone whose places are showing, the same as on its own page; a
+// FR-016: notes belong to the gemstone whose places are showing, the same as on its own page; a
 // page about no one stone has none.
 func TestWhatNotesOnOriginsBelongTo(t *testing.T) {
 	t.Parallel()

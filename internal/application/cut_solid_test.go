@@ -166,7 +166,7 @@ func TestTheArrowsOfASolid(t *testing.T) {
 	same(t, "a rose has no table to set", d.TheSolidLight().Page().Steppers[2], CutStepper{Stepper{"Table", "fixed", false, false}, 2})
 }
 
-// FR-009, FR-010: the list of cuts leads to each, the arrows go through them and a search
+// FR-014, FR-090: the list of cuts leads to each, the arrows go through them and a search
 // finds them; the slanted view turns all the way round.
 func TestGoingThroughTheCuts(t *testing.T) {
 	t.Parallel()

@@ -98,7 +98,7 @@ func TestBetweenBandsAndCause(t *testing.T) {
 	same(t, "another's", d.Spectra.Row(d.Page().Spectra.Row).Stone, "emerald")
 }
 
-// FR-001, FR-004, FR-008: each page has its title, its list, its notes and its article; the
+// FR-003, FR-012, FR-016: each page has its title, its list, its notes and its article; the
 // arrows go round the list it is of.
 func TestThePlacesOfTheSpectra(t *testing.T) {
 	t.Parallel()
@@ -141,7 +141,7 @@ func TestThePlacesOfTheSpectra(t *testing.T) {
 	}
 }
 
-// FR-008: the arrows go to every row of a stone and come back to it; the lists have
+// FR-080: the arrows go to every row of a stone and come back to it; the lists have
 // the one last looked at.
 func TestTheStoneLastLookedAt(t *testing.T) {
 	t.Parallel()

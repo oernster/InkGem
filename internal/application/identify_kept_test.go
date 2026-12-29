@@ -12,7 +12,7 @@ import (
 	"inkgem/internal/domain/identify"
 )
 
-// FR-005, FR-013: a bookmark brings back all that was set and is named by as much of it as
+// FR-006: a bookmark brings back all that was set and is named by as much of it as
 // its line holds.
 func TestABookmarkOfWhatFits(t *testing.T) {
 	t.Parallel()

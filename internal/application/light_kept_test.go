@@ -28,7 +28,7 @@ func TestLightStaysAsItWasLeft(t *testing.T) {
 	same(t, "the page it opens on", d.Page().Light.View, OneRay)
 }
 
-// FR-006, FR-013: each page is kept by its stone's key under a name of its own; a page
+// FR-006, FR-016: each page is kept by its stone's key under a name of its own; a page
 // about one stone has the stone's notebook.
 func TestLightKeptAndNoted(t *testing.T) {
 	t.Parallel()
@@ -51,7 +51,7 @@ func TestLightKeptAndNoted(t *testing.T) {
 	same(t, "a stone without an index", d.LightIn("opal"), false)
 }
 
-// FR-013: what is written on a page of light leads back to a ray in its stone; the page of
+// FR-016: what is written on a page of light leads back to a ray in its stone; the page of
 // the same stone cut has the same notebook.
 func TestNotesOfLight(t *testing.T) {
 	t.Parallel()
