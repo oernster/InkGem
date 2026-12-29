@@ -206,8 +206,8 @@ Acceptance: close on emerald, open on the front page; leave Light at 20°, open 
 tile and the angle is 20°.
 
 **FR-010 Corner menu** (Must, phase 1)
-InkGem shall offer in the shared corner menu: About these figures, About, Licence, Close
-InkGem and Back.
+InkGem shall offer in the shared corner menu, which opens over the page showing: Back, About these figures, About,
+Licence and Close InkGem.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
