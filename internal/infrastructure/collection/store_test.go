@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/infrastructure/statefile"
+
 	"inkgem/internal/domain/collection"
 	"inkgem/testkit"
 )
@@ -93,36 +95,16 @@ func TestAFileInTheWay(t *testing.T) {
 	if _, err := s.Read(); err == nil {
 		t.Fatal("it is read")
 	}
-	if err := s.Write([]collection.Stone{{ID: 1}}); !errors.Is(err, ErrInTheWay) {
+	if err := s.Write([]collection.Stone{{ID: 1}}); !errors.Is(err, statefile.ErrInTheWay) {
 		t.Errorf("writing over it: %v", err)
 	}
 	kept(t, path, "damaged")
 	if err := os.Remove(path); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.Write([]collection.Stone{{ID: 1}}); errors.Is(err, ErrInTheWay) {
+	if err := s.Write([]collection.Stone{{ID: 1}}); errors.Is(err, statefile.ErrInTheWay) {
 		t.Errorf("once it is gone: %v", err)
 	}
-}
-
-// FR-094: one that could not be read for a while is moved aside whole and not written over,
-// although it could be read by the time of the next save.
-func TestAFileUnreadForAWhile(t *testing.T) {
-	t.Parallel()
-	s, path := store(t)
-	if err := s.Write([]collection.Stone{testkit.Emerald(1)}); err != nil {
-		t.Fatal(err)
-	}
-	before, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	late := At(path)
-	late.unread = true // as a read that failed leaves it where the file could not be moved
-	if err := late.Write([]collection.Stone{{ID: 2}}); err != nil {
-		t.Fatal(err)
-	}
-	kept(t, path+".unread", string(before))
 }
 
 // FR-094: a save that fails, as on a full disk, leaves what was kept before whole: the new

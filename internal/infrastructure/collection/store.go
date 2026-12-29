@@ -6,8 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io/fs"
-	"os"
 
 	"remarkablepro-common/domain/figures"
 	"remarkablepro-common/domain/ink"
@@ -21,46 +19,31 @@ import (
 // format versions the file and the data within a copy.
 const format = 1
 
-var (
-	// ErrDamaged refuses stones that could not have been entered.
-	ErrDamaged = errors.New("not a collection")
-	// ErrInTheWay refuses to write over a file that could be neither read nor moved aside.
-	ErrInTheWay = errors.New("a file that could not be read is in the way")
-)
+// ErrDamaged refuses stones that could not have been entered.
+var ErrDamaged = errors.New("not a collection")
 
 // Store keeps the stones. Only the run loop uses it.
 type Store struct {
-	path    string
-	kept    statefile.File[wire]
+	kept    *statefile.Own[wire]
 	highest int
-	unread  bool // the file there could not be read and is there still
 }
 
 // At keeps them at path.
-func At(path string) *Store { return &Store{path: path, kept: statefile.New[wire](path, format)} }
+func At(path string) *Store { return &Store{kept: statefile.NewOwn[wire](path, format)} }
 
 // Read answers the stones kept, none when there is no file. A file that cannot be read is
 // moved aside.
 func (s *Store) Read() ([]collection.Stone, error) {
 	w, err := s.kept.Read()
 	if err != nil {
-		_, there := os.Lstat(s.path)
-		s.unread = !errors.Is(there, fs.ErrNotExist)
 		return nil, err
 	}
 	s.highest = w.Highest
 	return w.stones(), nil
 }
 
-// Write keeps all in place of those before. A file that could not be read is moved aside first
-// where it is there still, whether or not it could be read by now: it is never written over.
+// Write keeps all in place of those before; never over a file that could not be read.
 func (s *Store) Write(all []collection.Stone) error {
-	if s.unread {
-		if err := s.kept.SetAside(); err != nil && !errors.Is(err, fs.ErrNotExist) {
-			return fmt.Errorf("%w: %w", ErrInTheWay, err)
-		}
-		s.unread = false
-	}
 	w := wired(all, s.highest)
 	if err := s.kept.Write(w); err != nil {
 		return err
